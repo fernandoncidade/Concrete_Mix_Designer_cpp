@@ -113,7 +113,6 @@ set(_suite_qt_targets
     Qt6::Core
     Qt6::Gui
     Qt6::Widgets
-    Qt6::Charts
     Qt6::Sql
     Qt6::OpenGL
     Qt6::OpenGLWidgets

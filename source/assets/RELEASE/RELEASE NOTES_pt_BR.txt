@@ -1,3 +1,37 @@
+NOTAS DE LANÇAMENTO: Versão 2026.12.1.0
+Data: 1 de dezembro de 2026
+
+Resumo Geral
+Esta versão reforça a clareza sobre o uso auxiliar do programa, entrega gráficos totalmente redesenhados com desenho próprio e amplia os avisos de conferência em relatórios e na ferramenta de linha de comando. Passa a exibir uma tela inicial de ciência técnica ao abrir uma nova versão pela primeira vez e um lembrete discreto permanente na barra inferior da janela principal. Também atualiza os documentos informativos e de licenciamento na janela "Sobre", enxuga a lista de licenças completas para refletir apenas os componentes efetivamente utilizados, atualiza o Manual do Usuário nos dois idiomas e adiciona os dados oficiais de versão nas propriedades do arquivo no Windows, preservando integralmente as preferências salvas e o funcionamento 100% offline.
+
+Novidades, Ajustes e Melhorias
+
+1. Nova Tela Inicial de Aviso Técnico e Lembrete Permanente na Janela Principal
+- Janela Inicial de Ciência de Uso Auxiliar: Ao abrir o aplicativo pela primeira vez em uma nova versão, uma janela clara apresenta as orientações de uso gratuito e auxiliar, destacando que o programa apoia estudos e verificações preliminares e não substitui engenheiros habilitados nem os ensaios físicos obrigatórios em laboratório (ABNT NBR 5738 e NBR 5739). Para iniciar, basta marcar a caixa de confirmação e clicar em "Aceitar e Continuar", ficando a confirmação salva localmente para as próximas aberturas da mesma versão. A janela adapta-se automaticamente aos temas Claro e Escuro do Windows e acompanha o idioma selecionado.
+- Aviso Discreto na Barra Inferior: A barra de status na parte inferior da tela principal passa a mostrar continuamente um lembrete discreto sobre o caráter auxiliar do programa e a necessidade de conferência dos resultados e ensaios laboratoriais, com texto explicativo adicional ao passar o cursor do mouse e tradução instantânea ao alternar entre Português e Inglês.
+
+2. Gráficos Totalmente Redesenhados com Desenho Próprio e Exportação Nítida
+- Desenho Próprio para Todos os Diagramas de Dosagem: Todos os quatro quadrantes do Diagrama de Dosagem (Abrams, Lyse, Molinari e Consumo/Custo), suas abas individuais ampliadas e o quinto gráfico unificado passaram a ser gerados por um motor de desenho próprio integrado ao aplicativo, eliminando componentes gráficos externos e tornando o programa mais leve e independente.
+- Leitura Confortável e Exportação Fiel: Os diagramas mantêm grades principais e secundárias bem definidas, curvas ajustadas, pontos experimentais, linhas-guia do traço ideal, legendas organizadas, adaptação automática aos temas Claro e Escuro do Windows, troca imediata de idioma e de símbolo de moeda ("R$" e "$"), além de exportação nítida em imagem de alta definição ou em documento PDF pronto para impressão.
+
+3. Avisos de Conferência Integrados nos Relatórios e na Ferramenta de Linha de Comando
+- Quadro de Aviso nos Memoriais de Cálculo: Os relatórios técnicos gerados e exportados pelo aplicativo (tanto para visualização formatada e impressão em PDF quanto em texto estruturado) passam a trazer automaticamente, ao final do documento, um aviso destacado reforçando o caráter auxiliar do estudo e a obrigatoriedade de conferência independente e ensaios de laboratório, acompanhando o idioma escolhido e o tema claro ou escuro.
+- Ferramenta de Linha de Comando Atualizada e Uniforme: O programa complementar de terminal passou a incluir o mesmo aviso de uso auxiliar na tela de abertura, na consulta de versão, nos resumos em texto (em Português ou Inglês conforme o idioma escolhido) e nas saídas estruturadas, além de corrigir e unificar a exibição da versão em todos os comandos.
+
+4. Transparência Informativa, Documentos Revisados e Janela Sobre Aprimorada
+- Documentos Informativos e de Privacidade Atualizados: Os textos exibidos na janela "Sobre" (Cláusulas de Limitação de Responsabilidade e Escopo de Licenciamento, Aviso de Copyright e Marcas, Termos de Uso, Política de Privacidade e Avisos de Terceiros) foram revisados em Português e Inglês para explicar com ainda mais clareza a separação entre o uso livre do programa e os materiais originais do autor, a situação dos nomes e marcas do projeto, o tratamento respeitoso de e-mails voluntários de suporte e os direitos do usuário.
+- Lista de Licenças Enxuta e Leitura Segura em Todas as Abas: Foi removida uma licença que não fazia mais parte do aplicativo, mantendo na aba "Licenças Completas" apenas as 10 licenças efetivamente correspondentes aos componentes utilizados. Além disso, todas as abas da janela "Sobre" passam a apresentar textos claros e traduzidos mesmo em instalações simplificadas onde os documentos completos não estejam incluídos.
+
+5. Manual do Usuário Atualizado e Identificação Oficial no Windows
+- Orientações Passo a Passo Atualizadas: O Manual do Usuário integrado (tecla F1) foi atualizado em Português e Inglês com instruções detalhadas sobre a tela inicial de aviso técnico, o lembrete da barra inferior, os gráficos integrados, os avisos nos relatórios e na ferramenta de terminal e a consulta às abas da janela "Sobre".
+- Detalhes de Versão nas Propriedades do Programa: O arquivo do aplicativo no Windows agora exibe corretamente nome, versão, descrição e direitos autorais diretamente na aba de detalhes das propriedades do arquivo, facilitando a verificação rápida da versão instalada.
+
+Observações Importantes:
+- Preservação de Preferências e Privacidade 100% Local: Todas as preferências salvas, cenários de estudo e identificações de cabeçalho permanecem preservadas entre as atualizações, mantendo o funcionamento totalmente offline, sem necessidade de internet e sem coleta ou envio de dados.
+- Uso Auxiliar e Validação em Laboratório: O aplicativo permanece gratuito e voltado ao estudo, ensino e verificação preliminar ("no estado em que se encontra"), exigindo sempre conferência independente e comprovação por ensaios físicos de laboratório (ABNT NBR 5738 e NBR 5739) sob responsabilidade de profissional habilitado.
+
+================================================================================
+
 NOTAS DE LANÇAMENTO: Versão 2026.11.22.0
 Data: 22 de novembro de 2026
 
@@ -7,8 +41,9 @@ Esta versão amplia a transparência informativa e jurídica diretamente dentro 
 Novidades, Ajustes e Melhorias
 
 1. Novas Abas e Consulta Interativa de Licenças na Janela Sobre
-- Aba "CLC / Licenciamento": Passa a exibir integralmente o texto de esclarecimento comercial, canal de suporte oficial do autor e orientações de licenciamento e independência frente à loja de aplicativos, no idioma escolhido pelo usuário.
-- Aba "Copyright": Apresenta de forma clara os avisos de direitos autorais, autoria, marcas nominativas, referências normativas da ABNT/IPT e condições de uso da documentação.
+- Aba "CLC / Licenciamento": Passa a exibir as Cláusulas de Limitação de Responsabilidade e Escopo de Licenciamento (CLC), o canal de suporte oficial do autor e as orientações de independência frente à loja de aplicativos no idioma escolhido pelo usuário.
+- Aba "Copyright": Apresenta de forma clara os avisos de direitos autorais, autoria, reserva de documentação/identidade, marcas nominativas sem registro formal no INPI, referências normativas da ABNT/IPT e condições de uso do código-fonte sob GNU AGPLv3.
+- Aviso Técnico Inicial, Barra de Status e Gráficos Nativos: Adicionado diálogo inicial de ciência técnica do uso auxiliar e da exigência de ensaios laboratoriais (NBR 5738/5739), aviso discreto na barra de status e renderização dos gráficos exclusivamente por desenho vetorial nativo sem bibliotecas de gráficos sob GPLv3.
 - Aba "Licenças Completas" com Lista Suspensa: Novo seletor em lista suspensa que permite escolher qualquer uma das licenças completas de software livre e componentes de terceiros que acompanham o programa para leitura imediata, com campo de pesquisa compartilhado e tradução dinâmica sem perder a licença que estava sendo consultada.
 
 2. Manual do Usuário Ampliado com Tradução Completa em Tempo de Execução

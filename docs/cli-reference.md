@@ -14,8 +14,8 @@
 
 # Concrete Mix Designer — Referência de Linha de Comando (CLI), Build e Testes
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor:** Fernando Nillsson Cidade  
 
 ---
@@ -51,7 +51,7 @@ concrete-mix-designer-cli.exe [comando] [opcoes...]
 | Opção | Descrição | Valores / Padrão |
 | :--- | :--- | :--- |
 | `-h`, `--help` | Exibe ajuda e sintaxe completa dos comandos. | — |
-| `-v`, `--version` | Exibe a versão oficial do binário (`2026.11.22.0`) e do motor. | — |
+| `-v`, `--version` | Exibe a versão oficial do binário (`2026.12.1.0`) e do motor. | — |
 | `--lang <pt\|en>` | Idioma de saída de textos e relatórios. | `pt` (padrão) ou `en` |
 | `--format <formato>` | Formato estruturado da resposta. | `text` (padrão), `json`, `markdown`, `html` |
 | `--out <arquivo>` | Grava a saída diretamente em arquivo no disco. | Caminho relativo ou absoluto |
@@ -156,8 +156,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File cmake\gerar_distribuicoe
 
 # Concrete Mix Designer — Command Line Interface (CLI), Build & Testing Reference
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author:** Fernando Nillsson Cidade  
 
 ---
@@ -193,7 +193,7 @@ concrete-mix-designer-cli.exe [command] [options...]
 | Option | Description | Values / Default |
 | :--- | :--- | :--- |
 | `-h`, `--help` | Show command syntax and help usage. | — |
-| `-v`, `--version` | Display binary (`2026.11.22.0`) and engine version. | — |
+| `-v`, `--version` | Display binary (`2026.12.1.0`) and engine version. | — |
 | `--lang <pt\|en>` | Output and report language. | `pt` (default) or `en` |
 | `--format <format>` | Structured output format. | `text` (default), `json`, `markdown`, `html` |
 | `--out <file>` | Write output directly to disk path. | Relative or absolute file path |

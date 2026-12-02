@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "source/core/ProjectData.hpp"
 #include "source/core/MixDesignCalculator.hpp"
 #include "source/core/ConcreteStandards.hpp"
@@ -35,13 +38,16 @@ using namespace ConcreteMix;
 
 namespace {
 
-const char* kCliVersion = "2026.11.22.0";
+const char* kCliVersion = "2026.12.1.0";
+const char* kCliDisclaimerEn = "NOTICE: Free auxiliary tool for study/preliminary comparison (\"AS IS\"). May contain errors; does not replace licensed engineers or mandatory laboratory concrete tests (ABNT NBR 5738/5739). Independently verify all outputs.";
+const char* kCliDisclaimerPt = "AVISO: Ferramenta auxiliar gratuita para estudo/conferencia preliminar (\"NO ESTADO EM QUE SE ENCONTRA\"). Pode conter erros; nao substitui engenheiro habilitado nem ensaios laboratoriais obrigatorios (ABNT NBR 5738/5739). Confira todos os resultados.";
 
 void printBanner() {
     std::cout << "========================================================================\n";
     std::cout << "  Concrete Mix Designer CLI — IPT / EPUSP Mix Design & NBR Compliance   \n";
     std::cout << "  Version " << kCliVersion << " | C++23 Engineering Calculation Engine           \n";
-    std::cout << "========================================================================\n\n";
+    std::cout << "========================================================================\n";
+    std::cout << kCliDisclaimerEn << "\n\n";
 }
 
 void printHelp() {
@@ -164,6 +170,7 @@ QJsonObject mixResultToJson(const MixDesignResult& res, const ProjectData& proj)
     for (const auto& e : res.compliance.errors) errArr.append(QString::fromStdString(e));
     compliance["errors"] = errArr;
     obj["compliance"] = compliance;
+    obj["disclaimer"] = QString::fromUtf8(kCliDisclaimerEn);
 
     return obj;
 }
@@ -211,6 +218,8 @@ void printTextSummary(const MixDesignResult& res, const ProjectData& proj, bool 
                 std::cout << "      - [x] " << err << "\n";
             }
         }
+        std::cout << "  " << kCliDisclaimerEn << "\n";
+        std::cout << "------------------------------------------------------------------------\n";
     } else {
         std::cout << "------------------------------------------------------------------------\n";
         std::cout << "  RESULTADOS DO ESTUDO DE DOSAGEM: MÉTODO IPT / EPUSP                   \n";
@@ -251,8 +260,9 @@ void printTextSummary(const MixDesignResult& res, const ProjectData& proj, bool 
                 std::cout << "      - [x] " << err << "\n";
             }
         }
+        std::cout << "  " << kCliDisclaimerPt << "\n";
+        std::cout << "------------------------------------------------------------------------\n";
     }
-    std::cout << "------------------------------------------------------------------------\n";
 }
 
 int handleOutput(const MixDesignResult& res, const ProjectData& proj, const QString& format, const QString& outFile, bool isEnglish, bool isDark) {
@@ -315,7 +325,7 @@ int main(int argc, char *argv[])
 
     QCoreApplication app(argc, argv);
     QCoreApplication::setApplicationName(QStringLiteral("ConcreteMixDesignerCLI"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("2026.10.26.0"));
+    QCoreApplication::setApplicationVersion(QString::fromLatin1(kCliVersion));
 
     NormativeDatabase::instance().initialize();
 
@@ -327,7 +337,8 @@ int main(int argc, char *argv[])
     const QString cmd = QString::fromLocal8Bit(argv[1]).trimmed().toLower();
 
     if (cmd == QStringLiteral("--version") || cmd == QStringLiteral("-v") || cmd == QStringLiteral("version")) {
-        std::cout << "Concrete Mix Designer CLI v" << kCliVersion << " (C++23)\n";
+        std::cout << "Concrete Mix Designer CLI v" << kCliVersion << " (C++23)\n"
+                  << kCliDisclaimerEn << "\n";
         return 0;
     }
 

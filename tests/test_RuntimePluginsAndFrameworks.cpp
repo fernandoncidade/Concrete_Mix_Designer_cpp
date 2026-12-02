@@ -1,13 +1,11 @@
 #include "TestFramework.hpp"
 
 #include <QIcon>
+#include "../source/gui/QuadChartWidget.hpp"
 #include "../source/language/GerenciadorTraducao.hpp"
 #include "../source/utils/ApplicationPathUtils.hpp"
 
 #include <QApplication>
-#include <QtCharts/QChart>
-#include <QtCharts/QChartView>
-#include <QtCharts/QLineSeries>
 #include <QDir>
 #include <QFileInfo>
 #include <QImage>
@@ -80,22 +78,13 @@ int main(int argc, char* argv[]) {
         CMD_ASSERT(hasWindowsOrFusion);
     });
 
-    runner.add("QtChartsAndOpenGLWidgetsFrameRender", []() {
-        auto* series = new QLineSeries();
-        series->append(0.35, 45.0);
-        series->append(0.50, 32.0);
-        series->append(0.65, 22.0);
-
-        auto* chart = new QChart();
-        chart->addSeries(series);
-        chart->createDefaultAxes();
-
-        QChartView view(chart);
-        view.resize(640, 400);
+    runner.add("QtPainterPlotsAndOpenGLWidgetsFrameRender", []() {
+        ConcreteMix::QuadChartWidget quad;
+        quad.resize(640, 400);
         QImage canvas(640, 400, QImage::Format_ARGB32);
         canvas.fill(Qt::white);
         QPainter painter(&canvas);
-        view.render(&painter);
+        quad.render(&painter);
         painter.end();
         CMD_ASSERT(!canvas.isNull());
         CMD_ASSERT(canvas.width() == 640 && canvas.height() == 400);
@@ -114,7 +103,7 @@ int main(int argc, char* argv[]) {
             QStringLiteral("ABOUT/ABOUT_en_US.txt"),
             QStringLiteral("CLC/CLC_pt_BR.txt"),
             QStringLiteral("CLC/CLC_en_US.txt"),
-            QStringLiteral("COPYRIGHT/AVISO DE COPYRIGHT E MARCA REGISTRADA_pt_BR.txt"),
+            QStringLiteral("COPYRIGHT/AVISO DE COPYRIGHT E MARCAS_pt_BR.txt"),
             QStringLiteral("COPYRIGHT/COPYRIGHT AND TRADEMARK NOTICE_en_US.txt"),
             QStringLiteral("EULA/EULA_pt_BR.txt"),
             QStringLiteral("EULA/EULA_en_US.txt"),

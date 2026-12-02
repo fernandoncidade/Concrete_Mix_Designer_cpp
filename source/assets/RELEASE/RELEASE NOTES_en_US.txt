@@ -1,3 +1,37 @@
+RELEASE NOTES: Version 2026.12.1.0
+Date: December 1, 2026
+
+General Summary
+This release strengthens clarity around the application's auxiliary purpose, introduces completely redesigned native charts, and expands verification notices across generated reports and the command-line tool. It adds a first-run technical disclaimer window when opening a new version for the first time and a subtle permanent reminder in the main window's bottom status bar. It also updates the informational and licensing documents in the "About" window, streamlines the list of full licenses to include only components actually used, updates the User Manual in both languages, and embeds official version details in the Windows file properties, while keeping all saved preferences and 100% offline operation intact.
+
+New Features, Adjustments, and Improvements
+
+1. New First-Run Technical Disclaimer Window and Permanent Main-Window Reminder
+- First-Run Auxiliary-Use Confirmation Window: When opening the application for the first time in a new version, a clear window presents the free auxiliary-use conditions, highlighting that the program supports study and preliminary checks and does not replace licensed engineers or mandatory physical laboratory testing (ABNT NBR 5738 and NBR 5739). To proceed, simply check the confirmation box and click "Accept and Continue"; your confirmation is saved locally for future launches of the same version. The window adapts automatically to Windows Light and Dark themes and matches the selected language.
+- Subtle Bottom Status-Bar Reminder: The status bar at the bottom of the main window now continuously displays a subtle reminder of the application's auxiliary nature and the need to verify results and perform laboratory tests, complete with an explanatory message when hovering the pointer and instant translation when switching between English and Portuguese.
+
+2. Completely Redesigned Native Charts and Crisp Export
+- Built-In Native Drawing for All Mix Design Diagrams: All four quadrants of the Mix Design Diagram (Abrams, Lyse, Molinari, and Consumption/Cost), their enlarged individual tabs, and the fifth unified chart are now drawn by a built-in native drawing engine integrated directly into the application, removing external chart dependencies and making the program lighter and more self-contained.
+- Comfortable Readability and Faithful Export: Diagrams preserve crisp major and minor grid lines, fitted curves, experimental points, optimal mix guide lines, clean legends, automatic Windows Light and Dark theme adaptation, instant language and currency symbol switching ("$" and "R$"), and sharp export to high-definition images or print-ready PDF documents.
+
+3. Built-In Verification Notices in Reports and the Command-Line Tool
+- Warning Box in Calculation Reports: Technical reports generated and exported by the application (both for formatted viewing and PDF printing as well as structured text) now automatically include a prominent warning notice at the end of the document reinforcing the auxiliary nature of the study and the requirement for independent verification and laboratory testing, matching the selected language and Light or Dark theme.
+- Updated and Consistent Command-Line Tool: The companion terminal utility now displays the same auxiliary-use notice in its startup screen, version display, text summaries (in English or Portuguese according to the chosen language), and structured outputs, while fixing and unifying version reporting across all commands.
+
+4. Legal Transparency, Revised Documents, and Improved About Window
+- Updated Informational and Privacy Documents: The texts shown in the "About" window (Liability Limitation Clauses and Licensing Clarification, Copyright and Trademark Notice, Terms of Use, Privacy Policy, and Third-Party Notices) have been thoroughly updated in English and Portuguese to explain even more clearly the boundary between free use of the program and the author's original materials, the status of project names and marks, respectful handling of voluntary support emails, and user rights.
+- Streamlined License List and Reliable Fallback Text Across All Tabs: An unused license that was no longer part of the application has been removed, leaving only the 10 licenses actually matching bundled components in the "Full Licenses" tab. In addition, every tab in the "About" window now shows clear translated informational text even in simplified installations where the full external documents are not included.
+
+5. Updated User Manual and Official Windows File Identification
+- Updated Step-by-Step Instructions: The built-in User Manual (F1 key) has been updated in English and Portuguese with clear instructions covering the first-run technical disclaimer window, the bottom status-bar reminder, the integrated native charts, verification notices in reports and the command-line tool, and browsing the "About" window tabs.
+- Version Details in Windows File Properties: The application file on Windows now accurately shows product name, version, description, and copyright directly in the file properties Details tab, making it easy to check the installed version at a glance.
+
+Important Notes:
+- Preference Preservation and 100% Local Privacy: All saved preferences, study scenarios, and header identification settings remain fully preserved across updates, maintaining 100% offline operation with no internet requirement and zero data collection or transmission.
+- Auxiliary Scope and Laboratory Validation: The application remains free and intended for study, teaching, and preliminary verification ("AS IS"), always requiring independent verification and validation through physical laboratory testing (ABNT NBR 5738 and NBR 5739) under the responsibility of a licensed professional.
+
+================================================================================
+
 RELEASE NOTES: Version 2026.11.22.0
 Date: November 22, 2026
 
@@ -7,8 +41,9 @@ This release expands legal and informational transparency directly inside the ap
 New Features, Adjustments, and Improvements
 
 1. New Tabs and Interactive License Selector in the About Window
-- "CLC / Licensing" Tab: Displays the complete commercial licensing clarification, official author support channel, and store independence guidelines directly in the user's selected language.
-- "Copyright" Tab: Clearly presents authorship notices, copyright ownership, trademarks, referential ABNT/IPT standards citations, and documentation terms.
+- "CLC / Licensing" Tab: Displays the Liability Limitation Clauses and Licensing Clarification (CLC), official author support channel, and store independence guidelines directly in the user's selected language.
+- "Copyright" Tab: Clearly presents authorship notices, reserved documentation and visual identity boundaries, unregistered project mark clarifications, referential ABNT/IPT standards citations, and GNU AGPLv3 source terms.
+- First-Run Engineering Disclaimer, Status Bar & Native Vector Charts: Added an explicit first-run auxiliary-use and mandatory laboratory-testing notice (ABNT NBR 5738/5739), subtle status-bar reminder, and 100% native vector chart rendering removing external GPLv3 chart dependencies.
 - "Full Licenses" Tab with Dropdown List: Introduces a dropdown selector allowing users to pick any of the bundled full open-source and third-party licenses for immediate offline reading, complete with shared text search and live language switching without losing the currently selected license.
 
 2. Expanded User Manual with Full Live Runtime Translation

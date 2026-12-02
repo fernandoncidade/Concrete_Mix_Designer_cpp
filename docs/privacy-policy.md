@@ -14,8 +14,8 @@
 
 # POLÍTICA DE PRIVACIDADE — CONCRETE MIX DESIGNER
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Desenvolvedor / Controlador:** Fernando Nillsson Cidade (Desenvolvedor Individual)  
 **E-mail de Contato e Privacidade:** `linceu_lighthouse@outlook.com`  
 **Site Oficial do Projeto:** [https://github.com/fernandoncidade/Concrete_Mix_Designer_cpp](https://github.com/fernandoncidade/Concrete_Mix_Designer_cpp)
@@ -37,8 +37,9 @@
 O **Concrete Mix Designer** foi projetado para operar **100% localmente e offline** na estação de trabalho do usuário:
 
 1. **Zero Coleta de Dados Pessoais (PII):** O software **NÃO** coleta, solicita, lê, armazena remotamente, compartilha ou vende nome civil, CPF/CNPJ, endereço, telefone, e-mail, localização geográfica (GPS/IP), histórico de navegação ou identificadores publicitários.
-2. **Zero Rede, Zero Telemetria e Zero Contas:** O código do Concrete Mix Designer não exige autenticação, não contém SDKs analíticos, rastreadores, anúncios, servidores em nuvem ou requisições HTTP/HTTPS em segundo plano. *(Observação técnica: a distribuição empacotada inclui apenas as bibliotecas padrão do runtime Qt 6.12.0 necessárias à interface gráfica, gráficos Qt Charts e driver SQLite local `:memory:`, sem uso de APIs de rede pelo aplicativo.)*
-3. **Sem Coleta de Dados de Crianças ou Dados Sensíveis:** Em conformidade com os requisitos das Políticas da Microsoft Store (Seções 10.5.5 a 10.5.8), o aplicativo não coleta dados financeiros, de saúde, biométricos ou informações pessoais de crianças.
+2. **Zero Rede, Zero Telemetria e Zero Contas:** O código do Concrete Mix Designer não exige autenticação, não contém SDKs analíticos, rastreadores, anúncios, servidores em nuvem ou requisições HTTP/HTTPS em segundo plano. *(Observação técnica: a distribuição empacotada inclui apenas as bibliotecas padrão do runtime Qt 6.12.0 necessárias à interface gráfica, gráficos nativos em `QPainter` e driver SQLite local `:memory:`, sem uso de APIs de rede pelo aplicativo.)*
+3. **Sem Coleta de Dados de Crianças (< 13 anos / COPPA / LGPD art. 14) ou Dados Sensíveis:** Em conformidade com os requisitos das Políticas da Microsoft Store (Seções 10.5.5 a 10.5.8), o Concrete Mix Designer é ferramenta técnica de Engenharia Civil, não é direcionado a menores de 13 anos e não coleta dados financeiros, de saúde, biométricos ou informações pessoais de crianças.
+4. **E-mails Voluntários de Suporte (`linceu_lighthouse@outlook.com`) e Base Legal (LGPD art. 7º / GDPR Art. 6):** O software não envia dados; caso o usuário envie voluntariamente e-mail ao autor solicitando suporte ou esclarecimentos, o endereço de e-mail e o conteúdo remetido serão tratados exclusivamente para responder à solicitação (consentimento, atendimento solicitado e interesse legítimo — art. 7º, I, V e IX, da LGPD; GDPR Art. 6(1)(a)/(b)/(f)), com minimização de dados, zero compartilhamento com terceiros e exclusão mediante solicitação.
 
 ---
 
@@ -58,9 +59,10 @@ Para distribuição em pacote MSIX na Microsoft Store (Política 10.6), o manife
 
 ---
 
-## 5. Direitos do Titular, Controle e Desinstalação Limpa (Política 10.2.7 / LGPD / GDPR)
+## 5. Direitos do Titular, Controle e Desinstalação Limpa (Política 10.2.7 / LGPD art. 18 / GDPR Arts. 15–22)
 
-O usuário exerce controle pleno sobre todos os dados locais:
+O usuário exerce controle pleno sobre todos os dados locais e sobre eventual correspondência de suporte:
+- **Direitos LGPD art. 18 / GDPR Arts. 15–22 (E-mails de Suporte):** Em relação a comunicações voluntariamente enviadas para `linceu_lighthouse@outlook.com`, você pode solicitar a qualquer momento confirmação de tratamento, acesso, correção, portabilidade, limitação ou eliminação integral dos e-mails pelo mesmo endereço, sem prejuízo de petição à ANPD ou autoridade supervisora local.
 - **Acesso, Edição, Portabilidade e Exclusão:** Você pode abrir, copiar, editar, redefinir (via `Configurações > Dados do Projeto... > Restaurar Padrões`) ou excluir livremente qualquer arquivo `.cmdproj`, `.pdf`, `.html`, `.md`, `.png` ou registro local a qualquer momento.
 - **Desinstalação Limpa:** Você pode desinstalar e remover o Concrete Mix Designer de forma limpa a qualquer momento em **Configurações do Windows → Aplicativos → Aplicativos instalados** ou pelo **Menu Iniciar**. A remoção elimina integralmente os binários sem deixar serviços em segundo plano, drivers ou tarefas agendadas residuais.
 
@@ -83,8 +85,8 @@ O usuário exerce controle pleno sobre todos os dados locais:
 
 # PRIVACY POLICY — CONCRETE MIX DESIGNER
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Developer / Controller:** Fernando Nillsson Cidade (Individual Developer)  
 **Privacy & Support Email:** `linceu_lighthouse@outlook.com`  
 **Official Project Website:** [https://github.com/fernandoncidade/Concrete_Mix_Designer_cpp](https://github.com/fernandoncidade/Concrete_Mix_Designer_cpp)
@@ -106,8 +108,9 @@ O usuário exerce controle pleno sobre todos os dados locais:
 **Concrete Mix Designer** is engineered to operate **100% locally and offline** on the user's workstation:
 
 1. **Zero Personal Data Collection (PII):** The software does **NOT** collect, request, read, remotely store, share, or sell civil names, taxpayer/national IDs, addresses, phone numbers, email addresses, geographic location (GPS/IP), browsing history, or advertising identifiers.
-2. **Zero Network, Zero Telemetry, and Zero Accounts:** The Concrete Mix Designer codebase requires no authentication and contains no analytics SDKs, trackers, ads, cloud servers, or background HTTP/HTTPS requests. *(Technical note: the packaged distribution includes standard Qt 6.12.0 runtime libraries required only for UI controls, Qt Charts, and the local SQLite `:memory:` driver, with zero network API usage by the application.)*
-3. **No Collection of Children's or Sensitive Data:** In compliance with Microsoft Store Policies requirements (Sections 10.5.5 to 10.5.8), the application does not collect financial, health, biometric, or children's personal information.
+2. **Zero Network, Zero Telemetry, and Zero Accounts:** The Concrete Mix Designer codebase requires no authentication and contains no analytics SDKs, trackers, ads, cloud servers, or background HTTP/HTTPS requests. *(Technical note: the packaged distribution includes standard Qt 6.12.0 runtime libraries required only for UI controls, pure `QPainter` rendering, and the local SQLite `:memory:` driver, with zero network API usage by the application.)*
+3. **No Collection of Children's (< 13 Years / COPPA / LGPD Art. 14) or Sensitive Data:** In compliance with Microsoft Store Policies (Sections 10.5.5 to 10.5.8), Concrete Mix Designer is technical Civil Engineering software, is not directed to children under 13 years of age, and collects no financial, health, biometric, or children's personal information.
+4. **Voluntary Support Emails (`linceu_lighthouse@outlook.com`) & Legal Basis (LGPD Art. 7 / GDPR Art. 6):** The application transmits no data; should a user voluntarily email the developer for support or legal clarification, the email address and message content are processed solely to reply to the request (consent, requested support fulfillment, and legitimate interest — LGPD Art. 7, I, V, IX; GDPR Art. 6(1)(a)/(b)/(f)), applying data minimization, zero marketing, zero third-party sharing, and deletion upon request.
 
 ---
 
@@ -127,9 +130,10 @@ For MSIX package distribution on the Microsoft Store (Policy 10.6), [`library/Ap
 
 ---
 
-## 5. Data Subject Rights, Control & Clean Uninstallation (Policy 10.2.7 / LGPD / GDPR)
+## 5. Data Subject Rights, Control & Clean Uninstallation (Policy 10.2.7 / LGPD Art. 18 / GDPR Arts. 15–22)
 
-The user exercises full control over all local data:
+The user exercises full control over all local data and any voluntary support correspondence:
+- **LGPD Art. 18 & GDPR Arts. 15–22 Rights (Support Emails):** For messages voluntarily sent to `linceu_lighthouse@outlook.com`, you may request confirmation of processing, access, rectification, portability, restriction, or erasure at any time via that email, without prejudice to lodging a complaint with the ANPD or your local data protection authority.
 - **Access, Editing, Portability & Deletion:** You may freely open, copy, edit, reset (via `Settings > Project Data... > Restore Defaults`), or delete any `.cmdproj`, `.pdf`, `.html`, `.md`, `.png` file, or local log at any time.
 - **Clean Uninstallation:** You may cleanly uninstall and remove Concrete Mix Designer at any time via **Windows Settings → Apps → Installed Apps** or via the **Start Menu**, removing all binaries cleanly without leaving background services, drivers, or scheduled tasks behind.
 

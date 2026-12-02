@@ -14,8 +14,8 @@
 
 # Pacto de Contribuição — Código de Conduta
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor / Mantenedor:** Fernando Nillsson Cidade  
 
 ## Nosso Compromisso
@@ -71,8 +71,8 @@ Este Código de Conduta é adaptado do [Contributor Covenant](https://www.contri
 
 # Contributor Covenant Code of Conduct
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author / Maintainer:** Fernando Nillsson Cidade  
 
 ## Our Pledge

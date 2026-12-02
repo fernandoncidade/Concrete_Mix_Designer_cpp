@@ -4,7 +4,7 @@
 
 [![Português (BR)](https://img.shields.io/badge/Idioma-Portugu%C3%AAs%20(BR)-009739?style=for-the-badge)](#-português-brasil)
 [![English (US)](https://img.shields.io/badge/Language-English%20(US)-0052B4?style=for-the-badge)](#-english-united-states)
-[![Versão](https://img.shields.io/badge/Vers%C3%A3o-2026.11.22.0-1f6feb?style=for-the-badge)](docs/release-v2026.11.22.0.md)
+[![Versão](https://img.shields.io/badge/Vers%C3%A3o-2026.12.1.0-1f6feb?style=for-the-badge)](docs/release-v2026.12.1.0.md)
 [![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?style=for-the-badge&logo=cplusplus)](CMakeLists.txt)
 [![Qt 6.12.0](https://img.shields.io/badge/Qt-6.12.0-41CD52?style=for-the-badge&logo=qt)](CMakeLists.txt)
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-Dual%20(AGPLv3%20%2B%20Store%20EULA)-8957e5?style=for-the-badge)](docs/licensing.md)
@@ -17,15 +17,15 @@
 <details>
 <summary><h2>🇧🇷 Português (Brasil)</h2></summary>
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor:** Fernando Nillsson Cidade ([`linceu_lighthouse@outlook.com`](mailto:linceu_lighthouse@outlook.com))  
 
 ---
 
 ### 1. Visão Geral e Aviso de Maturidade ("NO ESTADO EM QUE SE ENCONTRA")
 
-O **Concrete Mix Designer** é uma aplicação nativa em **C++23 + Qt 6.12.0** dedicada à dosagem racional e experimental de concreto de cimento Portland pelo **Método IPT/EPUSP** (Helene & Terzian, 1992), equipada com motor de otimização granulométrica binária, regressões por mínimos quadrados (Abrams, Lyse e Molinari), banco normativo **SQLite 3 em memória (`:memory:`)**, diagramas interativos em **Qt Charts** (`QuadChartWidget`, `IptUnifiedDiagramWidget`), **CLI completa** e geração automatizada de relatórios técnicos em **HTML5**, **Markdown** e **PDF**.
+O **Concrete Mix Designer** é uma aplicação nativa em **C++23 + Qt 6.12.0** dedicada à dosagem racional e experimental de concreto de cimento Portland pelo **Método IPT/EPUSP** (Helene & Terzian, 1992), equipada com motor de otimização granulométrica binária, regressões por mínimos quadrados (Abrams, Lyse e Molinari), banco normativo **SQLite 3 em memória (`:memory:`)**, diagramas vetoriais nativos em **`QPainter` puro** (`QuadChartWidget`, `IptUnifiedDiagramWidget`), **CLI completa** e geração automatizada de relatórios técnicos em **HTML5**, **Markdown** e **PDF**.
 
 > **⚠️ Aviso de Software Auxiliar Gratuito e Isenção de Garantias:**  
 > O **Concrete Mix Designer** é um aplicativo **gratuito e estritamente auxiliar** para apoio acadêmico e de engenharia. **O programa ainda não apresenta maturidade suficiente para utilização definitiva em produção ou obras comerciais.** Devido a eventuais limitações, erros humanos ou falhas no código-fonte (em matemática aplicada e tecnologia dos materiais), o programa é distribuído **"NO ESTADO EM QUE SE ENCONTRA" (*AS IS*)**, sem garantias de qualquer espécie. **Todos os resultados devem ser conferidos manualmente, comparados com softwares consolidados e comprovados em laboratório (ABNT NBR 5738 e NBR 5739)** sob exclusiva responsabilidade do usuário.
@@ -36,7 +36,7 @@ O **Concrete Mix Designer** é uma aplicação nativa em **C++23 + Qt 6.12.0** d
 
 - **Banco Relacional em Memória (`:memory:`):** [`NormativeDatabase`](source/core/NormativeDatabase.cpp) consulta tabelas em RAM (com `QRecursiveMutex`) para **ABNT NBR 12655:2022** (CAA I–IV, Condições A/B/C), **NBR 6118:2023** (Tabela 7.2 — cobrimentos nominais CA/CP e relação $D_{\max} \le 1{,}2 \cdot c_{\text{nom}}$), **NBR 7211:2022**, **NBR 7212:2025** (tolerâncias de pesagem Item 5.5), **NBR 8953:2015** e **NBR 16697:2018**.
 - **Otimização & Regressão Analítica (`core/`):** [`AggregateOptimizer`](source/core/AggregateOptimizer.cpp) (recipiente $15{,}04\text{ L}$), [`MortarContentOptimizer`](source/core/MortarContentOptimizer.cpp) ($\alpha$ ideal e amassada piloto), [`RegressionEngine`](source/core/RegressionEngine.cpp) (Abrams polinomial/exponencial, Lyse linear, Molinari quadrática e consumo teórico), [`MixDesignCalculator`](source/core/MixDesignCalculator.cpp) e [`ProjectData`](source/core/ProjectData.cpp) (6 cenários `0..5` incluindo **UFPR TC031**, serialização `.cmdproj` e relatórios).
-- **Interface Bilíngue 100% Dinâmica (`source/language/`):** Troca imediata entre **Português (BR)** (`R$`) e **English (US)** (`$`) sem reiniciar a aplicação, adaptando menus, tabelas, diagramas, relatórios e todas as **9 abas da janela Sobre** (`CLC / Licenciamento`, `Copyright`, `Licenças Completas` com seletor de 11 licenças em lista suspensa, etc.) ao tema **Claro/Escuro** do Windows 11.
+- **Interface Bilíngue 100% Dinâmica (`source/language/`):** Troca imediata entre **Português (BR)** (`R$`) e **English (US)** (`$`) sem reiniciar a aplicação, adaptando menus, tabelas, diagramas, relatórios e todas as **9 abas da janela Sobre** (`CLC / Escopo Legal`, `Copyright`, `Licenças Completas` com seletor de 10 licenças em lista suspensa, etc.) ao tema **Claro/Escuro** do Windows 11.
 - **Privacidade 100% Local-First:** Zero telemetria, zero rede, apenas `QSettings("AppsCpp", "ConcreteMixDesign")` e logs locais em `%LOCALAPPDATA%\ConcreteMixDesigner\logs\` ([`docs/privacy-policy.md`](docs/privacy-policy.md)).
 
 ---
@@ -68,7 +68,7 @@ Capturas reais de todas as abas e diagramas do **Concrete Mix Designer** em **Po
 <p align="center">
   <img src="images/interfaces/pt_BR/Captura%20de%20tela%202026-10-26%20053613.png" alt="Aba 4 — Traços Experimentais e Diagrama Completo de 4 Quadrantes IPT (pt-BR)" width="680"><br>
   <strong>Figura 4 (pt-BR) — Aba 4: Traços Experimentais e Diagrama Completo de 4 Quadrantes (IPT)</strong><br>
-  <em>Entrada dos três traços experimentais de laboratório — Rico (<code>1:4.0</code>, <code>a/c = 0.4400</code>, <code>fcj = 40.5 MPa</code>), Médio (<code>1:5.0</code>, <code>a/c = 0.5200</code>, <code>32.8 MPa</code>) e Pobre (<code>1:6.0</code>, <code>a/c = 0.6200</code>, <code>25.2 MPa</code>) — acompanhada das equações ajustadas de Abrams, Lyse e Molinari (com <code>R<sup>2</sup></code> e valores ótimos <code>a/c = 0.534</code>, <code>m = 5.08</code> e <code>C = 360.0 kg/m<sup>3</sup></code>) e da grade 2&times;2 interativa dos quatro quadrantes em Qt Charts com botão para exportação de imagem.</em>
+  <em>Entrada dos três traços experimentais de laboratório — Rico (<code>1:4.0</code>, <code>a/c = 0.4400</code>, <code>fcj = 40.5 MPa</code>), Médio (<code>1:5.0</code>, <code>a/c = 0.5200</code>, <code>32.8 MPa</code>) e Pobre (<code>1:6.0</code>, <code>a/c = 0.6200</code>, <code>25.2 MPa</code>) — acompanhada das equações ajustadas de Abrams, Lyse e Molinari (com <code>R<sup>2</sup></code> e valores ótimos <code>a/c = 0.534</code>, <code>m = 5.08</code> e <code>C = 360.0 kg/m<sup>3</sup></code>) e da grade 2&times;2 interativa dos quatro quadrantes em <code>QPainter</code> puro com botão para exportação de imagem.</em>
 </p>
 
 <p align="center">
@@ -121,12 +121,13 @@ Capturas reais de todas as abas e diagramas do **Concrete Mix Designer** em **Po
 
 ---
 
-### 4. Modelo de Duplo Licenciamento (Dual Licensing)
+### 4. Arquitetura Híbrida de Licenciamento e Fronteira de Direitos Autorais
 
-| Canal / Modalidade | Licença Aplicável | Liberdades e Regras Principais |
+| Camada / Modalidade | Licença / Regime Jurídico | Liberdades e Regras Principais |
 |---|---|---|
-| **Código-Fonte Público (GitHub / Forks)** | **GNU AGPLv3** ([`docs/licensing.md`](docs/licensing.md)) | Plena liberdade para estudar, modificar, compilar, distribuir e adaptar livremente inclusive os documentos de [`source/assets/`](source/assets) nas suas versões derivadas, respeitando o copyleft forte da AGPLv3 e atribuição ao autor original. |
-| **Binário Oficial na Microsoft Store** | **EULA Oficial + CLC** ([`EULA_pt_BR.txt`](source/assets/EULA/EULA_pt_BR.txt), [`CLC_pt_BR.txt`](source/assets/CLC/CLC_pt_BR.txt)) | Distribuição gratuita em pacote assinado pelo autor com desinstalação limpa (Política 10.2.7). Proibida republicação comercial paga do binário assinado da loja. **A Microsoft Corporation não presta suporte nem responde pelos textos em `source/assets/`.** |
+| **Código-Fonte Público (GitHub / Forks)** | **GNU AGPLv3 (`AGPL-3.0-only`)** ([`LICENSE`](LICENSE), [`docs/licensing.md`](docs/licensing.md)) | Liberdade para estudar, modificar, compilar, redistribuir e comercializar código derivado sob **GNU AGPLv3** (incluindo código de rede §13), preservada a atribuição ao autor original e sem interferência de termos proprietários. |
+| **Documentação Original, Textos Institucionais, Marcas Nominais e Ícones** | **Todos os Direitos Reservados (`All Rights Reserved`)** ([`AVISO DE COPYRIGHT E MARCAS_pt_BR.txt`](source/assets/COPYRIGHT/AVISO%20DE%20COPYRIGHT%20E%20MARCAS_pt_BR.txt)) | O código-fonte compila independentemente sem `source/assets/`. Forks devem elaborar sua própria documentação, `EULA`, Política de Privacidade e identidade visual, sem uso indevido da autoria ou nome do projeto original (`7(c)/(e)` AGPLv3). |
+| **Binário Oficial Gratuito na Microsoft Store** | **EULA Oficial + CLC (100% Gratuito)** ([`EULA_pt_BR.txt`](source/assets/EULA/EULA_pt_BR.txt), [`CLC_pt_BR.txt`](source/assets/CLC/CLC_pt_BR.txt)) | Contrato específico de usuário final para o pacote gratuito oficial na Store, com desinstalação limpa (Política 10.2.7), cláusula LGPLv3 §4(d)(0) para bibliotecas Qt 6 e zero suporte ou responsabilidade da **Microsoft Corporation**. |
 
 ---
 
@@ -157,7 +158,7 @@ Concrete_Mix_Designer_cpp/
 
 ### 6. Compilação, Testes e Empacotamento Enxuto
 
-- **Requisitos:** Qt **6.12.0** (`Core`, `Gui`, `Widgets`, `Charts`, `Sql`, `OpenGL`, `OpenGLWidgets`, `Test`), CMake 3.24+, Ninja, **MSVC 14.52 + Windows SDK `10.0.28000.0`** e/ou **MinGW-w64 GCC 15.1.0**.
+- **Requisitos:** Qt **6.12.0** (`Core`, `Gui`, `Widgets`, `Sql`, `OpenGL`, `OpenGLWidgets`, `Test`), CMake 3.24+, Ninja, **MSVC 14.52 + Windows SDK `10.0.28000.0`** e/ou **MinGW-w64 GCC 15.1.0**.
 - **Tarefas no VS Code (`.vscode/tasks.json`):**
   1. `Qt6: Compilar + Executar Concrete (MinGW)`
   2. `Qt6: Compilar + Executar Concrete (MSVC)`
@@ -175,14 +176,14 @@ Concrete_Mix_Designer_cpp/
 |---|---|
 | [`MANUAL.md`](MANUAL.md) | Manual do Usuário completo e formulação de engenharia |
 | [`OBSERVACAO.md`](OBSERVACAO.md) | Notas técnicas, auditoria UFPR TC031 e galeria de telas (`images/interfaces/`) |
-| [`docs/licensing.md`](docs/licensing.md) | Detalhes do Duplo Licenciamento (AGPLv3 + EULA/CLC Microsoft Store) |
+| [`docs/licensing.md`](docs/licensing.md) | Arquitetura híbrida: AGPLv3 (código), Direitos Reservados (`docs`/ativos) e EULA/CLC Microsoft Store |
 | [`docs/privacy-policy.md`](docs/privacy-policy.md) | Declaração Local-First e desinstalação limpa (Política 10.2.7) |
 | [`docs/architecture.md`](docs/architecture.md) | Arquitetura de software em camadas (`core`, `gui`, `cli`, `tests`) |
 | [`docs/cli-reference.md`](docs/cli-reference.md) | Referência completa da linha de comando e `find_VersionEditor` |
 | [`docs/compliance.md`](docs/compliance.md) / [`docs/matriz_rastreabilidade_normativa.md`](docs/matriz_rastreabilidade_normativa.md) | Conformidade ABNT NBR e matriz de rastreabilidade |
 | [`docs/security-model.md`](docs/security-model.md) / [`SECURITY.md`](SECURITY.md) | Modelo de segurança, escopo sanitizado e relato de vulnerabilidades |
 | [`docs/technical-audit-and-roadmap.md`](docs/technical-audit-and-roadmap.md) | Auditoria técnica contínua e roadmap evolutivo |
-| [`docs/release-v2026.11.22.0.md`](docs/release-v2026.11.22.0.md) | Notas de lançamento da versão atual |
+| [`docs/release-v2026.12.1.0.md`](docs/release-v2026.12.1.0.md) | Notas de lançamento da versão atual |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) / [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Diretrizes de contribuição e conduta da comunidade |
 
 </details>
@@ -193,15 +194,15 @@ Concrete_Mix_Designer_cpp/
 <details>
 <summary><h2>🇺🇸 English (United States)</h2></summary>
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author:** Fernando Nillsson Cidade ([`linceu_lighthouse@outlook.com`](mailto:linceu_lighthouse@outlook.com))  
 
 ---
 
 ### 1. Overview & "AS IS" Software Maturity Notice
 
-**Concrete Mix Designer** is a native **C++23 + Qt 6.12.0** desktop and CLI engineering suite for experimental Portland cement concrete mix design using the **IPT/EPUSP Method** (Helene & Terzian, 1992). It combines binary coarse aggregate packing optimization, ordinary least-squares regression (Abrams, Lyse, Molinari), an **in-memory SQLite 3 normative database (`:memory:`)**, interactive **Qt Charts** (`QuadChartWidget`, `IptUnifiedDiagramWidget`), a full **CLI**, and technical reporting in **HTML5**, **Markdown**, and **PDF**.
+**Concrete Mix Designer** is a native **C++23 + Qt 6.12.0** desktop and CLI engineering suite for experimental Portland cement concrete mix design using the **IPT/EPUSP Method** (Helene & Terzian, 1992). It combines binary coarse aggregate packing optimization, ordinary least-squares regression (Abrams, Lyse, Molinari), an **in-memory SQLite 3 normative database (`:memory:`)**, native pure-**`QPainter`** vector plots (`QuadChartWidget`, `IptUnifiedDiagramWidget`), a full **CLI**, and technical reporting in **HTML5**, **Markdown**, and **PDF**.
 
 > **⚠️ Free Auxiliary Software & Warranty Disclaimer:**  
 > **Concrete Mix Designer** is a **free, strictly auxiliary computational aid** for education and laboratory concrete mix-design research. **The program is NOT yet mature enough for definitive production deployment or commercial construction work.** Due to potential modeling limitations, human errors, or defects in the source code (across both applied mathematics and concrete materials technology), the software is supplied **"AS IS"**, without warranty of any kind. **All outputs must be checked manually, cross-verified against established commercial software, and confirmed via physical laboratory cylinder testing (ABNT NBR 5738 and NBR 5739)** under the user's sole responsibility.
@@ -212,7 +213,7 @@ Concrete_Mix_Designer_cpp/
 
 - **In-Memory Relational Database (`:memory:`):** [`NormativeDatabase`](source/core/NormativeDatabase.cpp) holds volatile RAM tables protected by `QRecursiveMutex` for **ABNT NBR 12655:2022** (CAA I–IV, Preparation Conditions A/B/C), **NBR 6118:2023** (Table 7.2 — CA/CP nominal cover & $D_{\max} \le 1.2 \cdot c_{\text{nom}}$), **NBR 7211:2022**, **NBR 7212:2025**, **NBR 8953:2015**, and **NBR 16697:2018**.
 - **Analytical Core (`core/`):** [`AggregateOptimizer`](source/core/AggregateOptimizer.cpp) ($15.04\text{ L}$ vessel), [`MortarContentOptimizer`](source/core/MortarContentOptimizer.cpp) (optimal $\alpha$ & pilot mixer batch), [`RegressionEngine`](source/core/RegressionEngine.cpp), [`MixDesignCalculator`](source/core/MixDesignCalculator.cpp), and [`ProjectData`](source/core/ProjectData.cpp) (6 presets `0..5` including **UFPR TC031**, `.cmdproj` JSON, and HTML5/MD/PDF reports).
-- **Dynamic Bilingual I18N (`source/language/`):** Live hot-switching between **Português (BR)** (`R$`) and **English (US)** (`$`) via `.qm` catalogs with automatic Windows 11 Light/Dark synchronization across all tabs, reports, charts, and the **9-tab About window** (`CLC / Licensing`, `Copyright`, and `Full Licenses` dropdown for 11 licenses).
+- **Dynamic Bilingual I18N (`source/language/`):** Live hot-switching between **Português (BR)** (`R$`) and **English (US)** (`$`) via `.qm` catalogs with automatic Windows 11 Light/Dark synchronization across all tabs, reports, charts, and the **9-tab About window** (`CLC / Legal Scope`, `Copyright`, and `Full Licenses` dropdown for 10 licenses).
 - **100% Local-First Privacy:** Zero telemetry, zero network requests, persisting only `QSettings("AppsCpp", "ConcreteMixDesign")` preferences and local execution logs under `%LOCALAPPDATA%\ConcreteMixDesigner\logs\` ([`docs/privacy-policy.md`](docs/privacy-policy.md#enus)).
 
 ---
@@ -244,7 +245,7 @@ Actual captures of every tab and interactive diagram in **Concrete Mix Designer*
 <p align="center">
   <img src="images/interfaces/en_US/Captura%20de%20tela%202026-10-26%20053938.png" alt="Tab 4 — Experimental Mixes and Complete 4-Quadrant IPT Diagram (en-US)" width="680"><br>
   <strong>Figure 4 (en-US) — Tab 4: Experimental Mixes &amp; Complete 4-Quadrant Diagram (IPT)</strong><br>
-  <em>Laboratory data for three trial mixes — Rich (<code>1:4.0</code>, <code>w/c = 0.4400</code>, <code>fcj = 40.5 MPa</code>), Medium (<code>1:5.0</code>, <code>w/c = 0.5200</code>, <code>32.8 MPa</code>), and Lean (<code>1:6.0</code>, <code>w/c = 0.6200</code>, <code>25.2 MPa</code>) — alongside the fitted Abrams, Lyse, and Molinari equations (with <code>R<sup>2</sup></code> metrics and target values <code>w/c = 0.534</code>, <code>m = 5.08</code>, <code>C = 360.0 kg/m<sup>3</sup></code>) and the interactive 2&times;2 Qt Charts grid with chart image export.</em>
+  <em>Laboratory data for three trial mixes — Rich (<code>1:4.0</code>, <code>w/c = 0.4400</code>, <code>fcj = 40.5 MPa</code>), Medium (<code>1:5.0</code>, <code>w/c = 0.5200</code>, <code>32.8 MPa</code>), and Lean (<code>1:6.0</code>, <code>w/c = 0.6200</code>, <code>25.2 MPa</code>) — alongside the fitted Abrams, Lyse, and Molinari equations (with <code>R<sup>2</sup></code> metrics and target values <code>w/c = 0.534</code>, <code>m = 5.08</code>, <code>C = 360.0 kg/m<sup>3</sup></code>) and the interactive 2&times;2 pure-<code>QPainter</code> grid with chart image export.</em>
 </p>
 
 <p align="center">
@@ -297,12 +298,13 @@ Actual captures of every tab and interactive diagram in **Concrete Mix Designer*
 
 ---
 
-### 4. Dual-Licensing Model
+### 4. Hybrid Licensing Architecture & Copyright Boundary
 
-| Distribution Channel | Governing License | Key Freedoms & Terms |
+| Layer / Channel | Governing Instrument | Freedoms & Legal Boundary |
 |---|---|---|
-| **Public Source Code (GitHub / Forks)** | **GNU AGPLv3** ([`docs/licensing.md`](docs/licensing.md#enus)) | Full freedom to inspect, modify, rebuild, redistribute, and freely alter [`source/assets/`](source/assets) documents in downstream forks, under AGPLv3 copyleft and author attribution. |
-| **Official Microsoft Store Package** | **Official EULA + CLC** ([`EULA_en_US.txt`](source/assets/EULA/EULA_en_US.txt), [`CLC_en_US.txt`](source/assets/CLC/CLC_en_US.txt)) | Free signed Store distribution with clean uninstall (Policy 10.2.7). Paid commercial repackaging of the signed Store binary is prohibited. **Microsoft Corporation provides no support and holds no liability for `source/assets/` files.** |
+| **Public Source Code (GitHub / Forks)** | **GNU AGPLv3 (`AGPL-3.0-only`)** ([`LICENSE`](LICENSE), [`docs/licensing.md`](docs/licensing.md#enus)) | Freedom to inspect, modify, rebuild, redistribute, and commercially offer derivative works under **GNU AGPLv3** (including §13 network copyleft), preserving author attribution without incompatible restrictions. |
+| **Original Docs, Institutional Texts, Marks & Icons** | **All Rights Reserved** ([`COPYRIGHT AND TRADEMARK NOTICE_en_US.txt`](source/assets/COPYRIGHT/COPYRIGHT%20AND%20TRADEMARK%20NOTICE_en_US.txt)) | Source compiles cleanly without `source/assets/`. Downstream forks must author their own manuals, `EULA`, Privacy Policy, and branding without misrepresenting origin or using author/project identity (`AGPLv3 §7(c)/(e)`). |
+| **Official Free Microsoft Store Package** | **Official EULA + CLC (100% Free)** ([`EULA_en_US.txt`](source/assets/EULA/EULA_en_US.txt), [`CLC_en_US.txt`](source/assets/CLC/CLC_en_US.txt)) | Store end-user terms for the free signed package featuring clean uninstall (Policy 10.2.7), **LGPLv3 §4(d)(0)** debug/relink notice for Qt 6, and zero support or liability from **Microsoft Corporation**. |
 
 ---
 
@@ -333,7 +335,7 @@ Concrete_Mix_Designer_cpp/
 
 ### 6. Building, Testing & Clean External Packaging
 
-- **Requirements:** Qt **6.12.0** (`Core`, `Gui`, `Widgets`, `Charts`, `Sql`, `OpenGL`, `OpenGLWidgets`, `Test`), CMake 3.24+, Ninja, **MSVC 14.52 + Windows SDK `10.0.28000.0`** and/or **MinGW-w64 GCC 15.1.0**.
+- **Requirements:** Qt **6.12.0** (`Core`, `Gui`, `Widgets`, `Sql`, `OpenGL`, `OpenGLWidgets`, `Test`), CMake 3.24+, Ninja, **MSVC 14.52 + Windows SDK `10.0.28000.0`** and/or **MinGW-w64 GCC 15.1.0**.
 - **VS Code Tasks (`.vscode/tasks.json`):**
   1. `Qt6: Compilar + Executar Concrete (MinGW)`
   2. `Qt6: Compilar + Executar Concrete (MSVC)`
@@ -351,14 +353,14 @@ Concrete_Mix_Designer_cpp/
 |---|---|
 | [`MANUAL.md`](MANUAL.md#part-2-operations-manual--civil-engineering-guide-english---us) | Full user guide & civil engineering formulas |
 | [`OBSERVACAO.md`](OBSERVACAO.md#enus) | Engineering notes, UFPR TC031 audit & screenshot gallery (`images/interfaces/`) |
-| [`docs/licensing.md`](docs/licensing.md#enus) | Dual-Licensing terms (AGPLv3 + Store EULA/CLC) |
+| [`docs/licensing.md`](docs/licensing.md#enus) | Hybrid licensing architecture (AGPLv3 + Reserved docs/assets + Store EULA/CLC) |
 | [`docs/privacy-policy.md`](docs/privacy-policy.md#enus) | Local-First privacy & clean uninstall (Policy 10.2.7) |
 | [`docs/architecture.md`](docs/architecture.md#enus) | Layered C++23 / Qt 6.12.0 software architecture |
 | [`docs/cli-reference.md`](docs/cli-reference.md#enus) | Complete CLI & `find_VersionEditor` command reference |
 | [`docs/compliance.md`](docs/compliance.md#enus) / [`docs/matriz_rastreabilidade_normativa.md`](docs/matriz_rastreabilidade_normativa.md#enus) | ABNT NBR compliance & traceability matrix |
 | [`docs/security-model.md`](docs/security-model.md#enus) / [`SECURITY.md`](SECURITY.md#enus) | Security model, sanitization & disclosure policy |
 | [`docs/technical-audit-and-roadmap.md`](docs/technical-audit-and-roadmap.md#enus) | Continuous technical audit & roadmap |
-| [`docs/release-v2026.11.22.0.md`](docs/release-v2026.11.22.0.md#enus) | Current release notes |
+| [`docs/release-v2026.12.1.0.md`](docs/release-v2026.12.1.0.md#enus) | Current release notes |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md#enus) / [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md#enus) | Contribution guidelines & community standards |
 
 </details>

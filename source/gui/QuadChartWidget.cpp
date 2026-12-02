@@ -1,23 +1,302 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
 #include "QuadChartWidget.hpp"
 #include "IptUnifiedDiagramWidget.hpp"
 #include "../language/GerenciadorTraducao.hpp"
-#include <QVBoxLayout>
-#include <QHBoxLayout>
-#include <QPainter>
-#include <QFileDialog>
-#include <QMessageBox>
-#include <QPen>
-#include <QFont>
+
 #include <QEvent>
-#include <QGuiApplication>
-#include <QStyleHints>
-#include <QPdfWriter>
+#include <QFileDialog>
+#include <QFontMetrics>
+#include <QGridLayout>
+#include <QHBoxLayout>
+#include <QMessageBox>
 #include <QPageLayout>
 #include <QPageSize>
-#include <cmath>
+#include <QPainter>
+#include <QPainterPath>
+#include <QPdfWriter>
+#include <QPen>
+#include <QPixmap>
+#include <QVBoxLayout>
 #include <algorithm>
+#include <cmath>
 
 namespace ConcreteMix {
+
+namespace {
+QString formatAxisNumber(double val, int decimals) {
+    if (std::abs(val) < 1e-9) {
+        val = 0.0;
+    }
+    return QString::number(val, 'f', decimals);
+}
+} // namespace
+
+EngineeringPlotWidget::EngineeringPlotWidget(QWidget *parent)
+    : QWidget(parent)
+{
+    setMinimumSize(280, 210);
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    setAttribute(Qt::WA_OpaquePaintEvent, true);
+}
+
+void EngineeringPlotWidget::clearData() {
+    m_curves.clear();
+    m_scatters.clear();
+    update();
+}
+
+void EngineeringPlotWidget::setTheme(bool isDark) {
+    if (m_isDark != isDark) {
+        m_isDark = isDark;
+        update();
+    }
+}
+
+void EngineeringPlotWidget::setTitles(const QString &title, const QString &xTitle, const QString &yTitle) {
+    m_title = title;
+    m_xTitle = xTitle;
+    m_yTitle = yTitle;
+    update();
+}
+
+void EngineeringPlotWidget::setAxesRanges(double xMin, double xMax, int xTicks, int xMinor, int xDecimals,
+                                          double yMin, double yMax, int yTicks, int yMinor, int yDecimals) {
+    m_xMin = xMin;
+    m_xMax = (xMax > xMin) ? xMax : (xMin + 1.0);
+    m_xTicks = std::max(2, xTicks);
+    m_xMinor = std::max(0, xMinor);
+    m_xDecimals = std::max(0, xDecimals);
+    m_yMin = yMin;
+    m_yMax = (yMax > yMin) ? yMax : (yMin + 1.0);
+    m_yTicks = std::max(2, yTicks);
+    m_yMinor = std::max(0, yMinor);
+    m_yDecimals = std::max(0, yDecimals);
+    update();
+}
+
+void EngineeringPlotWidget::addCurve(const CurveSeries &series) {
+    m_curves.push_back(series);
+    update();
+}
+
+void EngineeringPlotWidget::addScatter(const ScatterSeries &series) {
+    m_scatters.push_back(series);
+    update();
+}
+
+void EngineeringPlotWidget::paintEvent(QPaintEvent * /*event*/) {
+    QPainter painter(this);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+    painter.setRenderHint(QPainter::TextAntialiasing, true);
+
+    const QColor bgColor = m_isDark ? QColor(32, 33, 36) : Qt::white;
+    const QColor fgColor = m_isDark ? QColor(232, 234, 237) : QColor(32, 33, 36);
+    const QColor subColor = m_isDark ? QColor(189, 193, 198) : QColor(95, 99, 104);
+    const QColor borderColor = m_isDark ? QColor(95, 99, 104) : QColor(189, 193, 198);
+    const QColor majorGridColor = m_isDark ? QColor(58, 62, 68) : QColor(224, 228, 232);
+    const QColor minorGridColor = m_isDark ? QColor(44, 47, 52) : QColor(242, 244, 247);
+
+    painter.fillRect(rect(), bgColor);
+
+    const int W = width();
+    const int H = height();
+    if (W < 80 || H < 80) {
+        return;
+    }
+
+    QFont titleFont(QStringLiteral("Segoe UI"), 10, QFont::Bold);
+    QFont axisTitleFont(QStringLiteral("Segoe UI"), 8, QFont::DemiBold);
+    QFont tickFont(QStringLiteral("Segoe UI"), 8);
+    QFont legendFont(QStringLiteral("Segoe UI"), 8);
+
+    // Pre-calculate legend height (1 or 2 compact bottom rows)
+    struct LegendEntry {
+        QString label;
+        QColor color;
+        bool isScatter = false;
+        Qt::PenStyle penStyle = Qt::SolidLine;
+    };
+    QVector<LegendEntry> legends;
+    for (const auto &c : m_curves) {
+        if (!c.name.isEmpty()) {
+            legends.push_back({c.name, c.color, false, c.penStyle});
+        }
+    }
+    for (const auto &s : m_scatters) {
+        if (!s.name.isEmpty()) {
+            legends.push_back({s.name, s.color, true, Qt::SolidLine});
+        }
+    }
+
+    QFontMetrics legendFm(legendFont);
+    int legendRows = 1;
+    if (!legends.isEmpty()) {
+        int curX = 16;
+        const int maxRowW = std::max(120, W - 24);
+        for (const auto &item : legends) {
+            const int itemW = 20 + legendFm.horizontalAdvance(item.label) + 14;
+            if (curX > 16 && curX + itemW > maxRowW) {
+                ++legendRows;
+                curX = 16;
+            }
+            curX += itemW;
+        }
+    } else {
+        legendRows = 0;
+    }
+
+    const int marginLeft = 64;
+    const int marginRight = 22;
+    const int marginTop = 34;
+    const int legendH = legendRows * 18;
+    const int marginBottom = 42 + legendH + (legendRows > 0 ? 6 : 0);
+
+    const QRectF plotRect(marginLeft, marginTop,
+                          std::max(40, W - marginLeft - marginRight),
+                          std::max(40, H - marginTop - marginBottom));
+
+    // Title
+    painter.setFont(titleFont);
+    painter.setPen(fgColor);
+    painter.drawText(QRectF(8, 6, W - 16, 24), Qt::AlignCenter | Qt::TextSingleLine, m_title);
+
+    auto mapX = [&](double x) -> qreal {
+        return plotRect.left() + ((x - m_xMin) / (m_xMax - m_xMin)) * plotRect.width();
+    };
+    auto mapY = [&](double y) -> qreal {
+        return plotRect.bottom() - ((y - m_yMin) / (m_yMax - m_yMin)) * plotRect.height();
+    };
+
+    // Minor Grid
+    if (m_xMinor > 0 && m_xTicks >= 2) {
+        painter.setPen(QPen(minorGridColor, 1.0, Qt::DotLine));
+        const int totalSubX = (m_xTicks - 1) * (m_xMinor + 1);
+        for (int i = 1; i < totalSubX; ++i) {
+            if (i % (m_xMinor + 1) == 0) continue;
+            const double x = m_xMin + (m_xMax - m_xMin) * (static_cast<double>(i) / totalSubX);
+            const qreal px = mapX(x);
+            painter.drawLine(QPointF(px, plotRect.top()), QPointF(px, plotRect.bottom()));
+        }
+    }
+    if (m_yMinor > 0 && m_yTicks >= 2) {
+        painter.setPen(QPen(minorGridColor, 1.0, Qt::DotLine));
+        const int totalSubY = (m_yTicks - 1) * (m_yMinor + 1);
+        for (int i = 1; i < totalSubY; ++i) {
+            if (i % (m_yMinor + 1) == 0) continue;
+            const double y = m_yMin + (m_yMax - m_yMin) * (static_cast<double>(i) / totalSubY);
+            const qreal py = mapY(y);
+            painter.drawLine(QPointF(plotRect.left(), py), QPointF(plotRect.right(), py));
+        }
+    }
+
+    // Major Grid + Axis Tick Labels
+    painter.setFont(tickFont);
+    for (int i = 0; i < m_xTicks; ++i) {
+        const double frac = static_cast<double>(i) / (m_xTicks - 1);
+        const double xVal = m_xMin + (m_xMax - m_xMin) * frac;
+        const qreal px = mapX(xVal);
+        painter.setPen(QPen(majorGridColor, 1.0, Qt::SolidLine));
+        painter.drawLine(QPointF(px, plotRect.top()), QPointF(px, plotRect.bottom()));
+
+        painter.setPen(subColor);
+        const QString lbl = formatAxisNumber(xVal, m_xDecimals);
+        painter.drawText(QRectF(px - 32, plotRect.bottom() + 4, 64, 16), Qt::AlignCenter, lbl);
+    }
+
+    for (int i = 0; i < m_yTicks; ++i) {
+        const double frac = static_cast<double>(i) / (m_yTicks - 1);
+        const double yVal = m_yMin + (m_yMax - m_yMin) * frac;
+        const qreal py = mapY(yVal);
+        painter.setPen(QPen(majorGridColor, 1.0, Qt::SolidLine));
+        painter.drawLine(QPointF(plotRect.left(), py), QPointF(plotRect.right(), py));
+
+        painter.setPen(subColor);
+        const QString lbl = formatAxisNumber(yVal, m_yDecimals);
+        painter.drawText(QRectF(4, py - 9, marginLeft - 10, 18), Qt::AlignRight | Qt::AlignVCenter, lbl);
+    }
+
+    // Axis Frame
+    painter.setPen(QPen(borderColor, 1.2));
+    painter.drawRect(plotRect);
+
+    // Curves and Scatter clipped to Plot Area
+    painter.save();
+    painter.setClipRect(plotRect.adjusted(-1.0, -1.0, 1.0, 1.0));
+
+    for (const auto &curve : m_curves) {
+        if (curve.points.size() < 2) continue;
+        QPainterPath path;
+        bool started = false;
+        for (const QPointF &pt : curve.points) {
+            if (!std::isfinite(pt.x()) || !std::isfinite(pt.y())) continue;
+            const QPointF mapped(mapX(pt.x()), mapY(pt.y()));
+            if (!started) {
+                path.moveTo(mapped);
+                started = true;
+            } else {
+                path.lineTo(mapped);
+            }
+        }
+        if (started) {
+            QPen p(curve.color, curve.width, curve.penStyle, Qt::RoundCap, Qt::RoundJoin);
+            painter.setPen(p);
+            painter.setBrush(Qt::NoBrush);
+            painter.drawPath(path);
+        }
+    }
+
+    for (const auto &scatter : m_scatters) {
+        painter.setPen(QPen(bgColor, 1.5));
+        painter.setBrush(scatter.color);
+        for (const QPointF &pt : scatter.points) {
+            if (!std::isfinite(pt.x()) || !std::isfinite(pt.y())) continue;
+            painter.drawEllipse(QPointF(mapX(pt.x()), mapY(pt.y())), scatter.markerRadius, scatter.markerRadius);
+        }
+    }
+
+    painter.restore();
+
+    // Axis Titles
+    painter.setFont(axisTitleFont);
+    painter.setPen(fgColor);
+    painter.drawText(QRectF(plotRect.left(), plotRect.bottom() + 21, plotRect.width(), 18),
+                     Qt::AlignCenter | Qt::TextSingleLine, m_xTitle);
+
+    painter.save();
+    painter.translate(15, plotRect.center().y());
+    painter.rotate(-90.0);
+    painter.drawText(QRectF(-plotRect.height() / 2.0, -12, plotRect.height(), 24),
+                     Qt::AlignCenter | Qt::TextSingleLine, m_yTitle);
+    painter.restore();
+
+    // Legend Row(s)
+    if (!legends.isEmpty()) {
+        painter.setFont(legendFont);
+        int curX = 16;
+        qreal curY = plotRect.bottom() + 44;
+        const int maxRowW = std::max(120, W - 24);
+        for (const auto &item : legends) {
+            const int textW = legendFm.horizontalAdvance(item.label);
+            const int itemW = 20 + textW + 14;
+            if (curX > 16 && curX + itemW > maxRowW) {
+                curX = 16;
+                curY += 18;
+            }
+            if (item.isScatter) {
+                painter.setPen(QPen(fgColor, 1.0));
+                painter.setBrush(item.color);
+                painter.drawEllipse(QPointF(curX + 7, curY + 7), 4.0, 4.0);
+            } else {
+                painter.setPen(QPen(item.color, 2.2, item.penStyle));
+                painter.drawLine(QPointF(curX + 1, curY + 7), QPointF(curX + 15, curY + 7));
+            }
+            painter.setPen(subColor);
+            painter.drawText(QRectF(curX + 19, curY, textW + 4, 15), Qt::AlignLeft | Qt::AlignVCenter, item.label);
+            curX += itemW;
+        }
+    }
+}
 
 QuadChartWidget::QuadChartWidget(QWidget *parent)
     : QWidget(parent)
@@ -47,19 +326,16 @@ void QuadChartWidget::setupUI() {
     m_viewTabs = new QTabWidget(this);
     m_viewTabs->setDocumentMode(true);
 
-    // 1. Setup dos 4 gráficos para o diagrama unificado 2x2
-    setupAbramsChart();
-    setupLyseChart();
-    setupMolinariChart();
-    setupCostChart();
+    m_viewAbrams = new EngineeringPlotWidget(this);
+    m_viewLyse = new EngineeringPlotWidget(this);
+    m_viewMolinari = new EngineeringPlotWidget(this);
+    m_viewCost = new EngineeringPlotWidget(this);
 
-    // 1. Visão Unificada de 4 Quadrantes (Diagrama IPT clássico em grelha 2x2)
     m_quadWidget = new QWidget(this);
     auto grid = new QGridLayout(m_quadWidget);
     grid->setContentsMargins(4, 4, 4, 4);
     grid->setSpacing(6);
 
-    // Layout padrão do Diagrama de Dosagem de 4 Quadrantes:
     // [ Quadrante 1: Abrams (fcj x a/c) ] [ Quadrante 2: Lyse (m x a/c) ]
     // [ Quadrante 4: Custo/Consumo x m  ] [ Quadrante 3: Molinari (m x C) ]
     grid->addWidget(m_viewAbrams, 0, 0);
@@ -69,13 +345,7 @@ void QuadChartWidget::setupUI() {
 
     m_viewTabs->addTab(m_quadWidget, tr("📊 Diagrama Completo de 4 Quadrantes (IPT)"));
 
-    // 2. Setup dos 4 gráficos independentes para as abas ampliadas (sem colisão de QGraphicsScene)
-    m_chartAbramsZoom = new QChart();
-    m_chartAbramsZoom->setTitle(tr("1º Quadrante - Lei de Abrams (fcj x a/c)"));
-    m_chartAbramsZoom->legend()->setAlignment(Qt::AlignBottom);
-    m_chartAbramsZoom->setAnimationOptions(QChart::NoAnimation);
-    m_viewAbramsZoom = new QChartView(m_chartAbramsZoom, this);
-    m_viewAbramsZoom->setRenderHint(QPainter::Antialiasing);
+    m_viewAbramsZoom = new EngineeringPlotWidget(this);
     auto w1 = new QWidget();
     auto l1 = new QVBoxLayout(w1);
     l1->setContentsMargins(4, 4, 4, 4);
@@ -83,12 +353,7 @@ void QuadChartWidget::setupUI() {
     m_tabZoomWidgets[0] = w1;
     m_viewTabs->addTab(w1, tr("1º Quad: Abrams (fcj x a/c)"));
 
-    m_chartLyseZoom = new QChart();
-    m_chartLyseZoom->setTitle(tr("2º Quadrante - Lei de Lyse (m x a/c)"));
-    m_chartLyseZoom->legend()->setAlignment(Qt::AlignBottom);
-    m_chartLyseZoom->setAnimationOptions(QChart::NoAnimation);
-    m_viewLyseZoom = new QChartView(m_chartLyseZoom, this);
-    m_viewLyseZoom->setRenderHint(QPainter::Antialiasing);
+    m_viewLyseZoom = new EngineeringPlotWidget(this);
     auto w2 = new QWidget();
     auto l2 = new QVBoxLayout(w2);
     l2->setContentsMargins(4, 4, 4, 4);
@@ -96,12 +361,7 @@ void QuadChartWidget::setupUI() {
     m_tabZoomWidgets[1] = w2;
     m_viewTabs->addTab(w2, tr("2º Quad: Lyse (m x a/c)"));
 
-    m_chartMolinariZoom = new QChart();
-    m_chartMolinariZoom->setTitle(tr("3º Quadrante - Lei de Molinari (m x C)"));
-    m_chartMolinariZoom->legend()->setAlignment(Qt::AlignBottom);
-    m_chartMolinariZoom->setAnimationOptions(QChart::NoAnimation);
-    m_viewMolinariZoom = new QChartView(m_chartMolinariZoom, this);
-    m_viewMolinariZoom->setRenderHint(QPainter::Antialiasing);
+    m_viewMolinariZoom = new EngineeringPlotWidget(this);
     auto w3 = new QWidget();
     auto l3 = new QVBoxLayout(w3);
     l3->setContentsMargins(4, 4, 4, 4);
@@ -109,12 +369,7 @@ void QuadChartWidget::setupUI() {
     m_tabZoomWidgets[2] = w3;
     m_viewTabs->addTab(w3, tr("3º Quad: Molinari (m x C)"));
 
-    m_chartCostZoom = new QChart();
-    m_chartCostZoom->setTitle(tr("4º Quadrante - Consumo x Custo por m³"));
-    m_chartCostZoom->legend()->setAlignment(Qt::AlignBottom);
-    m_chartCostZoom->setAnimationOptions(QChart::NoAnimation);
-    m_viewCostZoom = new QChartView(m_chartCostZoom, this);
-    m_viewCostZoom->setRenderHint(QPainter::Antialiasing);
+    m_viewCostZoom = new EngineeringPlotWidget(this);
     auto w4 = new QWidget();
     auto l4 = new QVBoxLayout(w4);
     l4->setContentsMargins(4, 4, 4, 4);
@@ -122,107 +377,21 @@ void QuadChartWidget::setupUI() {
     m_tabZoomWidgets[3] = w4;
     m_viewTabs->addTab(w4, tr("4º Quad: Consumo e Custo"));
 
-    // 5. Composição Unificada de Eixos Cruzados Abrams / Lyse / Molinari (Nomograma IPT)
     m_iptUnifiedDiagram = new IptUnifiedDiagramWidget(this);
     m_viewTabs->addTab(m_iptUnifiedDiagram, tr("5° Abrams/Lyse/Molinari (IPT)"));
 
     mainLayout->addWidget(m_viewTabs);
-
-    bool isDark = (QGuiApplication::styleHints() && QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark);
-    updateTheme(isDark);
+    updateTheme(m_isDark);
 }
 
-void QuadChartWidget::applyFlatBackground(QChart *chart) {
-    if (!chart) return;
-    QColor bg = m_isDark ? QColor(32, 33, 36) : Qt::white;
-    chart->setBackgroundBrush(QBrush(bg));
-    chart->setBackgroundPen(QPen(Qt::NoPen));
-    chart->setPlotAreaBackgroundBrush(QBrush(bg));
-    chart->setPlotAreaBackgroundPen(QPen(m_isDark ? QColor(65, 68, 75) : QColor(210, 215, 225), 1.0));
-    chart->setPlotAreaBackgroundVisible(true);
-
-    QFont chartTitleFont("Segoe UI", 11, QFont::Bold);
-    chart->setTitleFont(chartTitleFont);
-    chart->setTitleBrush(QBrush(m_isDark ? QColor(245, 248, 255) : QColor(10, 15, 25)));
-    chart->setMargins(QMargins(12, 8, 12, 8));
-}
-
-void QuadChartWidget::configureValueAxis(QValueAxis *axis, int tickCount, int minorTickCount) {
-    if (!axis) return;
-    axis->setTickCount(tickCount);
-    axis->setMinorTickCount(minorTickCount);
-    axis->setGridLineVisible(true);
-    axis->setMinorGridLineVisible(true);
-
-    QPen majorGrid(m_isDark ? QColor(65, 68, 75) : QColor(215, 220, 228), 1.0, Qt::SolidLine);
-    QPen minorGrid(m_isDark ? QColor(48, 51, 56) : QColor(238, 241, 246), 0.75, Qt::DotLine);
-    axis->setGridLinePen(majorGrid);
-    axis->setMinorGridLinePen(minorGrid);
-
-    QPen linePen(m_isDark ? QColor(160, 165, 175) : QColor(90, 95, 105), 1.2, Qt::SolidLine);
-    axis->setLinePen(linePen);
-
-    // Fontes grandes e em negrito para máxima legibilidade das escalas
-    QFont labelFont("Segoe UI", 10, QFont::Bold);
-    axis->setLabelsFont(labelFont);
-    axis->setLabelsColor(m_isDark ? QColor(250, 250, 255) : QColor(15, 20, 30));
-
-    QFont titleFont("Segoe UI", 10, QFont::Bold);
-    axis->setTitleFont(titleFont);
-    axis->setTitleBrush(QBrush(m_isDark ? QColor(245, 248, 255) : QColor(10, 15, 25)));
-}
-
-void QuadChartWidget::setupAbramsChart() {
-    m_chartAbrams = new QChart();
-    m_chartAbrams->setTitle(tr("1º Quadrante - Lei de Abrams (fcj x a/c)"));
-    m_chartAbrams->legend()->setAlignment(Qt::AlignBottom);
-    m_chartAbrams->setAnimationOptions(QChart::NoAnimation);
-    applyFlatBackground(m_chartAbrams);
-
-    m_viewAbrams = new QChartView(m_chartAbrams, this);
-    m_viewAbrams->setRenderHint(QPainter::Antialiasing);
-}
-
-void QuadChartWidget::setupLyseChart() {
-    m_chartLyse = new QChart();
-    m_chartLyse->setTitle(tr("2º Quadrante - Lei de Lyse (m x a/c)"));
-    m_chartLyse->legend()->setAlignment(Qt::AlignBottom);
-    m_chartLyse->setAnimationOptions(QChart::NoAnimation);
-    applyFlatBackground(m_chartLyse);
-
-    m_viewLyse = new QChartView(m_chartLyse, this);
-    m_viewLyse->setRenderHint(QPainter::Antialiasing);
-}
-
-void QuadChartWidget::setupMolinariChart() {
-    m_chartMolinari = new QChart();
-    m_chartMolinari->setTitle(tr("3º Quadrante - Lei de Molinari (m x C)"));
-    m_chartMolinari->legend()->setAlignment(Qt::AlignBottom);
-    m_chartMolinari->setAnimationOptions(QChart::NoAnimation);
-    applyFlatBackground(m_chartMolinari);
-
-    m_viewMolinari = new QChartView(m_chartMolinari, this);
-    m_viewMolinari->setRenderHint(QPainter::Antialiasing);
-}
-
-void QuadChartWidget::setupCostChart() {
-    m_chartCost = new QChart();
-    m_chartCost->setTitle(tr("4º Quadrante - Consumo x Custo por m³"));
-    m_chartCost->legend()->setAlignment(Qt::AlignBottom);
-    m_chartCost->setAnimationOptions(QChart::NoAnimation);
-    applyFlatBackground(m_chartCost);
-
-    m_viewCost = new QChartView(m_chartCost, this);
-    m_viewCost->setRenderHint(QPainter::Antialiasing);
-}
-
-void QuadChartWidget::populateAbrams(QChart *chart, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes) {
-    if (!chart) return;
-    chart->removeAllSeries();
-    for (auto ax : chart->axes()) chart->removeAxis(ax);
-    applyFlatBackground(chart);
-
-    chart->setTitle(tr("1º Quadrante - Lei de Abrams (fcj x a/c)"));
+void QuadChartWidget::populateAbrams(EngineeringPlotWidget *plot, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes) {
+    if (!plot) return;
+    plot->clearData();
+    plot->setTitles(
+        tr("1º Quadrante - Lei de Abrams (fcj x a/c)"),
+        tr("Relação Água/Cimento (a/c)"),
+        tr("Resistência fcj (MPa)")
+    );
 
     bool hasData = false;
     for (const auto& mix : experimentalMixes) {
@@ -232,33 +401,19 @@ void QuadChartWidget::populateAbrams(QChart *chart, const MixDesignResult& resul
         }
     }
     if (!hasData || result.targetWaterCement <= 0.0) {
-        auto axisX = new QValueAxis();
-        axisX->setTitleText(tr("Relação Água/Cimento (a/c)"));
-        axisX->setRange(0.20, 0.80);
-        axisX->setLabelFormat("%.2f");
-        configureValueAxis(axisX, 7, 4);
-        chart->addAxis(axisX, Qt::AlignBottom);
-
-        auto axisY = new QValueAxis();
-        axisY->setTitleText(tr("Resistência fcj (MPa)"));
-        axisY->setRange(0.0, 50.0);
-        axisY->setLabelFormat("%.0f");
-        configureValueAxis(axisY, 6, 4);
-        chart->addAxis(axisY, Qt::AlignLeft);
+        plot->setAxesRanges(0.20, 0.80, 7, 4, 2, 0.0, 80.0, 5, 4, 0);
         return;
     }
 
-    auto scatterAbrams = new QScatterSeries();
-    scatterAbrams->setName(tr("Pontos Experimentais"));
-    scatterAbrams->setMarkerShape(QScatterSeries::MarkerShapeCircle);
-    scatterAbrams->setMarkerSize(12.0);
-    scatterAbrams->setColor(QColor(220, 53, 69)); // Red
+    EngineeringPlotWidget::ScatterSeries scatter;
+    scatter.name = tr("Pontos Experimentais");
+    scatter.color = QColor(220, 53, 69);
+    scatter.markerRadius = 5.5;
 
     double minAc = 1.0, maxAc = 0.0;
     double minFcj = 100.0, maxFcj = 0.0;
-
     for (const auto& mix : experimentalMixes) {
-        scatterAbrams->append(mix.waterCementRatio, mix.compressiveStrength28d);
+        scatter.points.append(QPointF(mix.waterCementRatio, mix.compressiveStrength28d));
         minAc = std::min(minAc, mix.waterCementRatio);
         maxAc = std::max(maxAc, mix.waterCementRatio);
         minFcj = std::min(minFcj, mix.compressiveStrength28d);
@@ -274,71 +429,48 @@ void QuadChartWidget::populateAbrams(QChart *chart, const MixDesignResult& resul
     double xStart = std::max(0.10, minAc - xMargin);
     double xEnd = maxAc + xMargin;
 
-    auto lineAbrams = new QLineSeries();
-    lineAbrams->setName(tr("Curva de Regressão"));
-    QPen penCurve(QColor(0, 122, 255), 2.5);
-    lineAbrams->setPen(penCurve);
-
-    for (double x = xStart; x <= xEnd; x += (xEnd - xStart) / 60.0) {
-        lineAbrams->append(x, result.abramsPoly.evaluate(x));
+    EngineeringPlotWidget::CurveSeries lineAbrams;
+    lineAbrams.name = tr("Curva de Regressão");
+    lineAbrams.color = QColor(0, 122, 255);
+    lineAbrams.width = 2.5;
+    for (int i = 0; i <= 60; ++i) {
+        const double x = xStart + (xEnd - xStart) * (static_cast<double>(i) / 60.0);
+        lineAbrams.points.append(QPointF(x, result.abramsPoly.evaluate(x)));
     }
 
-    // Linhas guia do ponto ótimo (fcj_alvo -> ac_alvo)
-    auto guideAbramsH = new QLineSeries();
-    guideAbramsH->setName(tr("fcj de dosagem = %1 MPa").arg(result.fcj, 0, 'f', 2));
-    QPen penGuide(QColor(40, 167, 69), 2.0, Qt::DashLine);
-    guideAbramsH->setPen(penGuide);
-    guideAbramsH->append(xStart, result.fcj);
-    guideAbramsH->append(result.targetWaterCement, result.fcj);
+    EngineeringPlotWidget::CurveSeries guideH;
+    guideH.name = tr("fcj de dosagem = %1 MPa").arg(result.fcj, 0, 'f', 2);
+    guideH.color = QColor(40, 167, 69);
+    guideH.width = 2.0;
+    guideH.penStyle = Qt::DashLine;
+    guideH.points = {QPointF(xStart, result.fcj), QPointF(result.targetWaterCement, result.fcj)};
 
-    auto guideAbramsV = new QLineSeries();
-    guideAbramsV->setName(tr("a/c ótimo = %1").arg(result.targetWaterCement, 0, 'f', 3));
-    guideAbramsV->setPen(penGuide);
-    guideAbramsV->append(result.targetWaterCement, result.fcj);
-    guideAbramsV->append(result.targetWaterCement, 0.0);
-
-    chart->addSeries(lineAbrams);
-    chart->addSeries(guideAbramsH);
-    chart->addSeries(guideAbramsV);
-    chart->addSeries(scatterAbrams);
-
-    auto axisXAbrams = new QValueAxis();
-    axisXAbrams->setTitleText(tr("Relação Água/Cimento (a/c)"));
-    axisXAbrams->setRange(xStart, xEnd);
-    axisXAbrams->setLabelFormat("%.2f");
-    configureValueAxis(axisXAbrams, 8, 4);
-    chart->addAxis(axisXAbrams, Qt::AlignBottom);
+    EngineeringPlotWidget::CurveSeries guideV;
+    guideV.name = tr("a/c ótimo = %1").arg(result.targetWaterCement, 0, 'f', 3);
+    guideV.color = QColor(40, 167, 69);
+    guideV.width = 2.0;
+    guideV.penStyle = Qt::DashLine;
+    guideV.points = {QPointF(result.targetWaterCement, result.fcj), QPointF(result.targetWaterCement, 0.0)};
 
     double yEndFc = std::ceil((maxFcj * 1.25) / 10.0) * 10.0;
     if (yEndFc < 40.0) yEndFc = 40.0;
-    int ticksFc = static_cast<int>(yEndFc / 10.0) + 1;
-    if (ticksFc < 5) ticksFc = 5;
-    if (ticksFc > 8) ticksFc = 7;
+    int ticksFc = std::clamp(static_cast<int>(yEndFc / 10.0) + 1, 5, 7);
 
-    auto axisYAbrams = new QValueAxis();
-    axisYAbrams->setTitleText(tr("Resistência fcj (MPa)"));
-    axisYAbrams->setRange(0.0, yEndFc);
-    axisYAbrams->setLabelFormat("%.0f");
-    configureValueAxis(axisYAbrams, ticksFc, 4);
-    chart->addAxis(axisYAbrams, Qt::AlignLeft);
-
-    lineAbrams->attachAxis(axisXAbrams);
-    lineAbrams->attachAxis(axisYAbrams);
-    guideAbramsH->attachAxis(axisXAbrams);
-    guideAbramsH->attachAxis(axisYAbrams);
-    guideAbramsV->attachAxis(axisXAbrams);
-    guideAbramsV->attachAxis(axisYAbrams);
-    scatterAbrams->attachAxis(axisXAbrams);
-    scatterAbrams->attachAxis(axisYAbrams);
+    plot->setAxesRanges(xStart, xEnd, 8, 4, 2, 0.0, yEndFc, ticksFc, 4, 0);
+    plot->addCurve(lineAbrams);
+    plot->addCurve(guideH);
+    plot->addCurve(guideV);
+    plot->addScatter(scatter);
 }
 
-void QuadChartWidget::populateLyse(QChart *chart, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes) {
-    if (!chart) return;
-    chart->removeAllSeries();
-    for (auto ax : chart->axes()) chart->removeAxis(ax);
-    applyFlatBackground(chart);
-
-    chart->setTitle(tr("2º Quadrante - Lei de Lyse (m x a/c)"));
+void QuadChartWidget::populateLyse(EngineeringPlotWidget *plot, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes) {
+    if (!plot) return;
+    plot->clearData();
+    plot->setTitles(
+        tr("2º Quadrante - Lei de Lyse (m x a/c)"),
+        tr("Relação Água/Cimento (a/c)"),
+        tr("Traço Seco Total m (1:m)")
+    );
 
     bool hasData = false;
     for (const auto& mix : experimentalMixes) {
@@ -348,32 +480,19 @@ void QuadChartWidget::populateLyse(QChart *chart, const MixDesignResult& result,
         }
     }
     if (!hasData || result.targetWaterCement <= 0.0) {
-        auto axisX = new QValueAxis();
-        axisX->setTitleText(tr("Relação Água/Cimento (a/c)"));
-        axisX->setRange(0.20, 0.80);
-        axisX->setLabelFormat("%.2f");
-        configureValueAxis(axisX, 7, 4);
-        chart->addAxis(axisX, Qt::AlignBottom);
-
-        auto axisY = new QValueAxis();
-        axisY->setTitleText(tr("Traço Seco Total m (1:m)"));
-        axisY->setRange(0.0, 12.0);
-        axisY->setLabelFormat("%.1f");
-        configureValueAxis(axisY, 7, 3);
-        chart->addAxis(axisY, Qt::AlignLeft);
+        plot->setAxesRanges(0.20, 0.80, 7, 4, 2, 0.0, 12.0, 7, 3, 1);
         return;
     }
 
-    auto scatterLyse = new QScatterSeries();
-    scatterLyse->setName(tr("Pontos Experimentais"));
-    scatterLyse->setMarkerShape(QScatterSeries::MarkerShapeCircle);
-    scatterLyse->setMarkerSize(12.0);
-    scatterLyse->setColor(QColor(220, 53, 69));
+    EngineeringPlotWidget::ScatterSeries scatter;
+    scatter.name = tr("Pontos Experimentais");
+    scatter.color = QColor(220, 53, 69);
+    scatter.markerRadius = 5.5;
 
     double minAc = 1.0, maxAc = 0.0;
     double minM = 10.0, maxM = 0.0;
     for (const auto& mix : experimentalMixes) {
-        scatterLyse->append(mix.waterCementRatio, mix.dryRatioM);
+        scatter.points.append(QPointF(mix.waterCementRatio, mix.dryRatioM));
         minAc = std::min(minAc, mix.waterCementRatio);
         maxAc = std::max(maxAc, mix.waterCementRatio);
         minM = std::min(minM, mix.dryRatioM);
@@ -389,70 +508,48 @@ void QuadChartWidget::populateLyse(QChart *chart, const MixDesignResult& result,
     double xStart = std::max(0.10, minAc - xMargin);
     double xEnd = maxAc + xMargin;
 
-    auto lineLyse = new QLineSeries();
-    lineLyse->setName(tr("Reta de Lyse"));
-    QPen penLyse(QColor(40, 167, 69), 2.5);
-    lineLyse->setPen(penLyse);
-
-    for (double x = xStart; x <= xEnd; x += (xEnd - xStart) / 40.0) {
-        lineLyse->append(x, result.lyseLinear.evaluate(x));
+    EngineeringPlotWidget::CurveSeries lineLyse;
+    lineLyse.name = tr("Reta de Lyse");
+    lineLyse.color = QColor(40, 167, 69);
+    lineLyse.width = 2.5;
+    for (int i = 0; i <= 40; ++i) {
+        const double x = xStart + (xEnd - xStart) * (static_cast<double>(i) / 40.0);
+        lineLyse.points.append(QPointF(x, result.lyseLinear.evaluate(x)));
     }
 
-    QPen penGuide(QColor(40, 167, 69), 2.0, Qt::DashLine);
-    auto guideLyseV = new QLineSeries();
-    guideLyseV->setName(tr("a/c = %1").arg(result.targetWaterCement, 0, 'f', 3));
-    guideLyseV->setPen(penGuide);
-    guideLyseV->append(result.targetWaterCement, 0.0);
-    guideLyseV->append(result.targetWaterCement, result.targetDryMixM);
+    EngineeringPlotWidget::CurveSeries guideV;
+    guideV.name = tr("a/c = %1").arg(result.targetWaterCement, 0, 'f', 3);
+    guideV.color = QColor(40, 167, 69);
+    guideV.width = 2.0;
+    guideV.penStyle = Qt::DashLine;
+    guideV.points = {QPointF(result.targetWaterCement, 0.0), QPointF(result.targetWaterCement, result.targetDryMixM)};
 
-    auto guideLyseH = new QLineSeries();
-    guideLyseH->setName(tr("m ótimo = %1").arg(result.targetDryMixM, 0, 'f', 2));
-    guideLyseH->setPen(penGuide);
-    guideLyseH->append(result.targetWaterCement, result.targetDryMixM);
-    guideLyseH->append(xEnd, result.targetDryMixM);
-
-    chart->addSeries(lineLyse);
-    chart->addSeries(guideLyseV);
-    chart->addSeries(guideLyseH);
-    chart->addSeries(scatterLyse);
-
-    auto axisXLyse = new QValueAxis();
-    axisXLyse->setTitleText(tr("Relação Água/Cimento (a/c)"));
-    axisXLyse->setRange(xStart, xEnd);
-    axisXLyse->setLabelFormat("%.2f");
-    configureValueAxis(axisXLyse, 8, 4);
-    chart->addAxis(axisXLyse, Qt::AlignBottom);
+    EngineeringPlotWidget::CurveSeries guideH;
+    guideH.name = tr("m ótimo = %1").arg(result.targetDryMixM, 0, 'f', 2);
+    guideH.color = QColor(40, 167, 69);
+    guideH.width = 2.0;
+    guideH.penStyle = Qt::DashLine;
+    guideH.points = {QPointF(result.targetWaterCement, result.targetDryMixM), QPointF(xEnd, result.targetDryMixM)};
 
     double yEndM = std::ceil((maxM * 1.25) / 2.0) * 2.0;
     if (yEndM < 8.0) yEndM = 8.0;
-    int ticksM = static_cast<int>(yEndM / 2.0) + 1;
-    if (ticksM < 5) ticksM = 5;
-    if (ticksM > 8) ticksM = 7;
+    int ticksM = std::clamp(static_cast<int>(yEndM / 2.0) + 1, 5, 7);
 
-    auto axisYLyse = new QValueAxis();
-    axisYLyse->setTitleText(tr("Traço Seco Total m (1:m)"));
-    axisYLyse->setRange(0.0, yEndM);
-    axisYLyse->setLabelFormat("%.1f");
-    configureValueAxis(axisYLyse, ticksM, 3);
-    chart->addAxis(axisYLyse, Qt::AlignLeft);
-
-    lineLyse->attachAxis(axisXLyse);
-    lineLyse->attachAxis(axisYLyse);
-    guideLyseV->attachAxis(axisXLyse);
-    guideLyseV->attachAxis(axisYLyse);
-    guideLyseH->attachAxis(axisXLyse);
-    guideLyseH->attachAxis(axisYLyse);
-    scatterLyse->attachAxis(axisXLyse);
-    scatterLyse->attachAxis(axisYLyse);
+    plot->setAxesRanges(xStart, xEnd, 8, 4, 2, 0.0, yEndM, ticksM, 3, 1);
+    plot->addCurve(lineLyse);
+    plot->addCurve(guideV);
+    plot->addCurve(guideH);
+    plot->addScatter(scatter);
 }
 
-void QuadChartWidget::populateMolinari(QChart *chart, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes) {
-    if (!chart) return;
-    chart->removeAllSeries();
-    for (auto ax : chart->axes()) chart->removeAxis(ax);
-    applyFlatBackground(chart);
-
-    chart->setTitle(tr("3º Quadrante - Lei de Molinari (m x C)"));
+void QuadChartWidget::populateMolinari(EngineeringPlotWidget *plot, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes) {
+    if (!plot) return;
+    plot->clearData();
+    plot->setTitles(
+        tr("3º Quadrante - Lei de Molinari (m x C)"),
+        tr("Consumo de Cimento C (kg/m³)"),
+        tr("Traço Seco Total m (1:m)")
+    );
 
     bool hasData = false;
     for (const auto& mix : experimentalMixes) {
@@ -462,32 +559,19 @@ void QuadChartWidget::populateMolinari(QChart *chart, const MixDesignResult& res
         }
     }
     if (!hasData || result.targetCementConsumption <= 0.0) {
-        auto axisX = new QValueAxis();
-        axisX->setTitleText(tr("Consumo de Cimento C (kg/m³)"));
-        axisX->setRange(200.0, 600.0);
-        axisX->setLabelFormat("%.0f");
-        configureValueAxis(axisX, 9, 4);
-        chart->addAxis(axisX, Qt::AlignBottom);
-
-        auto axisY = new QValueAxis();
-        axisY->setTitleText(tr("Traço Seco Total m (1:m)"));
-        axisY->setRange(0.0, 12.0);
-        axisY->setLabelFormat("%.1f");
-        configureValueAxis(axisY, 7, 3);
-        chart->addAxis(axisY, Qt::AlignLeft);
+        plot->setAxesRanges(200.0, 600.0, 9, 4, 0, 0.0, 12.0, 7, 3, 1);
         return;
     }
 
-    auto scatterMolinari = new QScatterSeries();
-    scatterMolinari->setName(tr("Pontos Experimentais"));
-    scatterMolinari->setMarkerShape(QScatterSeries::MarkerShapeCircle);
-    scatterMolinari->setMarkerSize(12.0);
-    scatterMolinari->setColor(QColor(220, 53, 69));
+    EngineeringPlotWidget::ScatterSeries scatter;
+    scatter.name = tr("Pontos Experimentais");
+    scatter.color = QColor(220, 53, 69);
+    scatter.markerRadius = 5.5;
 
     double minC = 1000.0, maxC = 0.0;
     double maxM = 0.0;
     for (const auto& mix : experimentalMixes) {
-        scatterMolinari->append(mix.cementConsumption, mix.dryRatioM);
+        scatter.points.append(QPointF(mix.cementConsumption, mix.dryRatioM));
         minC = std::min(minC, mix.cementConsumption);
         maxC = std::max(maxC, mix.cementConsumption);
         maxM = std::max(maxM, mix.dryRatioM);
@@ -499,90 +583,55 @@ void QuadChartWidget::populateMolinari(QChart *chart, const MixDesignResult& res
     double cStart = std::max(150.0, minC - 60.0);
     double cEnd = maxC + 60.0;
 
-    auto lineMolinari = new QLineSeries();
-    lineMolinari->setName(tr("Curva de Molinari"));
-    QPen penMoli(QColor(255, 149, 0), 2.5); // Orange
-    lineMolinari->setPen(penMoli);
-
-    for (double c = cStart; c <= cEnd; c += (cEnd - cStart) / 50.0) {
-        lineMolinari->append(c, result.molinariPoly.evaluate(c));
+    EngineeringPlotWidget::CurveSeries lineMolinari;
+    lineMolinari.name = tr("Curva de Molinari");
+    lineMolinari.color = QColor(255, 149, 0);
+    lineMolinari.width = 2.5;
+    for (int i = 0; i <= 50; ++i) {
+        const double c = cStart + (cEnd - cStart) * (static_cast<double>(i) / 50.0);
+        lineMolinari.points.append(QPointF(c, result.molinariPoly.evaluate(c)));
     }
 
-    QPen penGuide(QColor(40, 167, 69), 2.0, Qt::DashLine);
-    auto guideMoliH = new QLineSeries();
-    guideMoliH->setName(tr("m = %1").arg(result.targetDryMixM, 0, 'f', 2));
-    guideMoliH->setPen(penGuide);
-    guideMoliH->append(cStart, result.targetDryMixM);
-    guideMoliH->append(result.targetCementConsumption, result.targetDryMixM);
+    EngineeringPlotWidget::CurveSeries guideH;
+    guideH.name = tr("m = %1").arg(result.targetDryMixM, 0, 'f', 2);
+    guideH.color = QColor(40, 167, 69);
+    guideH.width = 2.0;
+    guideH.penStyle = Qt::DashLine;
+    guideH.points = {QPointF(cStart, result.targetDryMixM), QPointF(result.targetCementConsumption, result.targetDryMixM)};
 
-    auto guideMoliV = new QLineSeries();
-    guideMoliV->setName(tr("Consumo C = %1 kg/m³").arg(result.targetCementConsumption, 0, 'f', 1));
-    guideMoliV->setPen(penGuide);
-    guideMoliV->append(result.targetCementConsumption, result.targetDryMixM);
-    guideMoliV->append(result.targetCementConsumption, 0.0);
-
-    chart->addSeries(lineMolinari);
-    chart->addSeries(guideMoliH);
-    chart->addSeries(guideMoliV);
-    chart->addSeries(scatterMolinari);
-
-    auto axisXMolinari = new QValueAxis();
-    axisXMolinari->setTitleText(tr("Consumo de Cimento C (kg/m³)"));
-    axisXMolinari->setRange(cStart, cEnd);
-    axisXMolinari->setLabelFormat("%.0f");
-    configureValueAxis(axisXMolinari, 9, 4);
-    chart->addAxis(axisXMolinari, Qt::AlignBottom);
+    EngineeringPlotWidget::CurveSeries guideV;
+    guideV.name = tr("Consumo C = %1 kg/m³").arg(result.targetCementConsumption, 0, 'f', 1);
+    guideV.color = QColor(40, 167, 69);
+    guideV.width = 2.0;
+    guideV.penStyle = Qt::DashLine;
+    guideV.points = {QPointF(result.targetCementConsumption, result.targetDryMixM), QPointF(result.targetCementConsumption, 0.0)};
 
     double yEndMoli = std::ceil((maxM * 1.25) / 2.0) * 2.0;
     if (yEndMoli < 8.0) yEndMoli = 8.0;
-    int ticksMoli = static_cast<int>(yEndMoli / 2.0) + 1;
-    if (ticksMoli < 5) ticksMoli = 5;
-    if (ticksMoli > 8) ticksMoli = 7;
+    int ticksMoli = std::clamp(static_cast<int>(yEndMoli / 2.0) + 1, 5, 7);
 
-    auto axisYMolinari = new QValueAxis();
-    axisYMolinari->setTitleText(tr("Traço Seco Total m (1:m)"));
-    axisYMolinari->setRange(0.0, yEndMoli);
-    axisYMolinari->setLabelFormat("%.1f");
-    configureValueAxis(axisYMolinari, ticksMoli, 3);
-    chart->addAxis(axisYMolinari, Qt::AlignLeft);
-
-    lineMolinari->attachAxis(axisXMolinari);
-    lineMolinari->attachAxis(axisYMolinari);
-    guideMoliH->attachAxis(axisXMolinari);
-    guideMoliH->attachAxis(axisYMolinari);
-    guideMoliV->attachAxis(axisXMolinari);
-    guideMoliV->attachAxis(axisYMolinari);
-    scatterMolinari->attachAxis(axisXMolinari);
-    scatterMolinari->attachAxis(axisYMolinari);
+    plot->setAxesRanges(cStart, cEnd, 9, 4, 0, 0.0, yEndMoli, ticksMoli, 3, 1);
+    plot->addCurve(lineMolinari);
+    plot->addCurve(guideH);
+    plot->addCurve(guideV);
+    plot->addScatter(scatter);
 }
 
-void QuadChartWidget::populateCost(QChart *chart, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes) {
-    if (!chart) return;
-    chart->removeAllSeries();
-    for (auto ax : chart->axes()) chart->removeAxis(ax);
-    applyFlatBackground(chart);
-
-    chart->setTitle(tr("4º Quadrante - Consumo x Custo por m³"));
-
-    if (result.targetCementConsumption <= 0.0 || result.costPerM3Analytical.totalCost <= 0.0) {
-        auto axisX = new QValueAxis();
-        axisX->setTitleText(tr("Consumo de Cimento C (kg/m³)"));
-        axisX->setRange(200.0, 600.0);
-        axisX->setLabelFormat("%.0f");
-        configureValueAxis(axisX, 9, 4);
-        chart->addAxis(axisX, Qt::AlignBottom);
-
-        const QString curr = Language::GerenciadorTraducao::currencySymbol();
-        auto axisY = new QValueAxis();
-        axisY->setTitleText(tr("Custo Estimado (%1/m³)").arg(curr));
-        axisY->setRange(0.0, 600.0);
-        axisY->setLabelFormat("%.0f");
-        configureValueAxis(axisY, 7, 4);
-        chart->addAxis(axisY, Qt::AlignLeft);
-        return;
-    }
+void QuadChartWidget::populateCost(EngineeringPlotWidget *plot, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes) {
+    if (!plot) return;
+    plot->clearData();
 
     const QString curr = Language::GerenciadorTraducao::currencySymbol();
+    plot->setTitles(
+        tr("4º Quadrante - Consumo x Custo por m³"),
+        tr("Consumo de Cimento C (kg/m³)"),
+        tr("Custo Estimado (%1/m³)").arg(curr)
+    );
+
+    if (result.targetCementConsumption <= 0.0 || result.costPerM3Analytical.totalCost <= 0.0) {
+        plot->setAxesRanges(200.0, 600.0, 9, 4, 0, 0.0, 600.0, 7, 4, 0);
+        return;
+    }
 
     double minC = 1000.0, maxC = 0.0;
     for (const auto& mix : experimentalMixes) {
@@ -595,60 +644,39 @@ void QuadChartWidget::populateCost(QChart *chart, const MixDesignResult& result,
     double cStart = std::max(150.0, minC - 60.0);
     double cEnd = maxC + 60.0;
 
-    auto lineCost = new QLineSeries();
-    lineCost->setName(tr("Custo Total (%1/m³) x Consumo").arg(curr));
-    QPen penCost(QColor(175, 82, 222), 2.5); // Purple
-    lineCost->setPen(penCost);
-
-    double costUnitRate = (result.costPerM3Analytical.totalCost / (result.targetCementConsumption > 0.0 ? result.targetCementConsumption : 350.0));
-    for (double c = cStart; c <= cEnd; c += (cEnd - cStart) / 40.0) {
-        lineCost->append(c, c * costUnitRate);
+    EngineeringPlotWidget::CurveSeries lineCost;
+    lineCost.name = tr("Custo Total (%1/m³) x Consumo").arg(curr);
+    lineCost.color = QColor(175, 82, 222);
+    lineCost.width = 2.5;
+    const double costUnitRate = result.costPerM3Analytical.totalCost / (result.targetCementConsumption > 0.0 ? result.targetCementConsumption : 350.0);
+    for (int i = 0; i <= 40; ++i) {
+        const double c = cStart + (cEnd - cStart) * (static_cast<double>(i) / 40.0);
+        lineCost.points.append(QPointF(c, c * costUnitRate));
     }
 
-    QPen penGuide(QColor(40, 167, 69), 2.0, Qt::DashLine);
-    auto guideCostV = new QLineSeries();
-    guideCostV->setName(tr("C = %1 kg/m³").arg(result.targetCementConsumption, 0, 'f', 1));
-    guideCostV->setPen(penGuide);
-    guideCostV->append(result.targetCementConsumption, 0.0);
-    guideCostV->append(result.targetCementConsumption, result.costPerM3Analytical.totalCost);
+    EngineeringPlotWidget::CurveSeries guideV;
+    guideV.name = tr("C = %1 kg/m³").arg(result.targetCementConsumption, 0, 'f', 1);
+    guideV.color = QColor(40, 167, 69);
+    guideV.width = 2.0;
+    guideV.penStyle = Qt::DashLine;
+    guideV.points = {QPointF(result.targetCementConsumption, 0.0), QPointF(result.targetCementConsumption, result.costPerM3Analytical.totalCost)};
 
-    auto guideCostH = new QLineSeries();
-    guideCostH->setName(tr("Custo = %1 %2/m³").arg(curr).arg(result.costPerM3Analytical.totalCost, 0, 'f', 2));
-    guideCostH->setPen(penGuide);
-    guideCostH->append(cStart, result.costPerM3Analytical.totalCost);
-    guideCostH->append(result.targetCementConsumption, result.costPerM3Analytical.totalCost);
-
-    chart->addSeries(lineCost);
-    chart->addSeries(guideCostV);
-    chart->addSeries(guideCostH);
-
-    auto axisXCost = new QValueAxis();
-    axisXCost->setTitleText(tr("Consumo de Cimento C (kg/m³)"));
-    axisXCost->setRange(cStart, cEnd);
-    axisXCost->setLabelFormat("%.0f");
-    configureValueAxis(axisXCost, 9, 4);
-    chart->addAxis(axisXCost, Qt::AlignBottom);
+    EngineeringPlotWidget::CurveSeries guideH;
+    guideH.name = tr("Custo = %1 %2/m³").arg(curr).arg(result.costPerM3Analytical.totalCost, 0, 'f', 2);
+    guideH.color = QColor(40, 167, 69);
+    guideH.width = 2.0;
+    guideH.penStyle = Qt::DashLine;
+    guideH.points = {QPointF(cStart, result.costPerM3Analytical.totalCost), QPointF(result.targetCementConsumption, result.costPerM3Analytical.totalCost)};
 
     double maxCost = result.costPerM3Analytical.totalCost * 1.30;
     double yEndCost = std::ceil(maxCost / 100.0) * 100.0;
     if (yEndCost < 400.0) yEndCost = 400.0;
-    int ticksCost = static_cast<int>(yEndCost / 100.0) + 1;
-    if (ticksCost < 5) ticksCost = 5;
-    if (ticksCost > 8) ticksCost = 7;
+    int ticksCost = std::clamp(static_cast<int>(yEndCost / 100.0) + 1, 5, 7);
 
-    auto axisYCost = new QValueAxis();
-    axisYCost->setTitleText(tr("Custo Estimado (%1/m³)").arg(curr));
-    axisYCost->setRange(0.0, yEndCost);
-    axisYCost->setLabelFormat("%.0f");
-    configureValueAxis(axisYCost, ticksCost, 4);
-    chart->addAxis(axisYCost, Qt::AlignLeft);
-
-    lineCost->attachAxis(axisXCost);
-    lineCost->attachAxis(axisYCost);
-    guideCostV->attachAxis(axisXCost);
-    guideCostV->attachAxis(axisYCost);
-    guideCostH->attachAxis(axisXCost);
-    guideCostH->attachAxis(axisYCost);
+    plot->setAxesRanges(cStart, cEnd, 9, 4, 0, 0.0, yEndCost, ticksCost, 4, 0);
+    plot->addCurve(lineCost);
+    plot->addCurve(guideV);
+    plot->addCurve(guideH);
 }
 
 void QuadChartWidget::updateCharts(const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes) {
@@ -656,19 +684,16 @@ void QuadChartWidget::updateCharts(const MixDesignResult& result, const std::vec
     m_lastResult = result;
     m_lastMixes = experimentalMixes;
 
-    // Popula visão de 4 Quadrantes (2x2 grid)
-    populateAbrams(m_chartAbrams, result, experimentalMixes);
-    populateLyse(m_chartLyse, result, experimentalMixes);
-    populateMolinari(m_chartMolinari, result, experimentalMixes);
-    populateCost(m_chartCost, result, experimentalMixes);
+    populateAbrams(m_viewAbrams, result, experimentalMixes);
+    populateLyse(m_viewLyse, result, experimentalMixes);
+    populateMolinari(m_viewMolinari, result, experimentalMixes);
+    populateCost(m_viewCost, result, experimentalMixes);
 
-    // Popula abas de zoom ampliadas
-    populateAbrams(m_chartAbramsZoom, result, experimentalMixes);
-    populateLyse(m_chartLyseZoom, result, experimentalMixes);
-    populateMolinari(m_chartMolinariZoom, result, experimentalMixes);
-    populateCost(m_chartCostZoom, result, experimentalMixes);
+    populateAbrams(m_viewAbramsZoom, result, experimentalMixes);
+    populateLyse(m_viewLyseZoom, result, experimentalMixes);
+    populateMolinari(m_viewMolinariZoom, result, experimentalMixes);
+    populateCost(m_viewCostZoom, result, experimentalMixes);
 
-    // Popula o 5º Gráfico: Composição unificada dos eixos cruzados IPT
     if (m_iptUnifiedDiagram) {
         m_iptUnifiedDiagram->setData(result, experimentalMixes);
     }
@@ -676,25 +701,14 @@ void QuadChartWidget::updateCharts(const MixDesignResult& result, const std::vec
 
 void QuadChartWidget::updateTheme(bool isDark) {
     m_isDark = isDark;
-    auto theme = isDark ? QChart::ChartThemeDark : QChart::ChartThemeLight;
-    QList<QChart*> allCharts = {
-        m_chartAbrams, m_chartLyse, m_chartMolinari, m_chartCost,
-        m_chartAbramsZoom, m_chartLyseZoom, m_chartMolinariZoom, m_chartCostZoom
-    };
-    for (auto c : allCharts) {
-        if (c) {
-            c->setTheme(theme);
-            applyFlatBackground(c);
-        }
-    }
-
-    QColor bg = isDark ? QColor(32, 33, 36) : Qt::white;
-    QList<QChartView*> allViews = {
+    EngineeringPlotWidget *allPlots[] = {
         m_viewAbrams, m_viewLyse, m_viewMolinari, m_viewCost,
         m_viewAbramsZoom, m_viewLyseZoom, m_viewMolinariZoom, m_viewCostZoom
     };
-    for (auto v : allViews) {
-        if (v) v->setBackgroundBrush(QBrush(bg));
+    for (auto *p : allPlots) {
+        if (p) {
+            p->setTheme(isDark);
+        }
     }
 
     if (m_quadWidget) {
@@ -785,7 +799,6 @@ void QuadChartWidget::exportChartImage(const QString& filePath) {
         return;
     }
 
-    // Renderiza em alta resolução 2x (retina) com excelente nitidez e sem distorção
     const int scale = 2;
     QPixmap pixmap(targetWidget->size() * scale);
     pixmap.setDevicePixelRatio(scale);

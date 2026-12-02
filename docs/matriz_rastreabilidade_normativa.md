@@ -9,8 +9,8 @@
 
 ## <a id="ptbr"></a>🇧🇷 Português (BR)
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor:** Fernando Nillsson Cidade  
 
 Esta matriz estabelece o mapeamento estrito e bidirecional entre os requisitos das normas técnicas brasileiras (ABNT NBR), a literatura científica de referência (Método IPT/EPUSP, Helene & Terzian, Mehta & Monteiro), as funções implementadas no código-fonte em **C++23 / Qt 6.12.0** e as verificações executadas na suíte modular de testes automatizados (`tests/verify_calculations.cpp` e suíte CTest em `tests/`). **AVISO DE USO AUXILIAR GRATUITO, MATURIDADE E ISENÇÃO DE RESPONSABILIDADE ("AS IS"):** Por ser um aplicativo gratuito, o usuário pode utilizá-lo conforme lhe convir como ferramenta auxiliar (educacional, acadêmica e comparativa), e não como ferramenta definitiva ou final; este software ainda não está maduro o suficiente para produção ou uso profissional definitivo (sujeito a limitações, falhas humanas e possíveis erros no código-fonte, matemática aplicada e física dos materiais), sendo obrigatório conferir manualmente todos os resultados, validá-los em ferramentas consolidadas no mercado e comprovar por ensaios físicos de laboratório (ABNT NBR 5738 e NBR 5739) sob supervisão de Engenheiro Civil habilitado (**ART/RRT** — Leis nº 5.194/1966, nº 6.496/1977 e nº 12.378/2010), sob integral isenção civil, técnica e penal do autor (Lei nº 10.406/2002, Lei nº 9.609/1998, Lei nº 9.610/1998, CDC art. 39, VIII, *UCC § 2-316*, Convenção de Berna, OMPI, TRIPS, [EULA Oficial](../source/assets/EULA/EULA_pt_BR.txt) e *GNU AGPLv3* Seções 15–16).
@@ -83,8 +83,8 @@ Esta matriz estabelece o mapeamento estrito e bidirecional entre os requisitos d
 
 ## <a id="enus"></a>🇺🇸 English (US)
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author:** Fernando Nillsson Cidade  
 
 This matrix establishes a strict bidirectional mapping between Brazilian technical standards requirements (ABNT NBR), reference scientific literature (IPT/EPUSP Method, Helene & Terzian, Mehta & Monteiro), functions implemented in the **C++23 / Qt 6.12.0** source code, and verifications executed across the modular automated test suite (`tests/verify_calculations.cpp` and CTest suites under `tests/`). **FREE AUXILIARY USE, MATURITY LIMITATIONS & LEGAL DISCLAIMER ("AS IS"):** Because this is a free application, users may use it as they see fit as an auxiliary tool (educational, academic, and comparative), and not as a definitive or final tool; it is not yet mature enough for production or professional use (remaining subject to limitations, human flaws, and possible defects in source code, applied mathematics, and materials physics), making manual verification, cross-checking with more established market tools, and physical laboratory testing (ABNT NBR 5738 and NBR 5739) under a licensed Civil Engineer (**ART/RRT** — Brazilian Laws No. 5,194/1966, No. 6,496/1977, and No. 12,378/2010) mandatory, with complete author exemption under Brazilian legislation (Civil Code Law No. 10,406/2002, Laws No. 9,609/1998, No. 9,610/1998, CDC Art. 39, VIII) and international conventions (*UCC § 2-316*, Berne Convention, WIPO, TRIPS, [Official EULA](../source/assets/EULA/EULA_en_US.txt), and *GNU AGPLv3* Sections 15–16).

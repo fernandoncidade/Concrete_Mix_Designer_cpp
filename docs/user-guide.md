@@ -14,8 +14,8 @@
 
 # Concrete Mix Designer — Guia do Usuário e Operação Rápida
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor:** Fernando Nillsson Cidade  
 
 ---
@@ -37,7 +37,7 @@
 5. **Aba 4 (`4. Traços & Diagrama IPT`):** Insira os 3 traços experimentais (Rico, Piloto, Pobre), clique em **Ajustar Curvas**, alterne entre os 4 quadrantes, zoom individual e o **5º Abrams/Lyse/Molinari (IPT)** e exporte em PNG/PDF de alta resolução.
 6. **Aba 5 (`5. Traço Final & Amassadas`) & Aba 6 (`6. Análise de Custos`):** Consulte o traço seco/úmido corrigido, consumos por $1\text{ m}^3$, pesagem para betoneira, padiolas ($35 \times 45\text{ cm}$) e comparativo financeiro Analítico vs. Gráfico.
 7. **Aba 7 (`7. Relatório Técnico`):** Gere o memorial bilíngue completo e exporte para Área de Transferência, Markdown (`.md`), HTML5 (`.html`) ou PDF A4 oficial (`.pdf`).
-8. **Janela `Sobre` (`Ajuda` $\to$ `Sobre o Módulo de Dosagem de Concreto`):** Consulte as **9 abas informativas e legais** (`Detalhes`, `Histórico`, `Licença`, `CLC / Licenciamento`, `Copyright`, `Avisos`, `Privacidade`, `Notas de Lançamento` e `Licenças Completas`), utilizando a lista suspensa em `Licenças Completas` para ler qualquer uma das 11 licenças completas com pesquisa integrada e tradução instantânea.
+8. **Janela `Sobre` (`Ajuda` $\to$ `Sobre o Módulo de Dosagem de Concreto`):** Consulte as **9 abas informativas e legais** (`Detalhes`, `Histórico`, `Licença`, `CLC / Escopo Legal`, `Copyright`, `Avisos`, `Privacidade`, `Notas de Lançamento` e `Licenças Completas`), utilizando a lista suspensa em `Licenças Completas` para ler qualquer uma das 10 licenças completas com pesquisa integrada e tradução instantânea.
 
 ---
 
@@ -65,8 +65,8 @@ Para referência completa de todas as equações e parâmetros, consulte o [`MAN
 
 # Concrete Mix Designer — User Guide & Quick Operations
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author:** Fernando Nillsson Cidade  
 
 ---
@@ -88,7 +88,7 @@ Para referência completa de todas as equações e parâmetros, consulte o [`MAN
 5. **Tab 4 (`4. Mixes & IPT Diagram`):** Enter the 3 experimental trial mixes (Rich, Pilot, Lean), click **Fit Curves**, browse individual quadrants alongside the **5th Abrams/Lyse/Molinari (IPT)** chart, and export high-DPI PNG/PDF plots.
 6. **Tab 5 (`5. Final Mix & Batches`) & Tab 6 (`6. Cost Analysis`):** Inspect dry/wet unit mixes, $1\text{ m}^3$ consumptions, lab mixer batching, volume-boxes (*padiolas*, $35 \times 45\text{ cm}$), and Analytical vs. Graphical cost differences.
 7. **Tab 7 (`7. Technical Report`):** Generate the complete bilingual calculation report and export to Clipboard, Markdown (`.md`), HTML5 (`.html`), or A4 PDF (`.pdf`).
-8. **`About` Window (`Help` $\to$ `About the Concrete Mix Design Module`):** Explore all **9 informational and legal tabs** (`Details`, `Changelog`, `License`, `CLC / Licensing`, `Copyright`, `Notices`, `Privacy`, `Release Notes`, and `Full Licenses`), using the dropdown selector inside `Full Licenses` to inspect any of the 11 complete licenses with shared search and live language switching.
+8. **`About` Window (`Help` $\to$ `About the Concrete Mix Design Module`):** Explore all **9 informational and legal tabs** (`Details`, `Changelog`, `License`, `CLC / Legal Scope`, `Copyright`, `Notices`, `Privacy`, `Release Notes`, and `Full Licenses`), using the dropdown selector inside `Full Licenses` to inspect any of the 10 complete licenses with shared search and live language switching.
 
 ---
 

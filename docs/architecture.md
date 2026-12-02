@@ -14,9 +14,9 @@
 
 # Concrete Mix Designer — Arquitetura de Sistema e Especificações Técnicas
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
-**Padrão:** C++23 | Qt 6.12.0 | SQLite 3 (`:memory:`) | Qt Charts  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
+**Padrão:** C++23 | Qt 6.12.0 | SQLite 3 (`:memory:`) | Gráficos vetoriais nativos (`QPainter`)  
 **Plataforma Alvo:** Windows 11 / Windows 10 x64 (MSVC 14.52 + Windows SDK 10.0.28000.0 e MinGW-w64 GCC 15.1.0)  
 **Autor:** Fernando Nillsson Cidade  
 
@@ -77,7 +77,7 @@ O **Concrete Mix Designer** (*Módulo de Dosagem de Concreto*) adota uma arquite
 
 - [`MainWindow`](../source/gui/MainWindow.hpp): Janela principal com menus `Arquivo`, `Exibir`, `Configurações` (cenários `0..5`, dados do projeto `Ctrl+I`, submenu `Idioma`) e `Ajuda`, barra de status normativa e suporte automático aos temas Claro e Escuro do Windows 11 via DWM API (`DwmSetWindowAttribute`).
 - **7 Abas Especializadas:** [`TabProjectParams`](../source/gui/TabProjectParams.hpp), [`TabMaterials`](../source/gui/TabMaterials.hpp), [`TabMortarContent`](../source/gui/TabMortarContent.hpp), [`TabExperimentalMixes`](../source/gui/TabExperimentalMixes.hpp) (com [`QuadChartWidget`](../source/gui/QuadChartWidget.hpp) + [`IptUnifiedDiagramWidget`](../source/gui/IptUnifiedDiagramWidget.hpp)), [`TabFinalMix`](../source/gui/TabFinalMix.hpp), [`TabCosts`](../source/gui/TabCosts.hpp) e [`TabTechnicalReport`](../source/gui/TabTechnicalReport.hpp) (exportação para Área de Transferência, `.md`, `.html` e `.pdf` A4).
-- **Diálogos Modeless:** [`ManualDialog`](../source/gui/ManualDialog.hpp) (14 seções traduzidas dinamicamente), [`SobreDialog`](../source/gui/SobreDialog.hpp) (**9 abas** exibindo `ABOUT`, `History_APP`, `EULA`, `CLC`, `COPYRIGHT`, `NOTICES`, `PRIVACY_POLICY`, `RELEASE` e `LICENSES` com seletor `QComboBox` para 11 licenças completas) e diálogo de Normas Técnicas com pilha Z-Order independente.
+- **Diálogos Modeless:** [`ManualDialog`](../source/gui/ManualDialog.hpp) (14 seções traduzidas dinamicamente), [`SobreDialog`](../source/gui/SobreDialog.hpp) (**9 abas** exibindo `ABOUT`, `History_APP`, `EULA`, `CLC`, `COPYRIGHT`, `NOTICES`, `PRIVACY_POLICY`, `RELEASE` e `LICENSES` com seletor `QComboBox` para 10 licenças completas) e diálogo de Normas Técnicas com pilha Z-Order independente.
 
 ---
 
@@ -99,9 +99,9 @@ O **Concrete Mix Designer** (*Módulo de Dosagem de Concreto*) adota uma arquite
 
 # Concrete Mix Designer — System Architecture & Technical Specifications
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
-**Stack:** C++23 | Qt 6.12.0 | SQLite 3 (`:memory:`) | Qt Charts  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
+**Stack:** C++23 | Qt 6.12.0 | SQLite 3 (`:memory:`) | Native `QPainter` Vector Plots  
 **Target Platform:** Windows 11 / Windows 10 x64 (MSVC 14.52 + Windows SDK 10.0.28000.0 & MinGW-w64 GCC 15.1.0)  
 **Author:** Fernando Nillsson Cidade  
 
@@ -162,7 +162,7 @@ O **Concrete Mix Designer** (*Módulo de Dosagem de Concreto*) adota uma arquite
 
 - [`MainWindow`](../source/gui/MainWindow.hpp): Main application window featuring `File`, `View`, `Settings` (scenarios `0..5`, project metadata `Ctrl+I`, `Language` submenu), and `Help` menus, normative status bar, and automatic Windows 11 Light/Dark theme integration via DWM API.
 - **7 Workspace Tabs:** [`TabProjectParams`](../source/gui/TabProjectParams.hpp), [`TabMaterials`](../source/gui/TabMaterials.hpp), [`TabMortarContent`](../source/gui/TabMortarContent.hpp), [`TabExperimentalMixes`](../source/gui/TabExperimentalMixes.hpp) (hosting [`QuadChartWidget`](../source/gui/QuadChartWidget.hpp) + [`IptUnifiedDiagramWidget`](../source/gui/IptUnifiedDiagramWidget.hpp)), [`TabFinalMix`](../source/gui/TabFinalMix.hpp), [`TabCosts`](../source/gui/TabCosts.hpp), and [`TabTechnicalReport`](../source/gui/TabTechnicalReport.hpp) (exporting to Clipboard, `.md`, `.html`, and A4 `.pdf`).
-- **Modeless Dialogs:** [`ManualDialog`](../source/gui/ManualDialog.hpp) (14 dynamically translated sections), [`SobreDialog`](../source/gui/SobreDialog.hpp) (**9 tabs** displaying `ABOUT`, `History_APP`, `EULA`, `CLC`, `COPYRIGHT`, `NOTICES`, `PRIVACY_POLICY`, `RELEASE`, and `LICENSES` via a `QComboBox` for 11 complete licenses), and the Technical Standards dialog with independent Z-Order stacking.
+- **Modeless Dialogs:** [`ManualDialog`](../source/gui/ManualDialog.hpp) (14 dynamically translated sections), [`SobreDialog`](../source/gui/SobreDialog.hpp) (**9 tabs** displaying `ABOUT`, `History_APP`, `EULA`, `CLC`, `COPYRIGHT`, `NOTICES`, `PRIVACY_POLICY`, `RELEASE`, and `LICENSES` via a `QComboBox` for 10 complete licenses), and the Technical Standards dialog with independent Z-Order stacking.
 
 ---
 

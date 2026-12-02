@@ -1,6 +1,6 @@
 ================================================================================
 CONCRETE MIX DESIGNER — COMPLETE OPERATIONS AND ENGINEERING MANUAL (IPT / EPUSP)
-Version: 2026.11.22.0 | Date: November 22, 2026 | Author: Fernando Nillsson Cidade
+Version: 2026.12.1.0 | Date: December 1, 2026 | Author: Fernando Nillsson Cidade
 Document Language: English (US) — Strict correspondence with pt-BR
 ================================================================================
 

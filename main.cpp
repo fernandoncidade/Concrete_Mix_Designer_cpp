@@ -1,6 +1,10 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include <QApplication>
 #include <QIcon>
 #include <QStyleFactory>
+#include "source/gui/EngineeringDisclaimerDialog.hpp"
 #include "source/gui/MainWindow.hpp"
 #include "source/language/GerenciadorTraducao.hpp"
 #include "source/utils/LogManager.hpp"
@@ -29,7 +33,7 @@ int main(int argc, char *argv[])
     // Configurações institucionais do aplicativo
     QApplication::setApplicationName("ConcreteMixDesigner");
     QApplication::setOrganizationName("EngenhariaCivil");
-QApplication::setApplicationVersion("2026.11.22.0");
+QApplication::setApplicationVersion("2026.12.1.0");
 
     source::utils::LogManager::configure_logging();
     source::utils::LogManager::info(QStringLiteral("Inicializando ConcreteMixDesigner."));
@@ -48,6 +52,10 @@ QApplication::setApplicationVersion("2026.11.22.0");
     }
 
     ConcreteMix::Language::GerenciadorTraducao::instance().inicializar();
+
+    if (!ConcreteMix::Gui::EngineeringDisclaimerDialog::ensureAcceptedForInteractiveRun()) {
+        return 0;
+    }
 
     ConcreteMix::MainWindow mainWindow;
     mainWindow.setWindowIcon(appIcon);

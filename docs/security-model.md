@@ -14,8 +14,8 @@
 
 # Concrete Mix Designer — Modelo de Segurança, Integridade de Dados e Resiliência
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor:** Fernando Nillsson Cidade  
 
 ---
@@ -67,8 +67,8 @@ As garantias descritas neste documento referem-se exclusivamente à segurança d
 
 # Concrete Mix Designer — Security Model, Data Integrity & Resilience
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author:** Fernando Nillsson Cidade  
 
 ---

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #pragma once
 
 #include <QMainWindow>
@@ -113,6 +116,7 @@ private:
     QLabel *m_statusAc = nullptr;
     QLabel *m_statusCement = nullptr;
     QLabel *m_statusCompliance = nullptr;
+    QLabel *m_statusDisclaimer = nullptr;
 };
 
 } // namespace ConcreteMix

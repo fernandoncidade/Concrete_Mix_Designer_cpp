@@ -4,7 +4,7 @@
 
 [![Português (BR)](https://img.shields.io/badge/Idioma-Portugu%C3%AAs%20(BR)-009739?style=for-the-badge)](#-português-brasil)
 [![English (US)](https://img.shields.io/badge/Language-English%20(US)-0052B4?style=for-the-badge)](#-english-united-states)
-[![Versão](https://img.shields.io/badge/Vers%C3%A3o-2026.11.22.0-1f6feb?style=for-the-badge)](docs/release-v2026.11.22.0.md)
+[![Versão](https://img.shields.io/badge/Vers%C3%A3o-2026.12.1.0-1f6feb?style=for-the-badge)](docs/release-v2026.12.1.0.md)
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-Dual%20(AGPLv3%20%2B%20Store%20EULA)-8957e5?style=for-the-badge)](docs/licensing.md)
 
 </div>
@@ -15,8 +15,8 @@
 <details>
 <summary><h2>🇧🇷 Português (Brasil)</h2></summary>
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor:** Fernando Nillsson Cidade ([`linceu_lighthouse@outlook.com`](mailto:linceu_lighthouse@outlook.com))  
 
 ---
@@ -91,8 +91,8 @@ Durante a migração e consolidação para a arquitetura nativa **C++23 + Qt 6.1
 <details>
 <summary><h2>🇺🇸 English (United States)</h2></summary>
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author:** Fernando Nillsson Cidade ([`linceu_lighthouse@outlook.com`](mailto:linceu_lighthouse@outlook.com))  
 
 ---
@@ -193,7 +193,7 @@ CMakeLists.txt
 │   │   ├── 📄 CLC_en_US.txt
 │   │   └── 📄 CLC_pt_BR.txt
 │   ├── 📁 COPYRIGHT
-│   │   ├── 📄 AVISO DE COPYRIGHT E MARCA REGISTRADA_pt_BR.txt
+│   │   ├── 📄 AVISO DE COPYRIGHT E MARCAS_pt_BR.txt
 │   │   └── 📄 COPYRIGHT AND TRADEMARK NOTICE_en_US.txt
 │   ├── 📁 EULA
 │   │   ├── 📄 EULA_en_US.txt
@@ -208,7 +208,6 @@ CMakeLists.txt
 │   │   ├── 📄 GNU LESSER GENERAL PUBLIC LICENSE Version 3.txt
 │   │   ├── 📄 ISC LICENSE.txt
 │   │   ├── 📄 MIT License.txt
-│   │   ├── 📄 PYTHON SOFTWARE FOUNDATION LICENSE.txt
 │   │   └── 📄 SQLite Is Public Domain.txt
 │   ├── 📁 MANUAL
 │   │   ├── 📄 MANUAL_en_US.txt
@@ -252,6 +251,8 @@ CMakeLists.txt
 │   ├── ⚡ RegressionEngine.cpp
 │   └── ⚡ RegressionEngine.hpp
 ├── 📁 gui
+│   ├── ⚡ EngineeringDisclaimerDialog.cpp
+│   ├── ⚡ EngineeringDisclaimerDialog.hpp
 │   ├── ⚡ IptUnifiedDiagramWidget.cpp
 │   ├── ⚡ IptUnifiedDiagramWidget.hpp
 │   ├── ⚡ MainWindow.cpp
@@ -377,7 +378,7 @@ CMakeLists.txt
 ├── 📝 licensing.md
 ├── 📝 matriz_rastreabilidade_normativa.md
 ├── 📝 privacy-policy.md
-├── 📝 release-v2026.11.22.0.md
+├── 📝 release-v2026.12.1.0.md
 ├── 📝 security-model.md
 ├── 📝 suggested-issues.md
 ├── 📝 technical-audit-and-roadmap.md
@@ -387,8 +388,9 @@ CMakeLists.txt
 **Root Path:** `Concrete_Mix_Designer_cpp\.github`
 
 ```
-└── 📁 workflows
-    └── ⚙️ update-readme-version.yml
+├── 📁 workflows
+│   └── ⚙️ update-readme-version.yml
+└── 📝 PULL_REQUEST_TEMPLATE.md
 ```
 
 </details>

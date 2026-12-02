@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "ManualDialog.hpp"
 #include "source/language/GerenciadorTraducao.hpp"
 
@@ -216,6 +219,7 @@ void ManualDialog::loadManualContent()
             "automatically reports the selected <b>Spreadsheet Scenario</b> or uses manual custom text), and access the "
             "<b>Settings &gt; 🌐 Language (&amp;Configurações &gt; 🌐 &amp;Idioma)</b> submenu to switch the entire interface, calculation report, currency (<b>R$</b> / <b>$</b>), and legal tabs between <b>Português (BR)</b> and <b>English (US)</b> in real time. "
             "Auxiliary windows (Manual, Technical Standards, About) operate as <b>Modeless Dialogs</b> with independent <b>Z-Order</b> alongside the main GUI.</p>"
+            "<p><b>First-Run Technical Disclaimer &amp; Status Bar Reminder:</b> On the first interactive launch of each version, a modal confirmation dialog (<i>Technical Disclaimer &amp; Liability Limitation</i>) summarizes the free auxiliary conditions (<i>\"AS IS\"</i>) and mandatory physical laboratory testing (ABNT NBR 5738 / NBR 5739). Check <i>\"I have read, understood, and accept that this is an auxiliary tool requiring independent verification and laboratory testing.\"</i> and click <b>Accept and Continue</b> (or click <b>Exit</b> to close). Acceptance is stored locally per version; automated runs bypass the prompt when <code>QT_QPA_PLATFORM=offscreen</code> or <code>CONCRETE_MIX_SKIP_DISCLAIMER=1</code> is set. In addition, the bottom <b>status bar</b> permanently shows a concise auxiliary-use reminder with an explanatory tooltip and instant translation.</p>"
 
             "<h2 id='sec2'>2. Fundamental Empirical Laws</h2>"
             "<ul>"
@@ -246,6 +250,7 @@ void ManualDialog::loadManualContent()
             "<li><b>4th Quad: Consumption &amp; Cost:</b> Concrete cost per m³ vs. compressive strength.</li>"
             "<li><b>5th Abrams/Lyse/Molinari (IPT):</b> Unified Cartesian composition strictly matching the official ABNT NBR standard layout with clean non-gradient background, high-density axis grid lines, and high-resolution export.</li>"
             "</ul>"
+            "<p>All 6 chart views are rendered 100% natively via pure <code>QPainter</code> vector graphics (with no external <code>QtCharts</code> dependency), adapt automatically to Light/Dark themes and live language/currency switches (<code>$</code> / <code>R$</code>), and export via <b>📷 Export Chart Image...</b> to high-DPI <b>PNG</b> or <b>A4 Landscape PDF</b>.</p>"
 
             "<h2 id='sec7'>7. Tab 5: Final Mix &amp; Batching</h2>"
             "<p>Computes the unit dry proportion <code>1 : a : p</code>, moisture-corrected wet proportion <code>1 : a_wet : p_wet</code>, material quantities for 1 m³ of concrete, "
@@ -257,21 +262,23 @@ void ManualDialog::loadManualContent()
             "<h2 id='sec9'>9. Tab 7: Technical Report &amp; Export</h2>"
             "<p>Generates a complete, dynamically translated engineering calculation report with header metadata (safely escaped for HTML output), equations, mix proportions, cost tables, and normative verification. "
             "Automatically switches currency symbols between Brazilian Real (<b>R$</b>) and US Dollar (<b>$</b>) depending on selected language. "
-            "Supports clipboard copy and export to A4 PDF, HTML, and Markdown.</p>"
+            "Supports clipboard copy and export to A4 PDF, HTML, and Markdown, automatically appending a highlighted auxiliary-use and mandatory laboratory-testing warning block (ABNT NBR 5738 / NBR 5739) adapted to the active language and Light/Dark theme.</p>"
 
             "<h2 id='sec10'>10. Standards &amp; Academic Disclaimer</h2>"
             "<p>Enforces strict compliance with: <b>ABNT NBR 12655:2022</b>, <b>ABNT NBR 6118:2023</b>, <b>ABNT NBR 7211:2022</b>, <b>ABNT NBR 7212:2025</b> (central plant weighing tolerances item 5.5: cement ±1%, aggregates ±3%, water ±3%, admixtures ±5%), and <b>ABNT NBR 8953:2015</b>.<br>"
             "<b>IMPORTANT ACADEMIC &amp; LEGAL NOTICE:</b> This application is intended <b>exclusively for academic study, didactic instruction, and theoretical research</b>. It may contain algorithmic, numerical, or modeling errors and <b>does not serve as definitive software for decision-making in real production, construction sites, or concrete plants</b>. "
             "All results must be <b>manually verified</b>, cross-checked using <b>consolidated commercial market tools</b>, and validated through physical laboratory trial batches under the supervision of a licensed Civil Engineer (CONFEA/CREA — Brazilian Federal Laws No. 5,194/1966 and No. 6,496/1977). "
-            "Under Brazilian Law (Civil Code — Law No. 10,406/2002; Software Law — Law No. 9,609/1998; Copyright Law — Law No. 9,610/1998) and international conventions (UCC § 2-316 'AS-IS', Berne Convention, WIPO, TRIPS, GNU AGPLv3 Sections 15 &amp; 16), the author is fully exempt from any civil, administrative, or criminal liability arising from use in production or work environments.</p>"
+            "Under Brazilian Law (Civil Code — Law No. 10,406/2002; Software Law — Law No. 9,609/1998; Copyright Law — Law No. 9,610/1998) and international conventions (UCC § 2-316 'AS-IS', Berne Convention, WIPO, TRIPS, GNU AGPLv3 Sections 15 &amp; 16), the author is fully exempt from any civil, administrative, or criminal liability arising from use in production or work environments. "
+            "This requirement is also reinforced by the first-run Technical Disclaimer dialog and the permanent status-bar reminder referencing ABNT NBR 5738 and NBR 5739.</p>"
 
             "<h2 id='sec11'>11. Dual Compilation (MinGW / MSVC)</h2>"
-            "<p>Supports compilation on both <b>MinGW 64-bit</b> and <b>MSVC 64-bit</b>. Automated <code>windeployqt</code> deployment co-locates all required Qt6 DLLs to ensure standalone execution.</p>"
+            "<p>Supports compilation on both <b>MinGW 64-bit</b> and <b>MSVC 64-bit</b>. Automated deployment co-locates all required Qt6 DLLs (no <code>Qt6Charts</code> dependency, as charts use native <code>QPainter</code>) and supports clean neutral builds from the open-source GNU AGPLv3 codebase using automatic translated fallback texts when reserved author assets are absent.</p>"
 
             "<h2 id='sec12'>12. Troubleshooting &amp; FAQ</h2>"
             "<p><b>Curve fitting warning?</b> Ensure at least 3 experimental mixes are entered with monotonically decreasing strength as w/c increases.<br>"
             "<b>How to change the language, customize report header, or select a scenario?</b> Open the <b>Settings (&amp;Configurações)</b> menu to choose the language under <b>Settings &gt; 🌐 Language (&amp;Configurações &gt; 🌐 &amp;Idioma)</b>, select the scenario under <b>Settings &gt; 📂 Spreadsheet Scenario:</b>, or click <i>Project Data &amp; Identification (Ctrl+I)</i>.<br>"
-            "<b>Where can I inspect Copyright, CLC, and full open-source/third-party licenses?</b> Open <b>Help &gt; About the Concrete Mix Design Module</b> to browse the <b>CLC / Licensing</b> and <b>Copyright</b> tabs, or choose any bundled license document under <b>Full Licenses</b>.</p>"
+            "<b>Where can I inspect Copyright, CLC, and full open-source/third-party licenses?</b> Open <b>Help &gt; About the Concrete Mix Design Module</b> to browse the <b>CLC / Licensing</b> and <b>Copyright</b> tabs, or choose any bundled license document under <b>Full Licenses</b>.<br>"
+            "<b>Why did the Technical Disclaimer dialog appear at startup?</b> On the first interactive run of each version, you must check the acknowledgment box and click <i>Accept and Continue</i>; acceptance is saved locally per version (to skip in automated scripts, set <code>CONCRETE_MIX_SKIP_DISCLAIMER=1</code> or <code>QT_QPA_PLATFORM=offscreen</code>).</p>"
 
             "<h2 id='sec13'>13. Command Line Interface (CLI)</h2>"
             "<p>The project includes <code>concrete-mix-designer-cli.exe</code> for terminal automation, batch simulations, and CI/CD pipelines:</p>"
@@ -284,16 +291,17 @@ void ManualDialog::loadManualContent()
             "<li><code>presets</code>: Run built-in standard industry mix scenarios (0 to 5).</li>"
             "<li><code>test</code>: Execute internal calculation and normative regression self-test.</li>"
             "</ul>"
+            "<p>CLI outputs automatically display the auxiliary-use &amp; laboratory-validation notice in the startup banner, <code>--version</code>, localized text summaries (<code>--lang pt|en</code>), and the JSON <code>\"disclaimer\"</code> field (pass <code>--no-banner</code> to suppress the header banner in scripts).</p>"
 
             "<h2 id='sec14'>14. About Dialog, CLC, Copyright &amp; Full Licenses</h2>"
             "<p>Open <b>Help &gt; About the Concrete Mix Design Module</b> to review application metadata, dual licensing, copyright, and complete license documents across <b>9 tabs</b>:</p>"
             "<ul>"
             "<li><b>Details, Changelog, License, Notices, Privacy &amp; Release Notes:</b> Software scope, history, Store EULA, third-party attributions, local-first Privacy Policy, and version highlights.</li>"
-            "<li><b>CLC / Licensing:</b> Displays the full Commercial Licensing Clarification (<code>CLC</code>), official author support contact, dual-licensing boundaries, and Microsoft Store independence policy.</li>"
-            "<li><b>Copyright:</b> Displays authorship notices, copyright ownership, ABNT/IPT referential citations, and documentation terms.</li>"
-            "<li><b>Full Licenses (Dropdown Selector):</b> Pick any of the <b>11 complete open-source and third-party license texts</b> bundled offline via the <b>Select license:</b> dropdown box.</li>"
+            "<li><b>CLC / Licensing:</b> Displays the Liability Limitation Clauses and Licensing Clarification (<code>CLC</code>), official author support contact, open-source vs. reserved-docs boundaries, and Microsoft Store independence policy.</li>"
+            "<li><b>Copyright:</b> Displays authorship notices, reserved documentation and branding boundaries, unregistered project mark info, ABNT/IPT referential citations, and AGPLv3 terms.</li>"
+            "<li><b>Full Licenses (Dropdown Selector):</b> Pick any of the <b>10 complete open-source and third-party license texts</b> bundled offline via the <b>Select license:</b> dropdown box.</li>"
             "</ul>"
-            "<p>The top <b>Search:</b> bar searches across all 9 tabs and the currently selected license text. Changing the language under <b>Settings &gt; 🌐 Language</b> translates all tab headers and reloads localized documents live while preserving the active dropdown selection.</p>"
+            "<p>The top <b>Search:</b> bar searches across all 9 tabs and the currently selected license text. Changing the language under <b>Settings &gt; 🌐 Language</b> translates all tab headers and reloads localized documents live while preserving the active dropdown selection. In neutral open-source builds without reserved institutional assets, all 9 tabs gracefully show translated fallback summaries.</p>"
 
             "</body></html>"
         );
@@ -309,6 +317,7 @@ void ManualDialog::loadManualContent()
             "deve reportar automaticamente o <b>Cenário da Planilha</b> selecionado ou ser editado manualmente), e acessar o submenu "
             "<b>Configurações &gt; 🌐 Idioma (Settings &gt; 🌐 Language)</b> para alternar em tempo real todo o aplicativo, o memorial de cálculo, a moeda (<b>R$</b> / <b>$</b>) e as abas legais entre <b>Português (BR)</b> e <b>English (US)</b>. "
             "As janelas auxiliares (Manual, Normas Técnicas, Sobre) operam como <b>Janelas Modeless</b> com <b>Z-Order (Ordem no Eixo Z)</b> independente junto à GUI principal.</p>"
+            "<p><b>Aviso Técnico Inicial e Lembrete na Barra de Status:</b> Na primeira execução interativa de cada versão, uma janela modal de confirmação (<i>Aviso Técnico e Limitação de Responsabilidade</i>) apresenta as condições de uso gratuito e auxiliar (<i>\"NO ESTADO EM QUE SE ENCONTRA\" / \"AS IS\"</i>) e a obrigatoriedade de ensaios físicos de laboratório (ABNT NBR 5738 / NBR 5739). Marque a caixa <i>\"Li, compreendi e aceito que esta é uma ferramenta auxiliar que exige conferência independente e ensaios de laboratório.\"</i> e clique em <b>Aceitar e Continuar</b> (ou em <b>Sair</b> para encerrar). O aceite é salvo localmente por versão; execuções automatizadas ignoram o diálogo quando <code>QT_QPA_PLATFORM=offscreen</code> ou <code>CONCRETE_MIX_SKIP_DISCLAIMER=1</code> está definido. Além disso, a <b>barra de status</b> inferior exibe continuamente um lembrete discreto do uso auxiliar com dica explicativa (<i>tooltip</i>) e tradução instantânea.</p>"
 
             "<h2 id='sec2'>2. Leis Fundamentais da Dosagem</h2>"
             "<ul>"
@@ -339,6 +348,7 @@ void ManualDialog::loadManualContent()
             "<li><b>4º Quad: Consumo e Custo:</b> Correlação de custo por m³ com a resistência à compressão.</li>"
             "<li><b>5° Abrams/Lyse/Molinari (IPT):</b> Composição cartesiana unificada dos 4 quadrantes clássicos do IPT em estrita conformidade com o padrão visual das NBRs, com fundo sólido limpo sem gradientes, linhas de grade de alta densidade e exportação de alta resolução.</li>"
             "</ul>"
+            "<p>Todos os 6 modos gráficos são desenhados 100% nativamente via vetores em <code>QPainter</code> puro (sem dependência externa <code>QtCharts</code>), adaptam-se automaticamente aos temas Claro/Escuro e às trocas dinâmicas de idioma e moeda (<code>R$</code> / <code>$</code>), e permitem exportação por <b>📷 Exportar Imagem dos Gráficos...</b> para <b>PNG</b> de alta definição ou <b>PDF A4 paisagem</b>.</p>"
 
             "<h2 id='sec7'>7. Aba 5: Traço Final e Amassadas</h2>"
             "<p>Apresenta o traço unitário seco <code>1 : a : p</code>, o traço úmido corrigido <code>1 : a_um : p_um</code>, o consumo de materiais para 1 m³ de concreto, "
@@ -350,21 +360,23 @@ void ManualDialog::loadManualContent()
             "<h2 id='sec9'>9. Aba 7: Relatório Técnico e Exportação</h2>"
             "<p>Gera o memorial de cálculo completo com tradução dinâmica em tempo de execução, incluindo cabeçalho de identificação (com sanitização HTML dos campos editáveis), equações ajustadas, consumos, custos e verificação normativa. "
             "Conta com alternância dinâmica do símbolo da moeda (<b>R$</b> em português e <b>$</b> em inglês) em todas as tabelas econômicas. "
-            "Permite copiar ou exportar em PDF A4, HTML e Markdown.</p>"
+            "Permite copiar ou exportar em PDF A4, HTML e Markdown, incluindo automaticamente ao final um bloco de aviso sobre uso auxiliar e ensaios laboratoriais obrigatórios (ABNT NBR 5738 / NBR 5739) adaptado ao idioma ativo e ao tema Claro ou Escuro.</p>"
 
             "<h2 id='sec10'>10. Normas e Aviso Acadêmico Legal</h2>"
             "<p>Atendimento estrito às normas da ABNT: <b>NBR 12655:2022</b>, <b>NBR 6118:2023</b>, <b>NBR 7211:2022</b>, <b>NBR 7212:2025</b> (tolerâncias de pesagem em central item 5.5: cimento ±1%, agregados ±3%, água ±3%, aditivos ±5%) e <b>NBR 8953:2015</b>.<br>"
             "<b>AVISO IMPORTANTE DE FINALIDADE ACADÊMICA E ISENÇÃO LEGAL:</b> Este aplicativo destina-se <b>exclusivamente para fins de estudo acadêmico, instrução didática e pesquisa teórica</b>. O software pode conter erros algorítmicos, numéricos ou de modelagem e <b>não serve como software definitivo para tomadas de decisão em produção real, canteiros de obras ou centrais dosadoras</b>. "
             "Todos os resultados devem ser <b>obrigatoriamente conferidos manualmente</b>, validados através de <b>outras ferramentas mais consolidadas no mercado</b> e comprovados por ensaios físicos de laboratório sob supervisão de Engenheiro Civil habilitado (Sistema CONFEA/CREA — Leis Federais nº 5.194/1966 e nº 6.496/1977). "
-            "Nos termos da legislação brasileira (Código Civil — Lei nº 10.406/2002; Lei do Software — Lei nº 9.609/1998; Lei de Direitos Autorais — Lei nº 9.610/1998) e convenções internacionais (UCC § 2-316 'AS-IS', Convenção de Berna, OMPI/WIPO, TRIPS e Seções 15 e 16 da GNU AGPLv3), o autor fica integralmente isento de quaisquer responsabilidades civis, administrativas ou penais pelo uso real ou definitivo em produção e ambientes de trabalho.</p>"
+            "Nos termos da legislação brasileira (Código Civil — Lei nº 10.406/2002; Lei do Software — Lei nº 9.609/1998; Lei de Direitos Autorais — Lei nº 9.610/1998) e convenções internacionais (UCC § 2-316 'AS-IS', Convenção de Berna, OMPI/WIPO, TRIPS e Seções 15 e 16 da GNU AGPLv3), o autor fica integralmente isento de quaisquer responsabilidades civis, administrativas ou penais pelo uso real ou definitivo em produção e ambientes de trabalho. "
+            "Essa exigência também é reforçada pelo diálogo inicial de Aviso Técnico e pelo lembrete permanente na barra de status com referência às normas ABNT NBR 5738 e NBR 5739.</p>"
 
             "<h2 id='sec11'>11. Compilação Dual (MinGW / MSVC)</h2>"
-            "<p>Suporte completo a builds em <b>MinGW 64-bit</b> e <b>MSVC 64-bit</b>. Automação com <code>windeployqt</code> garante que todas as DLLs do Qt6 acompanhem os binários.</p>"
+            "<p>Suporte completo a builds em <b>MinGW 64-bit</b> e <b>MSVC 64-bit</b>. A implantação automatizada reúne todas as DLLs necessárias do Qt6 (sem dependência de <code>Qt6Charts</code>, pois os gráficos usam <code>QPainter</code> nativo) e oferece suporte a builds neutros gerados a partir do código aberto sob GNU AGPLv3 com textos alternativos traduzidos automaticamente quando os ativos reservados do autor não estiverem presentes.</p>"
 
             "<h2 id='sec12'>12. Resolução de Problemas (FAQ)</h2>"
             "<p><b>Alerta no ajuste de curva?</b> Certifique-se de que inseriu 3 traços experimentais com relação a/c crescente e resistência decrescente.<br>"
             "<b>Como alterar o idioma, trocar o cenário da planilha ou personalizar o cabeçalho do relatório?</b> Acesse o menu <b>Configurações</b> para selecionar o idioma em <b>Configurações &gt; 🌐 Idioma</b>, escolher o cenário em <b>Configurações &gt; 📂 Cenário da Planilha:</b> ou clicar em <i>Dados do Projeto e Identificação (Ctrl+I)</i>.<br>"
-            "<b>Onde consultar os textos de Copyright, CLC e as licenças completas de software livre e terceiros?</b> Acesse <b>Ajuda &gt; Sobre o Módulo de Dosagem de Concreto</b> para abrir as abas <b>CLC / Licenciamento</b>, <b>Copyright</b> ou selecionar qualquer documento de licença na aba <b>Licenças Completas</b>.</p>"
+            "<b>Onde consultar os textos de Copyright, CLC e as licenças completas de software livre e terceiros?</b> Acesse <b>Ajuda &gt; Sobre o Módulo de Dosagem de Concreto</b> para abrir as abas <b>CLC / Licenciamento</b>, <b>Copyright</b> ou selecionar qualquer documento de licença na aba <b>Licenças Completas</b>.<br>"
+            "<b>Por que o diálogo de Aviso Técnico apareceu na inicialização?</b> Na primeira execução interativa de cada versão, é necessário marcar a caixa de ciência e clicar em <i>Aceitar e Continuar</i>; o aceite fica salvo localmente por versão (para execuções automatizadas, defina <code>CONCRETE_MIX_SKIP_DISCLAIMER=1</code> ou <code>QT_QPA_PLATFORM=offscreen</code>).</p>"
 
             "<h2 id='sec13'>13. Interface de Linha de Comando (CLI)</h2>"
             "<p>O projeto acompanha o executável de console <code>concrete-mix-designer-cli.exe</code> para automações em terminal, simulações em lote e esteiras CI/CD:</p>"
@@ -377,16 +389,17 @@ void ManualDialog::loadManualContent()
             "<li><code>presets</code>: Execução dos cenários de referência padronizados da indústria (0 a 5).</li>"
             "<li><code>test</code>: Bateria interna de autodiagnóstico de regressões analíticas e conformidade.</li>"
             "</ul>"
+            "<p>As saídas da CLI exibem automaticamente o aviso de uso auxiliar e validação laboratorial no banner inicial, em <code>--version</code>, nos resumos em texto localizados (<code>--lang pt|en</code>) e no campo JSON <code>\"disclaimer\"</code> (utilize <code>--no-banner</code> para suprimir o banner em scripts).</p>"
 
             "<h2 id='sec14'>14. Janela Sobre, CLC, Copyright e Licenças Completas</h2>"
             "<p>Acesse <b>Ajuda &gt; Sobre o Módulo de Dosagem de Concreto</b> para consultar versão, autoria, avisos legais e todas as licenças que acompanham o aplicativo por meio de <b>9 abas</b>:</p>"
             "<ul>"
             "<li><b>Detalhes, Histórico, Licença, Avisos, Privacidade e Notas de Lançamento:</b> Escopo acadêmico e auxiliar gratuito, histórico evolutivo, EULA oficial da Microsoft Store, atribuições de terceiros, Política de Privacidade Local-First e novidades por versão.</li>"
-            "<li><b>CLC / Licenciamento:</b> Exibe na íntegra o Esclarecimento de Licenciamento Comercial (<code>CLC</code>), o canal oficial de suporte do autor, a fronteira do duplo licenciamento e a isenção da Microsoft Store.</li>"
-            "<li><b>Copyright:</b> Apresenta os avisos de direitos autorais, autoria, referências normativas ABNT/IPT e condições de uso da documentação.</li>"
-            "<li><b>Licenças Completas (Lista Suspensa):</b> Selecione na lista suspensa <b>Selecione a licença:</b> qualquer uma das <b>11 licenças completas de software livre e de terceiros</b> embarcadas para leitura imediata offline.</li>"
+            "<li><b>CLC / Licenciamento:</b> Exibe as Cláusulas de Limitação de Responsabilidade e Escopo de Licenciamento (<code>CLC</code>), o canal oficial de suporte do autor, a separação entre código aberto e documentação reservada e a isenção da Microsoft Store.</li>"
+            "<li><b>Copyright:</b> Apresenta os avisos de direitos autorais, autoria, reserva de documentação e identidade visual, referências normativas ABNT/IPT e condições AGPLv3.</li>"
+            "<li><b>Licenças Completas (Lista Suspensa):</b> Selecione na lista suspensa <b>Selecione a licença:</b> qualquer uma das <b>10 licenças completas de software livre e de terceiros</b> embarcadas para leitura imediata offline.</li>"
             "</ul>"
-            "<p>Utilize a barra superior <b>Pesquisar:</b> (setas <i>Anterior/Próxima</i>) para buscar termos em qualquer uma das 9 abas ou na licença ativa. Ao alternar o idioma em <b>Configurações &gt; 🌐 Idioma</b>, todos os títulos, rótulos e documentos <i>CLC</i>/<i>Copyright</i> são atualizados imediatamente sem perder o item escolhido na lista de licenças.</p>"
+            "<p>Utilize a barra superior <b>Pesquisar:</b> (setas <i>Anterior/Próxima</i>) para buscar termos em qualquer uma das 9 abas ou na licença ativa. Ao alternar o idioma em <b>Configurações &gt; 🌐 Idioma</b>, todos os títulos, rótulos e documentos <i>CLC</i>/<i>Copyright</i> são atualizados imediatamente sem perder o item escolhido na lista de licenças. Em builds neutros de código aberto sem os ativos institucionais reservados, todas as 9 abas exibem textos alternativos traduzidos automaticamente.</p>"
 
             "</body></html>"
         );

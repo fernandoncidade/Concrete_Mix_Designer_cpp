@@ -27,7 +27,6 @@ find_package(Qt6 6.12 REQUIRED COMPONENTS
     Core
     Gui
     Widgets
-    Charts
     Sql
 )
 
@@ -95,6 +94,8 @@ set(GUI_SOURCES
     source/gui/TabTechnicalReport.cpp
     source/gui/SobreDialog.hpp
     source/gui/SobreDialog.cpp
+    source/gui/EngineeringDisclaimerDialog.hpp
+    source/gui/EngineeringDisclaimerDialog.cpp
     source/gui/ManualDialog.hpp
     source/gui/ManualDialog.cpp
     source/gui/MainWindow.hpp
@@ -134,33 +135,45 @@ target_link_libraries(ConcreteMixGuiLib PUBLIC
     ConcreteMixCoreLib
     Qt6::Gui
     Qt6::Widgets
-    Qt6::Charts
 )
 
-# Vincula o ícone diretamente no binário PE (.exe) no Windows
+# Vincula o ícone e metadados de versão diretamente no binário PE (.exe) no Windows
 set(APP_RC_SRC "")
 if(WIN32)
     set(APP_ICON_PATH "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/icons/concrete_mix_design.ico")
     set(APP_ICON_TEMPLATE "${CMAKE_CURRENT_SOURCE_DIR}/source/windows_app_icon.rc.in")
-    if(EXISTS "${APP_ICON_TEMPLATE}" AND EXISTS "${APP_ICON_PATH}")
+    set(CONCRETE_MIX_VER_MAJOR 2026)
+    set(CONCRETE_MIX_VER_MINOR 11)
+    set(CONCRETE_MIX_VER_PATCH 22)
+    set(CONCRETE_MIX_VER_TWEAK 0)
+    set(CONCRETE_MIX_VER_STR "2026.11.22.0")
+    if(EXISTS "${APP_ICON_PATH}")
+        set(CONCRETE_MIX_HAS_APP_ICON 1)
         file(TO_NATIVE_PATH "${APP_ICON_PATH}" CONCRETE_MIX_DESIGNER_APP_ICON_RC_PATH_NATIVE)
         string(REPLACE "\\" "\\\\" CONCRETE_MIX_DESIGNER_APP_ICON_RC_PATH "${CONCRETE_MIX_DESIGNER_APP_ICON_RC_PATH_NATIVE}")
-
+    else()
+        set(CONCRETE_MIX_HAS_APP_ICON 0)
+        set(CONCRETE_MIX_DESIGNER_APP_ICON_RC_PATH "")
+    endif()
+    if(EXISTS "${APP_ICON_TEMPLATE}")
         set(APP_ICON_RC "${CMAKE_CURRENT_BINARY_DIR}/app_icon.rc")
         configure_file("${APP_ICON_TEMPLATE}" "${APP_ICON_RC}" @ONLY)
         set(APP_RC_SRC "${APP_ICON_RC}")
-    else()
-        message(WARNING "Template de recurso de ícone não encontrado em ${APP_ICON_TEMPLATE} ou ícone ausente em ${APP_ICON_PATH}. O executável será gerado sem recurso de ícone RC.")
     endif()
 endif()
 
 # Copia os arquivos de traducao .qm compilados para a pasta binaria de saida
-file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_pt_BR.qm
-          ${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_en_US.qm
-     DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/locale)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_pt_BR.qm" AND
+   EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_en_US.qm")
+    file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_pt_BR.qm
+              ${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_en_US.qm
+         DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/locale)
+endif()
 
-file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/source/assets/icons/concrete_mix_design.ico
-     DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/assets/icons)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/icons/concrete_mix_design.ico")
+    file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/source/assets/icons/concrete_mix_design.ico
+         DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/assets/icons)
+endif()
 
 add_executable(ConcreteMixDesign WIN32
     main.cpp
@@ -171,7 +184,7 @@ target_link_libraries(ConcreteMixDesign PRIVATE
     ConcreteMixGuiLib
 )
 
-# Garante o deploy completo de dependencias Qt (DLLs de Core, Gui, Widgets, Charts, Sql, plugins e runtimes)
+# Garante o deploy completo de dependencias Qt (DLLs de Core, Gui, Widgets, Sql, plugins e runtimes)
 function(concrete_mix_get_qt_target_location TARGET_NAME OUT_VAR)
     set(_resolved_loc "")
     if(TARGET "${TARGET_NAME}")
@@ -260,7 +273,7 @@ function(concrete_mix_add_deploy_target TARGET_NAME)
     endif()
 
     if(DEPLOY_INCLUDE_GUI_EXTRA)
-        foreach(_gui_base IN ITEMS "Qt6Charts" "Qt6OpenGL" "Qt6OpenGLWidgets")
+        foreach(_gui_base IN ITEMS "Qt6OpenGL" "Qt6OpenGLWidgets")
             set(_gui_dll "${_gui_base}${_qt_dll_suffix}.dll")
             if(EXISTS "${APP_QT_BIN_DIR}/${_gui_dll}")
                 list(APPEND _deploy_commands
@@ -333,42 +346,34 @@ function(concrete_mix_add_deploy_target TARGET_NAME)
     endif()
 
     if(DEPLOY_INCLUDE_APP_ASSETS)
-        # Copia exclusivamente os .qm compilados, o icone .ico e os documentos utilizados em runtime
-        list(APPEND _deploy_commands
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:${TARGET_NAME}>/locale"
-            COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-                "${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_pt_BR.qm"
-                "${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_en_US.qm"
-                "$<TARGET_FILE_DIR:${TARGET_NAME}>/locale/"
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/icons"
-            COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-                "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/icons/concrete_mix_design.ico"
-                "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/icons/"
-            COMMAND "${CMAKE_COMMAND}" -E copy_directory
-                "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/ABOUT"
-                "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/ABOUT"
-            COMMAND "${CMAKE_COMMAND}" -E copy_directory
-                "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/CLC"
-                "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/CLC"
-            COMMAND "${CMAKE_COMMAND}" -E copy_directory
-                "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/COPYRIGHT"
-                "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/COPYRIGHT"
-            COMMAND "${CMAKE_COMMAND}" -E copy_directory
-                "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/EULA"
-                "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/EULA"
-            COMMAND "${CMAKE_COMMAND}" -E copy_directory
-                "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/LICENSES"
-                "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/LICENSES"
-            COMMAND "${CMAKE_COMMAND}" -E copy_directory
-                "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/NOTICES"
-                "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/NOTICES"
-            COMMAND "${CMAKE_COMMAND}" -E copy_directory
-                "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/PRIVACY_POLICY"
-                "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/PRIVACY_POLICY"
-            COMMAND "${CMAKE_COMMAND}" -E copy_directory
-                "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/RELEASE"
-                "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/RELEASE"
-        )
+        # Copia exclusivamente os .qm compilados, o icone .ico e os documentos presentes no workspace
+        if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_pt_BR.qm" AND
+           EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_en_US.qm")
+            list(APPEND _deploy_commands
+                COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:${TARGET_NAME}>/locale"
+                COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+                    "${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_pt_BR.qm"
+                    "${CMAKE_CURRENT_SOURCE_DIR}/source/language/locale/concrete_mix_design_en_US.qm"
+                    "$<TARGET_FILE_DIR:${TARGET_NAME}>/locale/"
+            )
+        endif()
+        if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/icons/concrete_mix_design.ico")
+            list(APPEND _deploy_commands
+                COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/icons"
+                COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+                    "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/icons/concrete_mix_design.ico"
+                    "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/icons/"
+            )
+        endif()
+        foreach(_asset_dir IN ITEMS "ABOUT" "CLC" "COPYRIGHT" "EULA" "LICENSES" "MANUAL" "NOTICES" "PRIVACY_POLICY" "RELEASE")
+            if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/${_asset_dir}")
+                list(APPEND _deploy_commands
+                    COMMAND "${CMAKE_COMMAND}" -E copy_directory
+                        "${CMAKE_CURRENT_SOURCE_DIR}/source/assets/${_asset_dir}"
+                        "$<TARGET_FILE_DIR:${TARGET_NAME}>/assets/${_asset_dir}"
+                )
+            endif()
+        endforeach()
     endif()
 
     if(_deploy_commands)

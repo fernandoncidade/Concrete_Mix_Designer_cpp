@@ -1,5 +1,5 @@
 THIRD-PARTY NOTICES AND ATTRIBUTIONS — Concrete Mix Designer
-Version 2026.11.22.0, November 22, 2026
+Version 2026.12.1.0, December 1, 2026
 
 Concrete Mix Designer incorporates and utilizes open-source components, libraries, and technical references developed by third parties:
 
@@ -10,10 +10,10 @@ Concrete Mix Designer incorporates and utilizes open-source components, librarie
 
 2. QT APPLICATION FRAMEWORK
    Version: 6.12.0
-   Dynamically linked modules (.dll): Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll, Qt6Charts.dll, Qt6Sql.dll, Qt6OpenGL.dll, Qt6OpenGLWidgets.dll, and plugins (platforms/qwindows.dll, styles/qmodernwindowsstyle.dll, sqldrivers/qsqlite.dll, imageformats/qico.dll).
+   Dynamically linked modules (.dll): Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll, Qt6Sql.dll, Qt6OpenGL.dll, Qt6OpenGLWidgets.dll, and plugins (platforms/qwindows.dll, styles/qmodernwindowsstyle.dll, sqldrivers/qsqlite.dll, imageformats/qico.dll). Note: all charts are rendered natively via pure QPainter without Qt6Charts.
    Copyright (C) The Qt Company Ltd. and contributors.
    Licensed under the GNU Lesser General Public License version 3 (LGPLv3).
-   LGPLv3 (Section 4) and Microsoft Store Compliance: 100% dynamic linking with zero modifications to upstream Qt source code; end users preserve the guaranteed LGPLv3 right to replace or relink dynamic Qt 6 libraries with compatible builds and obtain official source code at https://code.qt.io/ and https://www.qt.io/licensing.
+   LGPLv3 (Section 4 and Section 4(d)(0)) and Microsoft Store Compliance: 100% dynamic linking with zero modifications to upstream Qt source code; end users preserve the guaranteed LGPLv3 right to debug, modify, replace, or relink dynamic Qt 6 libraries with compatible builds and obtain official source code at https://code.qt.io/ and https://www.qt.io/licensing.
 
 3. SQLITE RELATIONAL DATABASE ENGINE
    Version: 3.x (embedded via dynamic qsqlite.dll plugin in :memory: mode)

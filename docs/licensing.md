@@ -1,4 +1,4 @@
-# Licenciamento e Esclarecimento Comercial / Licensing & Commercial Model — Concrete Mix Designer
+# Licenciamento, Separação Documental e Termos / Licensing & Scope — Concrete Mix Designer
 
 <p align="center">
   <b>Selecione o idioma / Select language:</b><br>
@@ -12,26 +12,27 @@
 <details open>
 <summary>Clique para expandir / recolher o documento de licenciamento em português</summary><br>
 
-# Concrete Mix Designer — Licenciamento, Termos de Código Aberto e Esclarecimento Comercial
+# Concrete Mix Designer — Licenciamento, Termos de Código Aberto e Escopo de Distribuição
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
-**Licença do Código-Fonte:** GNU Affero General Public License v3 (AGPLv3)  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
+**Licença do Código-Fonte:** GNU Affero General Public License v3 (`AGPL-3.0-only`)  
 **Autor e Detentor dos Direitos Autorais:** Fernando Nillsson Cidade  
 
 ---
 
-## 1. Visão Geral do Modelo de Duplo Licenciamento
+## 1. Visão Geral da Estrutura de Licenciamento (Código vs. Documentação vs. Binário da Store)
 
-O **Concrete Mix Designer** (*Módulo de Dosagem de Concreto*) adota um modelo aberto transparente que concilia a liberdade do ecossistema de software livre copyleft forte com a distribuição oficial assinada na Microsoft Store:
+O **Concrete Mix Designer** (*Módulo de Dosagem de Concreto*) combina uma licença de código aberto copyleft forte para o código-fonte, reserva de direitos autorais para documentação/marca originais e termos próprios para o pacote oficial gratuito distribuído na Microsoft Store:
 
-| Componente | Licença | Usos Permitidos |
+| Componente | Regime / Licença | Regras e Usos Aplicáveis |
 |---|---|---|
-| **Código-Fonte (Repositório Completo)** | [GNU AGPLv3](../LICENSE) | 100% Livre: Uso, estudo, compilação, modificação, distribuição e contribuição sob termos copyleft da GNU AGPLv3. |
-| **Documentação em `source/assets/`** | Autoria do Projeto (Uso Livre para Desenvolvedores) | Criada para atender exigências da Microsoft Store; desenvolvedores possuem liberdade total para alterar, excluir, adicionar e adaptar em seus próprios forks e plataformas. |
-| **Binários Compilados por Terceiros (via Código)** | GNU AGPLv3 | Totalmente livres para compilar, executar, empacotar e redistribuir sob a responsabilidade do desenvolvedor, cumprindo integralmente os termos da AGPLv3. |
-| **Binário Oficial Compilado na Microsoft Store** | [EULA Oficial do Autor](../source/assets/EULA/EULA_pt_BR.txt) | Distribuição gratuita oficial pelo autor. Proibida a revenda comercial paga por terceiros, apropriação indevida da marca ou engenharia reversa do pacote oficial. |
-| **Bibliotecas de Terceiros (Qt 6.12.0, SQLite 3, Runtimes C++)** | GNU LGPL v3 / Domínio Público / GPLv3 Runtime Exception | Cumprem integralmente os requisitos de vinculação dinâmica e atribuição de código aberto upstream. |
+| **Código-Fonte (Repositório Completo)** | [GNU AGPLv3 (`AGPL-3.0-only`)](../LICENSE) | Liberdade plena para consultar, estudar, modificar, clonar, compilar, redistribuir e inclusive comercializar obras originais ou derivadas pelo código-fonte sob o copyleft forte da AGPLv3 (Seções 4–7 e 13). |
+| **Documentação Original, Textos Institucionais e Marca (`source/assets/`, `docs/`, `README.md`, `MANUAL.md`, ícones)** | **Todos os Direitos Reservados** ([COPYRIGHT](../source/assets/COPYRIGHT/AVISO%20DE%20COPYRIGHT%20E%20MARCAS_pt_BR.txt)) | Titularidade reservada a Fernando Nillsson Cidade. Forks e redistribuições derivadas devem criar sua própria documentação, EULA, Política de Privacidade e identidade visual, sem apropriação da marca não registrada **Concrete Mix Designer™** ou de textos institucionais do autor. |
+| **Binários Compilados por Terceiros (via Código-Fonte)** | GNU AGPLv3 (`AGPL-3.0-only`) | Compilação neutra garantida no CMake (sem exigir os ativos/ícones reservados do autor), sob integral responsabilidade de quem compila/redistribui, cumprindo a AGPLv3. |
+| **Binário Oficial Gratuito na Microsoft Store (MSIX)** | [EULA Oficial](../source/assets/EULA/EULA_pt_BR.txt) + [CLC](../source/assets/CLC/CLC_pt_BR.txt) + SALT | Distribuição **100% gratuita** oficial pelo autor (`9PB3M1HPF8M4`). Veda revenda paga ou apropriação de marca por terceiros; preserva integralmente a exceção **LGPLv3 §4(d)(0)** para depuração/relinkagem de Qt 6 e direitos imperativos consumeristas. |
+| **Bibliotecas de Terceiros (Qt 6.12.0, SQLite 3, Runtimes C++)** | GNU LGPL v3 / Domínio Público / GPLv3 Runtime Exception | Gráficos implementados em QPainter puro (sem `Qt6Charts`/GPLv3-only). Cumprem integralmente atribuição upstream em [`source/assets/NOTICES/`](../source/assets/NOTICES/NOTICE_pt_BR.txt) e [`source/assets/LICENSES/`](../source/assets/LICENSES/). |
+| **Contribuições Externas (PRs)** | [CLA + DCO](CLA.md#ptbr) | Preserva a autoria do colaborador enquanto permite distribuição conjunta sob `AGPL-3.0-only` e EULA gratuito da Store. |
 
 ---
 
@@ -52,24 +53,22 @@ Você deve ter recebido uma cópia da GNU Affero General Public License junto co
 
 ---
 
-## 3. Documentação em `source/assets/` e Liberdade Total para Desenvolvedores
+## 3. Separação de Direitos: Documentação Original, Marca e Identidade Institucional
 
-A documentação institucional e regulatória mantida no diretório `source/assets/` (abrangendo os módulos `ABOUT`, `CLC`, `COPYRIGHT`, `EULA`, `LICENSES`, `MANUAL`, `NOTICES`, `PRIVACY_POLICY` e `RELEASE`) possui status e finalidade específicos:
+A documentação original (`README.md`, `MANUAL.md`, guias em `docs/` exceto `LICENSE` e termos aplicáveis) e os documentos institucionais e regulatórios mantidos em `source/assets/` (`ABOUT`, `CLC`, `COPYRIGHT`, `EULA`, `MANUAL`, `NOTICES`, `PRIVACY_POLICY` e `RELEASE`), bem como ícones e logotipos originais, seguem regime jurídico distinto do código-fonte:
 
-1. **Finalidade Original:** Estes documentos foram elaborados por Fernando Nillsson Cidade para viabilizar a publicação, conformidade regulatória e disponibilização gratuita da aplicação oficial na **Microsoft Store** (cumprindo exigências de EULA, privacidade, suporte e conformidade LGPD/GDPR para aplicativos desktop Windows).
-2. **Autorização Expressa para Desenvolvedores:** O autor **autoriza expressamente e concede total liberdade** para que desenvolvedores, contribuidores e forks realizem quaisquer alterações, exclusões, adições ou modificações gerais nessa documentação e no código associado.
-3. **Condição de Responsabilidade:** Os desenvolvedores são livres para adaptar ou remover esses textos em seus próprios forks e distribuições, desde que respeitem as diretrizes, normas e a legislação vigente de seus respectivos países e das plataformas em que decidirem publicar suas próprias compilações.
-4. **Consulta Direta no Aplicativo:** Os usuários podem ler diretamente dentro da interface gráfica (`Ajuda > Sobre o Módulo de Dosagem de Concreto`) as abas dedicadas de **Licença (`EULA`)**, **CLC / Licenciamento**, **Copyright**, **Avisos**, **Privacidade** e todas as **11 licenças completas** de software livre e terceiros via seletor na aba **Licenças Completas**.
+1. **Finalidade e Reserva Autoral:** Esses documentos foram elaborados por Fernando Nillsson Cidade para identificar o projeto oficial e atender às diretrizes de conformidade, privacidade e responsabilidade técnica da distribuição gratuita na **Microsoft Store**. A titularidade autoral desses textos originais e da marca não registrada **Concrete Mix Designer™** permanece **reservada ao autor**.
+2. **Obrigação para Forks e Redistribuições Derivadas:** Qualquer desenvolvedor que modificar ou redistribuir o software a partir do código-fonte sob GNU AGPLv3 deve **redigir e manter sua própria documentação, seu próprio EULA, sua própria Política de Privacidade e sua própria identidade visual**, sem reproduzir os textos institucionais vinculados ao nome de Fernando Nillsson Cidade ou sugerir endosso oficial (GNU AGPLv3 Seções 7(c) e 7(e)).
+3. **Compilação Neutra Sem Ativos Reservados:** O `CMakeLists.txt` e o `SobreDialog` incluem fallbacks neutros para que compilações derivadas em forks funcionem integralmente mesmo sem os ativos institucionais ou ícones originais em `source/assets/`.
+4. **Consulta Direta no Aplicativo:** Os usuários podem ler diretamente dentro da interface gráfica (`Ajuda > Sobre o Módulo de Dosagem de Concreto`) as abas dedicadas de **Licença (`EULA`)**, **CLC / Licenciamento**, **Copyright**, **Avisos**, **Privacidade** e todas as **10 licenças completas** de software livre e terceiros via seletor na aba **Licenças Completas**.
 
 ---
 
-## 4. Diferenciação dos Binários Oficiais Compilados pelo Autor
+## 4. Fronteira com o Binário Oficial Gratuito da Microsoft Store
 
-O duplo licenciamento estabelece uma fronteira legal clara entre duas formas de distribuição:
-
-1. **Compilações Independentes a partir do Código-Fonte:** Qualquer usuário, universidade ou empresa tem o direito irrevogável de clonar o repositório, inspecionar cada equação e rotina de cálculo, compilar (via **MSVC 14.52 x64** ou **MinGW-w64 GCC 15.1.0** no Windows 10/11) e executar localmente. Caso redistribua o software modificado ou o forneça como serviço de rede, deve disponibilizar o código-fonte correspondente sob a GNU AGPLv3, preservada a proteção de marca comercial sob a Seção 7(e) (`"Concrete Mix Designer"`, `"Concrete Mix Design C++"`, `"Módulo de Dosagem de Concreto"`).
-2. **Pacote Binário Oficial da Microsoft Store (`EULA` + `CLC`):** O pacote empacotado, assinado digitalmente e publicado pelo autor na loja oficial é distribuído gratuitamente sob o [EULA Oficial do Autor](../source/assets/EULA/EULA_pt_BR.txt) e o [Esclarecimento Comercial (`CLC`)](../source/assets/CLC/CLC_pt_BR.txt) para conveniência de estudantes, professores e engenheiros que buscam instalação com 1 clique, desinstalação limpa (Política 10.2.7) e atualizações gerenciadas pela Microsoft Store. O EULA opera em conformidade com os Termos de Licença Padrão para Aplicativos da Microsoft Store; terceiros não têm autorização para republicar esse pacote binário oficial assinado como produto comercial próprio pago.
-3. **Garantia de Substituição LGPLv3 (Seção 4):** Em estrita observância à GNU LGPL v3.0, as bibliotecas Qt 6.12.0 (`Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll`, `Qt6Charts.dll`, `Qt6Sql.dll`, `Qt6OpenGL.dll`, `Qt6OpenGLWidgets.dll`) são vinculadas dinamicamente e acompanham a pasta da aplicação em `D:\MISCELANEAS\VSCode\Concrete_Mix_Designer` e nos instaladores (`library/Concrete_Mix_Designer.iss`), preservando o direito do usuário final de substituir ou relinkar versões compatíveis.
+1. **Compilações Independentes a partir do Código-Fonte (`AGPL-3.0-only`):** Qualquer usuário, universidade ou empresa pode clonar o repositório, inspecionar cada equação e rotina de cálculo, compilar (via **MSVC 14.52 x64** ou **MinGW-w64 GCC 15.1.0** no Windows 10/11), modificar e redistribuir obras originais ou derivadas (inclusive comercialmente), devendo disponibilizar o código-fonte correspondente sob GNU AGPLv3 e substituir a documentação e marcas reservadas do autor (`"Concrete Mix Designer™"`, `"Módulo de Dosagem de Concreto"`).
+2. **Pacote Binário Oficial da Microsoft Store (`EULA` + `CLC`):** O pacote empacotado, assinado digitalmente e publicado pelo autor na loja oficial (`9PB3M1HPF8M4`) é **100% gratuito** (sem cobrança, assinatura ou plano pago) sob o [EULA Oficial](../source/assets/EULA/EULA_pt_BR.txt) e as [Cláusulas de Limitação de Responsabilidade — CLC](../source/assets/CLC/CLC_pt_BR.txt), em harmonia com os Termos de Licença Padrão para Aplicativos da Microsoft Store (SALT). Terceiros não têm autorização para revender comercialmente esse pacote binário oficial assinado.
+3. **Garantia de Substituição LGPLv3 (Seções 4 e 4(d)(0)):** Em estrita observância à GNU LGPL v3.0, as bibliotecas Qt 6.12.0 (`Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll`, `Qt6Sql.dll`, `Qt6OpenGL.dll`, `Qt6OpenGLWidgets.dll`) são vinculadas dinamicamente (sem `Qt6Charts.dll`), preservando integralmente o direito garantido pela LGPLv3 Seção 4(d)(0) de depurar, modificar ou relinkar versões compatíveis.
 
 ---
 
@@ -94,8 +93,8 @@ Este checklist resume o mapeamento documental exigido pelas diretrizes oficiais 
 - **Justificativa para Capacidade Restrita (`runFullTrust` — Opções de Envio / Notas para Certificação):**
   > *Concrete Mix Designer is a native Win32 C++23 / Qt 6.12.0 desktop Civil Engineering application using an embedded in-memory SQLite 3 database (:memory:) and standard Windows file Open/Save dialogs so users can save local `.cmdproj` studies and `.pdf`/`.html`/`.md`/`.png` technical mix-design reports and diagrams. It operates 100% offline with zero background services, zero drivers, and zero telemetry.*
 
-- **Direitos Autorais e Marcas Registradas (`pt-BR`, máx. 200 caracteres):**
-  > `© 2025-2026 Fernando Nillsson Cidade. Código aberto GNU AGPLv3; pacote oficial Microsoft Store sob EULA do autor. Qt 6 (LGPLv3) e SQLite (Domínio Público).` *(156 caracteres)*
+- **Direitos Autorais e Marcas (`pt-BR`, máx. 200 caracteres):**
+  > `© 2025-2026 Fernando Nillsson Cidade. Código sob GNU AGPLv3; docs/marca reservados; binário gratuito Microsoft Store sob EULA/CLC. Qt 6 (LGPLv3) e SQLite.` *(156 caracteres)*
 
 - **Sugestão de Palavras-chave (`pt-BR`, até 7 termos — Política 10.1.3):**
   `Dosagem de Concreto`, `IPT EPUSP`, `ABNT NBR`, `Engenharia Civil`, `Diagrama IPT`, `Traço Concreto`, `Tecnologia Concreto`
@@ -117,26 +116,27 @@ Este checklist resume o mapeamento documental exigido pelas diretrizes oficiais 
 <details open>
 <summary>Click to expand / collapse licensing in English</summary><br>
 
-# Concrete Mix Designer — Licensing, Open Source Terms & Commercial Clarification
+# Concrete Mix Designer — Licensing, Open Source Terms & Scope Clarification
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
-**Source Code License:** GNU Affero General Public License v3 (AGPLv3)  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
+**Source Code License:** GNU Affero General Public License v3 (`AGPL-3.0-only`)  
 **Author and Copyright Holder:** Fernando Nillsson Cidade  
 
 ---
 
-## 1. Dual-Licensing Architecture Overview
+## 1. Licensing Architecture Overview (Code vs. Reserved Docs vs. Free Store Binary)
 
-**Concrete Mix Designer** (*Concrete Mix Design Module*) adopts a transparent open model balancing the freedom of a strong-copyleft free software ecosystem with official signed distribution on the Microsoft Store:
+**Concrete Mix Designer** (*Concrete Mix Design Module*) combines a strong-copyleft open-source license for source code, reserved copyright on original documentation and branding, and dedicated free binary terms for Microsoft Store distribution:
 
-| Component | License | Permitted Uses |
+| Component | Regime / License | Governing Rules |
 |---|---|---|
-| **Source Code (Full Repository)** | [GNU AGPLv3](../LICENSE) | 100% Free: Use, study, compile, modify, distribute, and contribute under GNU AGPLv3 copyleft terms. |
-| **Documentation in `source/assets/`** | Project Authorship (Free for Developers) | Created to satisfy Microsoft Store requirements; developers have complete freedom to modify, remove, add, and adapt them for their own forks and platforms. |
-| **Third-Party Builds from Source** | GNU AGPLv3 | Fully free to compile, run, package, and redistribute under developer responsibility in full compliance with AGPLv3 terms. |
-| **Author's Official Microsoft Store Binary** | [Author's Official EULA](../source/assets/EULA/EULA_en_US.txt) | Free official distribution by the author. Paid commercial resale, trademark hijacking, or reverse engineering of the official binary package is prohibited. |
-| **Third-Party Libraries (Qt 6.12.0, SQLite 3, C++ Runtimes)** | GNU LGPL v3 / Public Domain / GPLv3 Runtime Exception | Fully compliant with dynamic linking and upstream open-source attribution requirements. |
+| **Source Code (Full Repository)** | [GNU AGPLv3 (`AGPL-3.0-only`)](../LICENSE) | Complete freedom to inspect, study, modify, clone, compile, redistribute, and even commercially distribute source-derived builds strictly under AGPLv3 strong-copyleft terms (Sections 4–7 & 13). |
+| **Original Documentation, Institutional Texts & Brand (`source/assets/`, `docs/`, `README.md`, `MANUAL.md`, icons)** | **All Rights Reserved** ([COPYRIGHT](../source/assets/COPYRIGHT/COPYRIGHT%20AND%20TRADEMARK%20NOTICE_en_US.txt)) | Copyright reserved by Fernando Nillsson Cidade. Forks and derivative builds must author independent documentation, EULA, Privacy Policy, and visual identity without misappropriating the unregistered mark **Concrete Mix Designer™** or author's compliance texts. |
+| **Third-Party Builds from Source** | GNU AGPLv3 (`AGPL-3.0-only`) | Neutral CMake build supported without reserved institutional assets/icons, under full deployer responsibility and AGPLv3 terms. |
+| **Author's Official Free Microsoft Store Binary (MSIX)** | [Official EULA](../source/assets/EULA/EULA_en_US.txt) + [CLC](../source/assets/CLC/CLC_en_US.txt) + SALT | Distributed **100% free** by the author (`9PB3M1HPF8M4`). Prohibits paid commercial resale or brand misappropriation; explicitly preserves **LGPLv3 §4(d)(0)** Qt 6 debugging/relinking freedom and mandatory statutory consumer rights. |
+| **Third-Party Libraries (Qt 6.12.0, SQLite 3, C++ Runtimes)** | GNU LGPL v3 / Public Domain / GPLv3 Runtime Exception | All diagrams are native pure QPainter (zero `Qt6Charts`/GPLv3-only dependency). Full upstream attribution in [`source/assets/NOTICES/`](../source/assets/NOTICES/NOTICE_en_US.txt) and [`source/assets/LICENSES/`](../source/assets/LICENSES/). |
+| **External Contributions (PRs)** | [CLA + DCO](CLA.md#enus) | Contributors retain copyright while licensing submissions for both `AGPL-3.0-only` source and official free Store packaging. |
 
 ---
 
@@ -157,24 +157,22 @@ You should have received a copy of the GNU Affero General Public License along w
 
 ---
 
-## 3. Documentation in `source/assets/` and Full Freedom for Developers
+## 3. Rights Boundary: Original Documentation, Brand & Institutional Assets
 
-Institutional and regulatory documentation maintained in `source/assets/` (`ABOUT`, `CLC`, `COPYRIGHT`, `EULA`, `LICENSES`, `MANUAL`, `NOTICES`, `PRIVACY_POLICY`, and `RELEASE`) carries specific purpose and permission:
+Original documentation (`README.md`, `MANUAL.md`, guides in `docs/` excluding `LICENSE` and applicable terms) and institutional compliance texts in `source/assets/` (`ABOUT`, `CLC`, `COPYRIGHT`, `EULA`, `MANUAL`, `NOTICES`, `PRIVACY_POLICY`, and `RELEASE`), plus original icons/logos, remain distinct from AGPLv3 source code:
 
-1. **Original Purpose:** Prepared by Fernando Nillsson Cidade to enable official publishing, regulatory compliance, and free availability on the **Microsoft Store** (fulfilling EULA, privacy, support, and LGPD/GDPR expectations for Windows desktop apps).
-2. **Explicit Authorization for Developers:** The author **expressly authorizes and grants full freedom** for developers, contributors, and forks to make any changes, deletions, additions, or modifications to these documents and associated code.
-3. **Condition of Responsibility:** Developers are free to adapt or remove these texts in their own forks and distributions, provided they comply with guidelines, standards, and applicable laws of their respective countries and target distribution platforms.
-4. **Direct In-App Access:** End users can consult **License (`EULA`)**, **CLC / Licensing**, **Copyright**, **Notices**, **Privacy**, and all **11 full open-source and third-party license texts** directly inside the GUI (`Help > About the Concrete Mix Design Module`) via the `Full Licenses` dropdown selector.
+1. **Original Purpose & Copyright Reservation:** Prepared by Fernando Nillsson Cidade to identify the official release and fulfill Microsoft Store compliance, privacy, and engineering-disclaimer expectations for free distribution. Copyright in these original texts and the unregistered mark **Concrete Mix Designer™** remains **reserved to the author**.
+2. **Requirement for Forks & Derivative Builds:** Developers modifying or redistributing derivative builds under GNU AGPLv3 must **author and maintain their own documentation, EULA, Privacy Policy, and visual identity**, without reusing institutional compliance texts tied to Fernando Nillsson Cidade's identity or implying official endorsement (GNU AGPLv3 Sections 7(c) & 7(e)).
+3. **Neutral Build Compatibility:** `CMakeLists.txt` and `SobreDialog` provide neutral AGPLv3 fallbacks so forks compile and run cleanly without reserved institutional assets or brand icons.
+4. **Direct In-App Access:** End users can consult **License (`EULA`)**, **CLC / Licensing**, **Copyright**, **Notices**, **Privacy**, and all **10 full open-source and third-party license texts** directly inside the GUI (`Help > About the Concrete Mix Design Module`) via the `Full Licenses` dropdown selector.
 
 ---
 
-## 4. Distinct Boundary for Official Store Binaries
+## 4. Boundary with Author's Official Free Store Binary
 
-Dual licensing draws a clear legal boundary between two distribution paths:
-
-1. **Independent Builds from Source:** Any individual, university, or organization holds the irrevocable right to clone the repository, inspect every equation and calculation routine, compile (via **MSVC 14.52 x64** or **MinGW-w64 GCC 15.1.0** on Windows 10/11), and run locally. Redistributing modified versions or offering the software as a network service requires supplying the corresponding source code under GNU AGPLv3 while preserving trademark protection under Section 7(e) (`"Concrete Mix Designer"`, `"Concrete Mix Design C++"`, `"Módulo de Dosagem de Concreto"`).
-2. **Official Microsoft Store Binary Package (`EULA` + `CLC`):** The package compiled, digitally signed, and published by the author on the official store is distributed free of charge under the author's [Official EULA](../source/assets/EULA/EULA_en_US.txt) and [Commercial Licensing Clarification (`CLC`)](../source/assets/CLC/CLC_en_US.txt) for students, educators, and engineers seeking 1-click installation, clean uninstallation (Policy 10.2.7), and Microsoft Store-managed updates. The EULA operates in compliance with the Microsoft Store Standard Application License Terms; third parties are not authorized to republish that official signed binary as their own paid commercial product.
-3. **LGPLv3 Library Replacement Guarantee (Section 4):** Pursuant to **GNU LGPL v3.0**, Qt 6.12.0 runtime libraries (`Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll`, `Qt6Charts.dll`, `Qt6Sql.dll`, `Qt6OpenGL.dll`, `Qt6OpenGLWidgets.dll`) are linked dynamically alongside the binaries in `D:\MISCELANEAS\VSCode\Concrete_Mix_Designer` and Inno Setup installers (`library/Concrete_Mix_Designer.iss`), safeguarding the end user's right to inspect, replace, or relink compatible builds.
+1. **Independent Builds from Source (`AGPL-3.0-only`):** Any individual, university, or organization may clone the repository, inspect every calculation routine, compile (via **MSVC 14.52 x64** or **MinGW-w64 GCC 15.1.0** on Windows 10/11), modify, and commercially or non-commercially redistribute source builds under GNU AGPLv3 while replacing reserved author documentation and project marks (`"Concrete Mix Designer™"`, `"Módulo de Dosagem de Concreto"`).
+2. **Official Microsoft Store Binary Package (`EULA` + `CLC`):** The digitally signed MSIX package published by the author on the Microsoft Store (`9PB3M1HPF8M4`) is **100% free** (zero fees or paid tiers) under the [Official EULA](../source/assets/EULA/EULA_en_US.txt) and [Liability Limitation Clauses (CLC)](../source/assets/CLC/CLC_en_US.txt), harmonizing with the Microsoft Store Standard Application License Terms (SALT). Third parties are not authorized to resell that official signed binary for profit.
+3. **LGPLv3 Library Replacement Guarantee (Sections 4 & 4(d)(0)):** Pursuant to **GNU LGPL v3.0**, Qt 6.12.0 runtime libraries (`Qt6Core.dll`, `Qt6Gui.dll`, `Qt6Widgets.dll`, `Qt6Sql.dll`, `Qt6OpenGL.dll`, `Qt6OpenGLWidgets.dll`, with zero `Qt6Charts.dll`) are linked dynamically alongside the binaries, expressly preserving the LGPLv3 Section 4(d)(0) right to debug, modify, replace, or relink compatible Qt 6 builds.
 
 ---
 

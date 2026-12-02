@@ -1,0 +1,36 @@
+AVISO DE COPYRIGHT E MARCAS (IDENTIDADE VISUAL E DOCUMENTAÇÃO) — Concrete Mix Designer
+Versão: 2026.11.22.0
+Data: 22 de novembro de 2026
+
+Copyright (C) 2025-2026 Fernando Nillsson Cidade. Todos os direitos reservados.
+
+1. TITULARIDADE DE DIREITOS AUTORAIS E PROPRIEDADE INTELECTUAL
+--------------------------------------------------------------------------
+O software Concrete Mix Designer™ / Módulo de Dosagem de Concreto (código-fonte original em C++23, interface gráfica Qt 6.12.0, gráficos em QPainter puro, algoritmos de otimização granular, regressões de Abrams/Lyse/Molinari, diagramas IPT/EPUSP, ícones, logotipos, manuais técnicos e textos institucionais) é obra intelectual de autoria de Fernando Nillsson Cidade.
+
+Todos os componentes de terceiros incorporados ao projeto mantêm os direitos autorais de seus respectivos titulares e suas licenças originais, listadas integralmente em source/assets/NOTICES/ e source/assets/LICENSES/ (Qt 6.12.0 sob GNU LGPLv3 e SQLite sob Domínio Público).
+
+2. SEPARAÇÃO ENTRE CÓDIGO-FONTE (GNU AGPLv3) E DOCUMENTAÇÃO / MARCA (RESERVADOS)
+--------------------------------------------------------------------------
+a) Código-Fonte (Licença GNU Affero General Public License v3 — AGPL-3.0-only):
+   O código-fonte deste projeto é licenciado sob a GNU AGPLv3 (arquivo LICENSE na raiz do repositório oficial https://github.com/fernandoncidade/Concrete_Mix_Designer_cpp). Qualquer desenvolvedor, pesquisador ou empresa tem liberdade para consultar, estudar, modificar, clonar, compilar, redistribuir e inclusive comercializar versões originais ou modificadas geradas a partir do código-fonte, desde que cumpra integralmente todas as condições da GNU AGPLv3 (copyleft forte, oferta de código-fonte correspondente inclusive para interação em rede, preservação de avisos de copyright e identificação clara de modificações conforme Seções 5, 6, 7(b–e) e 13).
+
+b) Documentação Original, Textos Institucionais e Identidade Visual (Todos os Direitos Reservados):
+   A titularidade e os direitos autorais sobre os materiais originais não enquadrados como código-fonte objeto de derivação executável — especificamente README.md, MANUAL.md, docs/ (exceto LICENSE e CLA quando aplicável), imagens, logotipos, ícones originais, e os documentos institucionais vinculados à identidade do autor e à distribuição oficial na Microsoft Store (ABOUT, CLC, COPYRIGHT, EULA, NOTICES, PRIVACY_POLICY e RELEASE) — permanecem RESERVADOS a Fernando Nillsson Cidade.
+   Quem redistribuir, modificar ou criar forks do código-fonte sob a GNU AGPLv3 DEVERÁ elaborar, revisar e manter sua própria documentação, seus próprios Termos de Uso (EULA), sua própria Política de Privacidade e sua própria identidade visual, abstendo-se de utilizar indevidamente os textos institucionais, o nome do autor como endossante de forks ou os materiais vinculados à distribuição oficial de Fernando Nillsson Cidade (GNU AGPLv3 Seção 7(c) e 7(e)).
+
+c) Compilação Neutra em Forks:
+   O sistema de compilação (CMake) e os diálogos informativos incluem fallbacks neutros para permitir que forks sem os ativos institucionais ou ícones originais do autor compilem e executem normalmente em modo neutro sob GNU AGPLv3.
+
+3. MARCAS E IDENTIFICAÇÃO DO PROJETO (SEM REGISTRO FORMAL NO INPI)
+--------------------------------------------------------------------------
+O sinal distintivo "Concrete Mix Designer™" ("Módulo de Dosagem de Concreto") e os logotipos associados constituem marcas de uso de fato e sinais identificadores do projeto de autoria de Fernando Nillsson Cidade, NÃO possuindo registro formal de marca perante o INPI até a presente data. É vedado a terceiros utilizar o nome "Concrete Mix Designer™", o nome "Fernando Nillsson Cidade" ou sua identidade visual em forks, binários de terceiros ou divulgações comerciais de modo a sugerir endosso oficial, autoria original ou origem na distribuição oficial do autor na Microsoft Store.
+
+4. BINÁRIO OFICIAL DA MICROSOFT STORE E COMPATIBILIDADE LGPLv3 (QT 6.12.0)
+--------------------------------------------------------------------------
+O binário assinado distribuído gratuitamente pelo autor na Microsoft Store é regido pelo EULA Oficial e pelas Cláusulas de Limitação de Responsabilidade e Escopo de Licenciamento (CLC), em harmonia com os Termos de Licença Padrão da Microsoft Store. Não há venda, cobrança ou revenda autorizada do pacote oficial do autor.
+Em conformidade com a Seção 4(d)(0) da GNU LGPLv3 e as Seções 4 a 6 da GNU AGPLv3, nenhuma disposição destes documentos impede engenharia reversa ou modificação destinada estritamente à depuração e relinkagem das bibliotecas Qt 6 vinculadas dinamicamente.
+
+5. ESCOPO AUXILIAR GRATUITO E ISENÇÃO LEGAL ("AS IS")
+--------------------------------------------------------------------------
+O Concrete Mix Designer™ é disponibilizado gratuitamente como ferramenta auxiliar de estudo, experimentação, teste, verificação preliminar e comparação de resultados de dosagem pelo Método IPT/EPUSP. NÃO substitui engenheiros civis ou tecnologistas legalmente habilitados (CREA/CAU — Leis nº 5.194/1966, nº 6.496/1977 e nº 12.378/2010), NÃO dispensa os ensaios físicos obrigatórios em laboratório (ABNT NBR 5738 e NBR 5739), pode conter erros graves no código-fonte, na matemática e na tecnologia dos materiais, e exige conferência independente. Fornecido "NO ESTADO EM QUE SE ENCONTRA" ("AS IS"), sem garantias (Código Civil art. 392; Lei nº 9.609/1998; GNU AGPLv3 Seções 15–16), cabendo ao usuário total responsabilidade técnica, civil (arts. 186, 618 e 927 do CC) e penal (art. 256 do CP; art. 39, VIII, do CDC) caso decida utilizá-lo em centrais dosadoras ou obras reais, preservados os direitos legais irrenunciáveis aplicáveis.

@@ -14,8 +14,8 @@
 
 # Concrete Mix Designer — Backlog Técnico e Sugestões para Contribuidores
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor:** Fernando Nillsson Cidade  
 
 Este documento reúne tópicos técnicos, extensões normativas e melhorias de engenharia mapeadas para orientar colaboradores que desejam contribuir com o **Concrete Mix Designer**. Por se tratar de um aplicativo gratuito de uso auxiliar ainda não maduro para produção ou uso profissional definitivo (sujeito a limitações, falhas humanas e eventuais erros no código-fonte, matemática aplicada e física/tecnologia do concreto), contribuições focadas em auditoria numérica e comparação laboratorial são especialmente bem-vindas.
@@ -25,7 +25,7 @@ Este documento reúne tópicos técnicos, extensões normativas e melhorias de e
 ### Issue 1: Curvas Granulométricas Completas por Peneiramento (ABNT NBR 17054 / NBR NM 248 / NBR 7211:2022)
 - **Área:** `core` / `gui`
 - **Dificuldade:** Média
-- **Descrição:** Adicionar gráfico semilogarítmico interativo em Qt Charts para as zonas utilizável e ótima de agregado miúdo e faixas de agregados graúdos (Brita 0, 1, 2, 3), calculando automaticamente o Módulo de Finura ($MF$) e a Dimensão Máxima Característica ($D_{\max}$) a partir das porcentagens retidas acumuladas.
+- **Descrição:** Adicionar gráfico semilogarítmico interativo em `QPainter` puro para as zonas utilizável e ótima de agregado miúdo e faixas de agregados graúdos (Brita 0, 1, 2, 3), calculando automaticamente o Módulo de Finura ($MF$) e a Dimensão Máxima Característica ($D_{\max}$) a partir das porcentagens retidas acumuladas.
 - **Benefício:** Elimina entrada manual prévia de $D_{\max}$ e oferece diagnóstico visual de descontinuidade granulométrica.
 
 ---
@@ -63,8 +63,8 @@ Este documento reúne tópicos técnicos, extensões normativas e melhorias de e
 
 # Concrete Mix Designer — Technical Backlog & Contributor Suggestions
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author:** Fernando Nillsson Cidade  
 
 This document outlines technical enhancements, normative extensions, and engineering improvements mapped to guide contributors wishing to collaborate on **Concrete Mix Designer**. Because it is a free auxiliary tool that is not yet mature enough for definitive production or professional use (remaining subject to limitations, human flaws, and possible defects in source code, applied mathematics, and concrete materials physics), contributions focused on numerical auditing and laboratory cross-checking are especially welcome.
@@ -74,7 +74,7 @@ This document outlines technical enhancements, normative extensions, and enginee
 ### Issue 1: Full Sieve Analysis Grading Curves (ABNT NBR 17054 / NBR NM 248 / NBR 7211:2022)
 - **Area:** `core` / `gui`
 - **Difficulty:** Medium
-- **Description:** Add an interactive semi-logarithmic Qt Charts view showing usable and optimal fine-aggregate zones alongside coarse-aggregate grading envelopes (Grades 0, 1, 2, 3), automatically computing Fineness Modulus ($FM$) and Maximum Characteristic Size ($D_{\max}$) from cumulative retained mass percentages.
+- **Description:** Add an interactive semi-logarithmic pure-`QPainter` plot view showing usable and optimal fine-aggregate zones alongside coarse-aggregate grading envelopes (Grades 0, 1, 2, 3), automatically computing Fineness Modulus ($FM$) and Maximum Characteristic Size ($D_{\max}$) from cumulative retained mass percentages.
 - **Benefit:** Eliminates prior manual entry of $D_{\max}$ and provides visual diagnostics of gap-graded aggregate blends.
 
 ---

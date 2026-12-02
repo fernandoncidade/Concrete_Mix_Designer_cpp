@@ -1,17 +1,76 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
 #pragma once
 
-#include <QWidget>
-#include <QChartView>
-#include <QChart>
-#include <QLineSeries>
-#include <QScatterSeries>
-#include <QValueAxis>
+#include <QColor>
 #include <QGridLayout>
-#include <QTabWidget>
+#include <QPointF>
 #include <QPushButton>
+#include <QTabWidget>
+#include <QVector>
+#include <QWidget>
+#include <vector>
+
 #include "../core/MixDesignCalculator.hpp"
 
 namespace ConcreteMix {
+
+class IptUnifiedDiagramWidget;
+
+/**
+ * Widget leve em QPainter puro para renderizacao de graficos tecnicos de dosagem,
+ * substituindo dependencias externas GPLv3 (Qt6::Charts) mantendo fidelidade visual e tema claro/escuro.
+ */
+class EngineeringPlotWidget : public QWidget {
+    Q_OBJECT
+
+public:
+    struct CurveSeries {
+        QString name;
+        QVector<QPointF> points;
+        QColor color;
+        qreal width = 2.5;
+        Qt::PenStyle penStyle = Qt::SolidLine;
+    };
+
+    struct ScatterSeries {
+        QString name;
+        QVector<QPointF> points;
+        QColor color;
+        qreal markerRadius = 5.0;
+    };
+
+    explicit EngineeringPlotWidget(QWidget *parent = nullptr);
+
+    void clearData();
+    void setTheme(bool isDark);
+    void setTitles(const QString &title, const QString &xTitle, const QString &yTitle);
+    void setAxesRanges(double xMin, double xMax, int xTicks, int xMinor, int xDecimals,
+                       double yMin, double yMax, int yTicks, int yMinor, int yDecimals);
+    void addCurve(const CurveSeries &series);
+    void addScatter(const ScatterSeries &series);
+
+protected:
+    void paintEvent(QPaintEvent *event) override;
+
+private:
+    bool m_isDark = false;
+    QString m_title;
+    QString m_xTitle;
+    QString m_yTitle;
+    double m_xMin = 0.0;
+    double m_xMax = 1.0;
+    int m_xTicks = 6;
+    int m_xMinor = 4;
+    int m_xDecimals = 2;
+    double m_yMin = 0.0;
+    double m_yMax = 1.0;
+    int m_yTicks = 6;
+    int m_yMinor = 4;
+    int m_yDecimals = 1;
+    QVector<CurveSeries> m_curves;
+    QVector<ScatterSeries> m_scatters;
+};
 
 class QuadChartWidget : public QWidget {
     Q_OBJECT
@@ -35,47 +94,25 @@ protected:
 
 private:
     void setupUI();
-    void setupAbramsChart();
-    void setupLyseChart();
-    void setupMolinariChart();
-    void setupCostChart();
+    void populateAbrams(EngineeringPlotWidget *plot, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes);
+    void populateLyse(EngineeringPlotWidget *plot, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes);
+    void populateMolinari(EngineeringPlotWidget *plot, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes);
+    void populateCost(EngineeringPlotWidget *plot, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes);
 
     QPushButton *m_btnExport = nullptr;
     QTabWidget *m_viewTabs = nullptr;
 
     // 4 Gráficos do Diagrama 2x2
-    QChartView *m_viewAbrams = nullptr;
-    QChart *m_chartAbrams = nullptr;
+    EngineeringPlotWidget *m_viewAbrams = nullptr;
+    EngineeringPlotWidget *m_viewLyse = nullptr;
+    EngineeringPlotWidget *m_viewMolinari = nullptr;
+    EngineeringPlotWidget *m_viewCost = nullptr;
 
-    QChartView *m_viewLyse = nullptr;
-    QChart *m_chartLyse = nullptr;
-
-    QChartView *m_viewMolinari = nullptr;
-    QChart *m_chartMolinari = nullptr;
-
-    QChartView *m_viewCost = nullptr;
-    QChart *m_chartCost = nullptr;
-
-    // 4 Gráficos individuais ampliados para abas de zoom (sem conflito de cena)
-    QChartView *m_viewAbramsZoom = nullptr;
-    QChart *m_chartAbramsZoom = nullptr;
-
-    QChartView *m_viewLyseZoom = nullptr;
-    QChart *m_chartLyseZoom = nullptr;
-
-    QChartView *m_viewMolinariZoom = nullptr;
-    QChart *m_chartMolinariZoom = nullptr;
-
-    QChartView *m_viewCostZoom = nullptr;
-    QChart *m_chartCostZoom = nullptr;
-
-    void populateAbrams(QChart *chart, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes);
-    void populateLyse(QChart *chart, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes);
-    void populateMolinari(QChart *chart, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes);
-    void populateCost(QChart *chart, const MixDesignResult& result, const std::vector<ExperimentalMixRecord>& experimentalMixes);
-
-    void applyFlatBackground(QChart *chart);
-    void configureValueAxis(QValueAxis *axis, int tickCount, int minorTickCount);
+    // 4 Gráficos individuais ampliados para abas de zoom
+    EngineeringPlotWidget *m_viewAbramsZoom = nullptr;
+    EngineeringPlotWidget *m_viewLyseZoom = nullptr;
+    EngineeringPlotWidget *m_viewMolinariZoom = nullptr;
+    EngineeringPlotWidget *m_viewCostZoom = nullptr;
 
     bool m_isDark = false;
     bool m_hasData = false;
@@ -87,7 +124,7 @@ private:
     QWidget *m_tabZoomWidgets[4] = {nullptr, nullptr, nullptr, nullptr};
 
     // 5º Gráfico: Composição unificada dos eixos cruzados Abrams / Lyse / Molinari (IPT)
-    class IptUnifiedDiagramWidget *m_iptUnifiedDiagram = nullptr;
+    IptUnifiedDiagramWidget *m_iptUnifiedDiagram = nullptr;
 };
 
 } // namespace ConcreteMix

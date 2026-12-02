@@ -14,15 +14,15 @@
 
 # Concrete Mix Designer — Guia de Conformidade Normativa, Store e Legal
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor:** Fernando Nillsson Cidade  
 
 ---
 
 ## 1. Conformidade com as Normas Técnicas Brasileiras (ABNT NBR)
 
-O **Concrete Mix Designer** (`v2026.11.22.0`) incorpora em seu banco relacional em memória ([`NormativeDatabase`](../source/core/NormativeDatabase.cpp)) e no motor normativo ([`ConcreteStandards`](../source/core/ConcreteStandards.cpp)) verificações auxiliares baseadas nas normas técnicas brasileiras vigentes:
+O **Concrete Mix Designer** (`v2026.12.1.0`) incorpora em seu banco relacional em memória ([`NormativeDatabase`](../source/core/NormativeDatabase.cpp)) e no motor normativo ([`ConcreteStandards`](../source/core/ConcreteStandards.cpp)) verificações auxiliares baseadas nas normas técnicas brasileiras vigentes:
 
 1. **ABNT NBR 12655:2022 (*Concreto de cimento Portland — Preparo, controle, recebimento e aceitação*):**
    - **Tabela 6 — Requisitos para o concreto em condições especiais de exposição:**
@@ -47,7 +47,7 @@ O **Concrete Mix Designer** (`v2026.11.22.0`) incorpora em seu banco relacional 
 
 ## 2. Conformidade Microsoft Store (`Políticas v7.20`), FOSS & Independência
 
-- **Modelo de Duplo Licenciamento Transparente ([`docs/licensing.md`](licensing.md)):** Código-fonte integral sob **GNU AGPLv3** no GitHub + liberdade total para desenvolvedores nos textos de `source/assets/`; pacote oficial gratuito na Microsoft Store regido pelo **EULA Oficial** do autor e pelo **Esclarecimento Comercial (`CLC`)** sem revenda comercial por terceiros.
+- **Arquitetura Híbrida de Licenciamento ([`docs/licensing.md`](licensing.md)):** Código-fonte integral sob **GNU AGPLv3** no GitHub + direitos autorais e de marca reservados nos materiais institucionais/documentais originais (`docs/`, `source/assets/`); pacote oficial gratuito na Microsoft Store regido pelo **EULA Oficial** e pelas **Cláusulas de Limitação de Responsabilidade e Escopo (`CLC`)** sem republicação comercial indevida.
 - **Independência da Microsoft (Política 10.5 & Suporte):** **A Microsoft NÃO fornece política de privacidade padrão nem presta suporte técnico para o Concrete Mix Designer.** Aplica-se exclusivamente [`docs/privacy-policy.md`](privacy-policy.md) (`100% Local-First`, zero telemetria, zero rede) e o suporte voluntário *best-effort* pelo autor em `linceu_lighthouse@outlook.com`.
 - **Desinstalação Limpa (Política 10.2.7) & `runFullTrust` (Política 10.6):** Manifesto [`library/AppxManifest.xml`](../library/AppxManifest.xml) declara estritamente `<rescap:Capability Name="runFullTrust" />` para diálogos de arquivo locais Windows e execução C++23 / Qt 6.12.0 offline, permitindo remoção limpa pelas Configurações do Windows sem serviços residuais.
 - **Conformidade FOSS (GNU LGPLv3 Seção 4 & Domínio Público):** Vinculação 100% dinâmica das bibliotecas **Qt 6.12.0** (preservando substituição de DLLs pelo usuário) e **SQLite 3** em domínio público, com textos integrais em [`source/assets/LICENSES/`](../source/assets/LICENSES) e atribuições em [`source/assets/NOTICES/NOTICE_pt_BR.txt`](../source/assets/NOTICES/NOTICE_pt_BR.txt).
@@ -71,15 +71,15 @@ Caso o usuário decida utilizá-lo exclusivamente em produção, em centrais dos
 
 # Concrete Mix Designer — Normative, Microsoft Store & Legal Compliance Guide
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author:** Fernando Nillsson Cidade  
 
 ---
 
 ## 1. Compliance with Brazilian Technical Standards (ABNT NBR)
 
-**Concrete Mix Designer** (`v2026.11.22.0`) embeds within its in-memory relational database ([`NormativeDatabase`](../source/core/NormativeDatabase.cpp)) and normative engine ([`ConcreteStandards`](../source/core/ConcreteStandards.cpp)) auxiliary checks grounded in current Brazilian technical standards:
+**Concrete Mix Designer** (`v2026.12.1.0`) embeds within its in-memory relational database ([`NormativeDatabase`](../source/core/NormativeDatabase.cpp)) and normative engine ([`ConcreteStandards`](../source/core/ConcreteStandards.cpp)) auxiliary checks grounded in current Brazilian technical standards:
 
 1. **ABNT NBR 12655:2022 (*Portland cement concrete — Preparation, control, receipt, and acceptance*):**
    - **Table 6 — Concrete exposure requirements:**
@@ -104,7 +104,7 @@ Caso o usuário decida utilizá-lo exclusivamente em produção, em centrais dos
 
 ## 2. Microsoft Store Compliance (`Policies v7.20`), FOSS & Independence
 
-- **Transparent Dual-Licensing Model ([`docs/licensing.md`](licensing.md)):** Full source code under **GNU AGPLv3** on GitHub + full developer freedom over `source/assets/` texts; free official Microsoft Store package governed by the author's **Official EULA** and **Commercial Licensing Clarification (`CLC`)** prohibiting paid commercial resale by third parties.
+- **Hybrid Licensing Architecture ([`docs/licensing.md`](licensing.md)):** Full source code under **GNU AGPLv3** on GitHub + reserved copyright and marks over original docs/institutional assets (`docs/`, `source/assets/`); free official Microsoft Store package governed by the author's **Official EULA** and **Liability Limitation Clauses and Licensing Clarification (`CLC`)** prohibiting misleading commercial repackaging.
 - **Microsoft Independence (Policy 10.5 & Support):** **Microsoft does NOT provide a default privacy policy and does NOT provide customer/technical support for Concrete Mix Designer.** Only [`docs/privacy-policy.md`](privacy-policy.md) (`100% Local-First`, zero telemetry, zero network) and voluntary best-effort developer support at `linceu_lighthouse@outlook.com` apply.
 - **Clean Uninstall (Policy 10.2.7) & `runFullTrust` (Policy 10.6):** [`library/AppxManifest.xml`](../library/AppxManifest.xml) declares strictly `<rescap:Capability Name="runFullTrust" />` for local Windows file dialogs and offline C++23 / Qt 6.12.0 execution, allowing clean removal via Windows Settings with zero residual background services.
 - **FOSS Compliance (GNU LGPLv3 Section 4 & Public Domain):** 100% dynamic linking of **Qt 6.12.0** DLLs (preserving end-user library replacement rights) and public-domain **SQLite 3**, with full license texts under [`source/assets/LICENSES/`](../source/assets/LICENSES) and attributions in [`source/assets/NOTICES/NOTICE_en_US.txt`](../source/assets/NOTICES/NOTICE_en_US.txt).

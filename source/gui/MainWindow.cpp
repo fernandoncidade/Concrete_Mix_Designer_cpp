@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "MainWindow.hpp"
 #include "source/language/GerenciadorTraducao.hpp"
 #include "SobreDialog.hpp"
@@ -130,6 +133,10 @@ void MainWindow::setupUI()
     connect(m_tabWidget, &QTabWidget::currentChanged, this, &MainWindow::onTabChanged);
 
     // Barra de status com indicadores principais
+    m_statusDisclaimer = new QLabel(this);
+    m_statusDisclaimer->setStyleSheet(QStringLiteral("color: #64748b; padding: 0 6px;"));
+    statusBar()->addWidget(m_statusDisclaimer);
+
     m_statusFcj = new QLabel(this);
     m_statusAc = new QLabel(this);
     m_statusMix = new QLabel(this);
@@ -534,6 +541,11 @@ void MainWindow::retranslateUi()
         } else {
             m_actLangPt->setChecked(true);
         }
+    }
+
+    if (m_statusDisclaimer) {
+        m_statusDisclaimer->setText(tr("⚠ Uso auxiliar (não definitivo) — conferir resultados e ensaios físicos (NBR 5738/5739)"));
+        m_statusDisclaimer->setToolTip(tr("Ferramenta educacional/auxiliar gratuita (\"NO ESTADO EM QUE SE ENCONTRA\" / \"AS IS\"). Não substitui engenheiro habilitado nem ensaios laboratoriais."));
     }
 
     recalculateAll();

@@ -14,8 +14,8 @@
 
 # Política de Segurança
 
-**Versão:** `2026.11.22.0`  
-**Data:** `22 de novembro de 2026`  
+**Versão:** `2026.12.1.0`  
+**Data:** `1 de dezembro de 2026`  
 **Autor / Mantenedor:** Fernando Nillsson Cidade  
 
 ## 1. Versões com Suporte Oficial
@@ -24,7 +24,7 @@ Atualizações e correções de segurança são fornecidas para a versão estáv
 
 | Versão | Suportada |
 |:---:|:---:|
-| `v2026.11.22.0` | :white_check_mark: |
+| `v2026.12.1.0` | :white_check_mark: |
 | `< v2026.11` | :x: |
 
 ---
@@ -61,8 +61,8 @@ Se você identificou uma potencial vulnerabilidade de segurança (como corrupç�
 
 # Security Policy
 
-**Version:** `2026.11.22.0`  
-**Date:** `November 22, 2026`  
+**Version:** `2026.12.1.0`  
+**Date:** `December 1, 2026`  
 **Author / Maintainer:** Fernando Nillsson Cidade  
 
 ## 1. Supported Versions
@@ -71,7 +71,7 @@ Security updates are provided for the latest stable release (**C++23 / Qt 6.12.0
 
 | Version | Supported |
 |:---:|:---:|
-| `v2026.11.22.0` | :white_check_mark: |
+| `v2026.12.1.0` | :white_check_mark: |
 | `< v2026.11` | :x: |
 
 ---

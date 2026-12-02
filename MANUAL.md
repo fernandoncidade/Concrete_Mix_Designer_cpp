@@ -1,9 +1,9 @@
 # MANUAL DO USUÁRIO E GUIA DE ENGENHARIA CIVIL — CONCRETE MIX DESIGNER
 # USER MANUAL AND CIVIL ENGINEERING GUIDE — CONCRETE MIX DESIGNER
 
-**Versão / Version:** `2026.11.22.0`  
-**Data / Date:** `22 de novembro de 2026` / `November 22, 2026`  
-**Ambiente Tecnológico / Tech Stack:** C++23 | Qt 6.12.0 | SQLite 3 (`:memory:`) | Qt Charts (`QChart` / `IptUnifiedDiagramWidget`)  
+**Versão / Version:** `2026.12.1.0`  
+**Data / Date:** `1 de dezembro de 2026` / `December 1, 2026`  
+**Ambiente Tecnológico / Tech Stack:** C++23 | Qt 6.12.0 | SQLite 3 (`:memory:`) | `QPainter` nativo (`EngineeringPlotWidget` / `IptUnifiedDiagramWidget`)  
 **Plataforma / Platform:** Windows 11 / Windows 10 x64  
 **Autor / Author:** Fernando Nillsson Cidade (`linceu_lighthouse@outlook.com`)  
 **Repositório Oficial / Official Repository:** https://github.com/fernandoncidade/Concrete_Mix_Designer_cpp  
@@ -13,7 +13,7 @@
 ## Sumário / Table of Contents
 
 - [PARTE 1: MANUAL DE INSTRUÇÕES (PORTUGUÊS - BR)](#parte-1-manual-de-instruções-português---br)
-  - [1. Aviso de Escopo Auxiliar Gratuito e Licenciamento Duplo](#1-aviso-de-escopo-auxiliar-gratuito-e-licenciamento-duplo)
+  - [1. Aviso de Escopo Auxiliar Gratuito e Arquitetura Híbrida de Licenciamento](#1-aviso-de-escopo-auxiliar-gratuito-e-arquitetura-híbrida-de-licenciamento)
   - [2. Fundamentos Matemáticos — Método IPT / EPUSP (Helene & Terzian, 1992)](#2-fundamentos-matemáticos--método-ipt--epusp-helene--terzian-1992)
   - [3. Banco Normativo SQLite em Memória e Regras ABNT NBR](#3-banco-normativo-sqlite-em-memória-e-regras-abnt-nbr)
   - [4. Fluxo Operacional nas 7 Abas da Interface Gráfica](#4-fluxo-operacional-nas-7-abas-da-interface-gráfica)
@@ -22,7 +22,7 @@
   - [7. Interface de Linha de Comando (CLI) e Ferramentas Auxiliares (`mocks/`)](#7-interface-de-linha-de-comando-cli-e-ferramentas-auxiliares-mocks)
   - [8. Atalhos, Preferências Locais, Desinstalação Limpa e Suporte](#8-atalhos-preferências-locais-desinstalação-limpa-e-suporte)
 - [PART 2: OPERATIONS MANUAL & CIVIL ENGINEERING GUIDE (ENGLISH - US)](#part-2-operations-manual--civil-engineering-guide-english---us)
-  - [1. Free Auxiliary Engineering Scope & Dual-Licensing Notice](#1-free-auxiliary-engineering-scope--dual-licensing-notice)
+  - [1. Free Auxiliary Engineering Scope & Hybrid Licensing Notice](#1-free-auxiliary-engineering-scope--hybrid-licensing-notice)
   - [2. Mathematical Formulation — IPT / EPUSP Method (Helene & Terzian, 1992)](#2-mathematical-formulation--ipt--epusp-method-helene--terzian-1992)
   - [3. In-Memory SQLite Normative Database & ABNT NBR Rules](#3-in-memory-sqlite-normative-database--abnt-nbr-rules)
   - [4. Operational Workflow Across the 7 Graphical Tabs](#4-operational-workflow-across-the-7-graphical-tabs)
@@ -35,14 +35,23 @@
 
 # PARTE 1: MANUAL DE INSTRUÇÕES (PORTUGUÊS - BR)
 
-## 1. Aviso de Escopo Auxiliar Gratuito e Licenciamento Duplo
+## 1. Aviso de Escopo Auxiliar Gratuito e Arquitetura Híbrida de Licenciamento
 
 > **ADVERTÊNCIA OBRIGATÓRIA DE ENGENHARIA E MATURIDADE DO SOFTWARE:**  
 > O **Concrete Mix Designer** é uma ferramenta computacional **gratuita de caráter estritamente auxiliar** voltada ao estudo, ensino acadêmico e apoio à dosagem experimental de concreto de cimento Portland pelo **Método IPT/EPUSP**. **O programa ainda não apresenta maturidade suficiente para utilização definitiva em obras ou projetos executivos.** Em função de possíveis limitações algorítmicas, falhas humanas ou eventuais defeitos no código-fonte (abrangendo tanto a matemática aplicada quanto a tecnologia de materiais empregada), o programa é fornecido **"NO ESTADO EM QUE SE ENCONTRA" (*AS IS*)**, sem garantias de qualquer natureza. **Todos os resultados, traços unitários, padiolas e verificações normativas devem ser conferidos manualmente, confrontados com ferramentas consolidadas de mercado e validados obrigatoriamente por ensaios físicos de laboratório (ABNT NBR 5738 e NBR 5739)** sob responsabilidade exclusiva de profissional legalmente habilitado.
 
-- **Duplo Licenciamento Transparente:**
-  - **Código-fonte público ([`docs/licensing.md`](docs/licensing.md)):** Licenciado sob **GNU AGPLv3**, assegurando a desenvolvedores e pesquisadores plena liberdade de estudo, modificação, recompilação e adaptação (inclusive dos arquivos de documentação e avisos em `source/assets/` em suas próprias distribuições).
-  - **Binário oficial assinado na Microsoft Store ([`EULA_pt_BR.txt`](source/assets/EULA/EULA_pt_BR.txt) + [`CLC_pt_BR.txt`](source/assets/CLC/CLC_pt_BR.txt)):** Regido pelo EULA Oficial do Autor e Esclarecimento Comercial, proibindo republicação paga do binário assinado da loja e respeitando integralmente a autonomia jurídica e técnica da Microsoft Corporation.
+- **Separação Jurídica Transparente:**
+  - **Código-fonte público ([`docs/licensing.md`](docs/licensing.md)):** Licenciado sob **GNU AGPLv3**, assegurando a desenvolvedores e pesquisadores plena liberdade de estudo, modificação, recompilação e redistribuição do código-fonte (devendo forks elaborar sua própria documentação, `EULA`, Política de Privacidade e identidade visual no lugar dos materiais reservados do autor em `source/assets/`).
+  - **Binário oficial assinado na Microsoft Store ([`EULA_pt_BR.txt`](source/assets/EULA/EULA_pt_BR.txt) + [`CLC_pt_BR.txt`](source/assets/CLC/CLC_pt_BR.txt)):** Distribuído gratuitamente sob o EULA Oficial e Cláusulas de Limitação de Responsabilidade e Escopo de Licenciamento (`CLC`), vedando republicação comercial indevida do pacote oficial da loja e respeitando integralmente a autonomia jurídica e técnica da Microsoft Corporation.
+
+### 1.1. Diálogo Inicial de Ciência Técnica e Lembrete na Barra de Status
+- **Diálogo Inicial de Aviso Técnico (`Aviso Técnico e Limitação de Responsabilidade`):** Na primeira execução interativa de cada versão, antes da abertura da janela principal, é exibida uma janela modal resumindo as condições de uso gratuito e auxiliar (*"NO ESTADO EM QUE SE ENCONTRA" / "AS IS"*), a necessidade de conferência independente e a obrigatoriedade de ensaios físicos de laboratório (ABNT NBR 5738 e NBR 5739).
+  1. Leia atentamente as condições apresentadas no painel.
+  2. Marque a caixa de confirmação **"Li, compreendi e aceito que esta é uma ferramenta auxiliar que exige conferência independente e ensaios de laboratório."** para habilitar o botão principal.
+  3. Clique em **"Aceitar e Continuar"** para prosseguir para o aplicativo (ou em **"Sair"** para encerrar imediatamente).
+  - O aceite é salvo localmente por versão em `QSettings("AppsCpp", "ConcreteMixDesign")`, evitando que a janela reapareça nas aberturas seguintes da mesma versão. O diálogo adapta-se automaticamente aos temas Claro e Escuro do Windows e acompanha o idioma selecionado.
+  - Em execuções automatizadas ou sem interface visual, o diálogo é ignorado automaticamente quando `QT_QPA_PLATFORM=offscreen` ou quando a variável de ambiente `CONCRETE_MIX_SKIP_DISCLAIMER=1` está definida.
+- **Lembrete Permanente na Barra de Status:** A barra de status na parte inferior da janela principal exibe continuamente `⚠ Uso auxiliar (não definitivo) — conferir resultados e ensaios físicos (NBR 5738/5739)` ao lado dos indicadores de dosagem em tempo real (`fcj`, `a/c`, traço unitário, consumo de cimento e conformidade normativa), com dica explicativa ao passar o cursor (*tooltip*) e tradução instantânea em tempo de execução.
 
 ---
 
@@ -92,7 +101,7 @@ Na inicialização, [`NormativeDatabase`](source/core/NormativeDatabase.cpp) pop
 1. **Aba 1 — Materiais e Normas:** Seleção de cimento, areia (massa específica, massa unitária, umidade superficial e inchamento), brita(s), classe de resistência ($f_{ck}$), tipo estrutural (CA/CP), classe CAA, condição de preparo (A/B/C), abatimento e preços unitários ($\text{R\$}$ ou US$\$$ conforme idioma).
 2. **Aba 2 — Dosagem Inicial e Mistura de Britas:** Tabela interativa de empacotamento granular (mistura binária de Brita 1 + Brita 2 no recipiente de $15{,}04\text{ L}$) e cálculo de massa da amassada piloto na betoneira.
 3. **Aba 3 — Ensaios Experimentais (IPT / EPUSP):** Registro do ensaio de determinação do teor ideal de argamassa ($\alpha$) e das 3 famílias de traços experimentais ($a/c$, consumo $C$ e resistências $f_{c,7}/f_{c,28}$ com desvio amostral).
-4. **Aba 4 — Traços & Diagrama IPT:** Visualização simultânea dos 4 quadrantes clássicos do método IPT/EPUSP (`QuadChartWidget`) e do diagrama unificado interativo (`IptUnifiedDiagramWidget`) com exportação de imagens em alta resolução (`.png`) em Tema Claro ou Escuro.
+4. **Aba 4 — Traços & Diagrama IPT:** Seletor com **6 abas de visualização gráfica** — **Diagrama Completo de 4 Quadrantes (IPT)**, **4 abas individuais ampliadas** (*1º Quad: Abrams*, *2º Quad: Lyse*, *3º Quad: Molinari* e *4º Quad: Consumo e Custo*) e o **5° Abrams/Lyse/Molinari (IPT)** unificado (`QuadChartWidget` / `IptUnifiedDiagramWidget`). Todos os gráficos são desenhados 100% nativamente via vetores em `QPainter` puro (sem dependência externa `QtCharts`), adaptam-se automaticamente aos temas Claro/Escuro e às trocas dinâmicas de idioma e moeda (`R$` / `$`), e podem ser exportados pelo botão **`📷 Exportar Imagem dos Gráficos...`** para **PNG (2×)** em alta resolução ou **PDF A4 paisagem (300 DPI)**.
 5. **Aba 5 — Traço Final & Amassadas:** Apresentação do traço unitário seco ($1:a:p$), correção automática pela umidade da areia e das britas, consumos por $1\text{ m}^3$, cálculo das padiolas de canteiro (base $35 \times 45\text{ cm}$ para sacos de $50\text{ kg}$ de cimento) e ajuste para o volume total da betoneira ou obra.
 6. **Aba 6 — Análise de Custos:** Comparativo econômico entre o traço analítico (Molinari/consumo teórico) e o experimental ajustado, detalhando custos por componente, por metro cúbico e para o volume total da obra.
 7. **Aba 7 — Relatório Técnico:** Pré-visualização formatada do memorial de cálculo completo em tempo real e exportação direta para **HTML5**, **Markdown (`.md`)** e **PDF** (via `QPdfWriter`).
@@ -100,9 +109,10 @@ Na inicialização, [`NormativeDatabase`](source/core/NormativeDatabase.cpp) pop
 ### 4.1. Janela **Sobre** (`Ajuda > Sobre o Módulo de Dosagem de Concreto` — 9 Abas)
 A caixa de diálogo modeless **Sobre** organiza documentação institucional, conformidade e textos integrais de licenciamento em **9 abas navegáveis** com pesquisa global (`Pesquisar:`) e recarga automática ao trocar o idioma em **Configurações > Idioma**:
 - **Detalhes, Histórico, Licença (`EULA`), Avisos, Privacidade e Notas de Lançamento:** Informações do aplicativo, evolução por versão, termos da Microsoft Store, atribuições de terceiros e Política de Privacidade Local-First.
-- **CLC / Licenciamento:** Exibe o Esclarecimento de Licenciamento Comercial completo (`CLC_pt_BR.txt` / `CLC_en_US.txt`), política de suporte exclusivo do autor e isenção de vínculo da Microsoft Corporation.
-- **Copyright:** Exibe os avisos de direitos autorais, marcas registradas nominais e condições de uso da documentação (`AVISO DE COPYRIGHT E MARCA REGISTRADA_pt_BR.txt` / `COPYRIGHT AND TRADEMARK NOTICE_en_US.txt`).
-- **Licenças Completas (Lista Suspensa):** Apresenta a lista suspensa **`Selecione a licença:`** com todas as **11 licenças completas** de software livre e componentes de terceiros embarcadas offline; basta selecionar qualquer licença na lista para lê-la na íntegra ou pesquisar termos (preservando a seleção ao alternar o idioma).
+- **CLC / Licenciamento:** Exibe as Cláusulas de Limitação de Responsabilidade e Escopo de Licenciamento (`CLC_pt_BR.txt` / `CLC_en_US.txt`), política de suporte exclusivo do autor e isenção de vínculo da Microsoft Corporation.
+- **Copyright:** Exibe os avisos de direitos autorais, marcas nominais e condições de reserva sobre a documentação e identidade visual (`AVISO DE COPYRIGHT E MARCAS_pt_BR.txt` / `COPYRIGHT AND TRADEMARK NOTICE_en_US.txt`).
+- **Licenças Completas (Lista Suspensa):** Apresenta a lista suspensa **`Selecione a licença:`** com todas as **10 licenças completas** de software livre e componentes de terceiros embarcadas offline; basta selecionar qualquer licença na lista para lê-la na íntegra ou pesquisar termos (preservando a seleção ao alternar o idioma).
+- **Builds Neutros (Código Aberto):** Em compilações geradas diretamente a partir do código-fonte sob GNU AGPLv3 sem os ativos institucionais reservados do autor, todas as abas exibem automaticamente avisos resumidos traduzidos dinamicamente.
 
 ---
 
@@ -123,6 +133,7 @@ Acessíveis em **Configurações > Cenário da Planilha**:
 - **Arquivos `.cmdproj`:** Formato JSON legível contendo materiais, agregados, pontos experimentais, metadados do estudo (*Projeto*, *Responsável*, *Instituição*, *ID*) e parâmetros normativos, totalmente compatível entre a interface gráfica e a CLI.
 - **Cabeçalho Inteligente:** Em **Configurações > Dados do Projeto e Identificação (`Ctrl+I`)**, alterne entre reportar automaticamente o nome do cenário selecionado ou editar manualmente os dados do responsável e da obra.
 - **Sanitização HTML:** Toda saída HTML5 utiliza escape explícito (`escapeHtml()`) sobre campos textuais para prevenir injeção de código em visualizadores e navegadores.
+- **Aviso Automático de Uso Auxiliar e Ensaios:** Todos os memoriais exportados em **HTML5**, **PDF** e **Markdown (`.md`)** incluem automaticamente ao final um bloco de advertência no idioma ativo reforçando o caráter auxiliar e a obrigatoriedade de ensaios físicos (ABNT NBR 5738 / NBR 5739), com adaptação visual aos temas Claro e Escuro em HTML5/PDF.
 
 ---
 
@@ -145,7 +156,7 @@ O executável **`concrete-mix-designer-cli.exe`** permite automação sem interf
 # Consulta ao banco SQLite em memória (cimentos, agregados, abatimentos, tolerâncias)
 .\concrete-mix-designer-cli.exe standards all --format json
 ```
-Consulte o guia completo em [`docs/cli-reference.md`](docs/cli-reference.md).
+Consulte o guia completo em [`docs/cli-reference.md`](docs/cli-reference.md). As saídas de `concrete-mix-designer-cli.exe` exibem automaticamente o aviso de uso auxiliar e validação laboratorial no banner inicial, em `--version`, nos resumos em texto (traduzidos por `--lang pt|en`) e no campo `"disclaimer"` das respostas em JSON (utilize `--no-banner` para omitir o banner em scripts).
 
 Utilitários de desenvolvimento e manutenção em `mocks/`:
 - **`find_VersionEditor.exe`:** Auditoria (`--check .`) e sincronização (`--apply .`) de versão e data em `main.cpp`, `source/cli/main_cli.cpp`, `source/gui/SobreDialog.cpp`, `source/assets/`, `docs/`, `library/` (`AppxManifest.xml`, `.iss`, `Concrete_Mix_Designer_cpp.txt`) e arquivos Markdown da raiz.
@@ -170,14 +181,23 @@ Utilitários de desenvolvimento e manutenção em `mocks/`:
 
 # PART 2: OPERATIONS MANUAL & CIVIL ENGINEERING GUIDE (ENGLISH - US)
 
-## 1. Free Auxiliary Engineering Scope & Dual-Licensing Notice
+## 1. Free Auxiliary Engineering Scope & Hybrid Licensing Notice
 
 > **MANDATORY ENGINEERING & SOFTWARE MATURITY DISCLAIMER:**  
 > **Concrete Mix Designer** is a **free, strictly auxiliary engineering computation tool** designed for academic study, education, and laboratory mix-design support under the **IPT/EPUSP Method**. **The program is NOT yet mature enough for definitive production deployment or unsupervised structural construction use.** Owing to potential algorithmic simplifications, human error, or defects in the source code (spanning both applied mathematics and underlying materials technology), the software is provided **"AS IS"**, without warranty of any kind. **All mix ratios, water/cement factors, jobsite measuring boxes, and ABNT NBR checks must be independently verified by hand, cross-checked against established commercial software, and validated through physical laboratory cylinder testing (ABNT NBR 5738 and NBR 5739)** under the sole responsibility of a licensed civil engineer.
 
-- **Transparent Dual Licensing:**
-  - **Public Source Code ([`docs/licensing.md`](docs/licensing.md#enus)):** Licensed under **GNU AGPLv3**, granting developers full freedom to inspect, fork, recompile, and adapt the codebase (including modifying or removing files inside `source/assets/` in their own downstream forks/builds).
-  - **Official Signed Microsoft Store Binary ([`EULA_en_US.txt`](source/assets/EULA/EULA_en_US.txt) + [`CLC_en_US.txt`](source/assets/CLC/CLC_en_US.txt)):** Distributed free of charge under the Author's Official EULA and Commercial Licensing Clarification, prohibiting paid commercial repackaging of the signed Store package while preserving complete legal and technical independence from Microsoft Corporation.
+- **Transparent Legal Separation:**
+  - **Public Source Code ([`docs/licensing.md`](docs/licensing.md#enus)):** Licensed under **GNU AGPLv3**, granting developers full freedom to inspect, fork, recompile, and redistribute the codebase (forks must supply their own original documentation, `EULA`, Privacy Policy, and branding instead of reusing reserved author assets under `source/assets/`).
+  - **Official Signed Microsoft Store Binary ([`EULA_en_US.txt`](source/assets/EULA/EULA_en_US.txt) + [`CLC_en_US.txt`](source/assets/CLC/CLC_en_US.txt)):** Distributed strictly free of charge under the Author's Official EULA and Liability Limitation Clauses and Licensing Clarification (`CLC`), prohibiting misleading commercial repackaging while preserving complete legal and technical independence from Microsoft Corporation.
+
+### 1.1. First-Run Technical Disclaimer Dialog & Status Bar Reminder
+- **First-Run Technical Disclaimer Dialog (`Technical Disclaimer & Liability Limitation`):** On the first interactive launch of each version, before the main workspace opens, a modal confirmation window appears summarizing the free auxiliary-use conditions (*"AS IS"*), the need for independent verification, and mandatory physical laboratory testing (ABNT NBR 5738 and NBR 5739).
+  1. Carefully read the conditions displayed in the panel.
+  2. Check the box **"I have read, understood, and accept that this is an auxiliary tool requiring independent verification and laboratory testing."** to enable the primary button.
+  3. Click **"Accept and Continue"** to open the application (or **"Exit"** to close immediately).
+  - Acceptance is saved locally per version in `QSettings("AppsCpp", "ConcreteMixDesign")`, so it is not requested again on subsequent launches of the same version. The dialog adapts automatically to Windows Light and Dark themes and matches the selected language.
+  - For automated or headless runs, the dialog is automatically bypassed when `QT_QPA_PLATFORM=offscreen` or when the environment variable `CONCRETE_MIX_SKIP_DISCLAIMER=1` is set.
+- **Permanent Status Bar Reminder:** The bottom status bar of the main window continuously displays `⚠ Auxiliary use only (not definitive) — verify results & lab tests (NBR 5738/5739)` alongside the real-time mix-design indicators (`fcj`, `w/c`, unit mix ratio, cement content, and normative compliance), with an explanatory hover *tooltip* and live runtime translation.
 
 ---
 
@@ -227,7 +247,7 @@ At startup, [`NormativeDatabase`](source/core/NormativeDatabase.cpp) initializes
 1. **Tab 1 — Materials & Standards:** Configure cement type, fine aggregate (specific gravity, unit mass, moisture, bulking), coarse aggregate(s), $f_{ck}$, structural type (CA/CP), CAA class, preparation condition (A/B/C), target slump, and unit material pricing (`$` or `R$`).
 2. **Tab 2 — Initial Mix & Coarse Blend:** Interactive binary coarse-aggregate packing table ($15.04\text{ L}$ vessel) and pilot mixer batch calculation.
 3. **Tab 3 — Experimental Trials (IPT / EPUSP):** Entry of mortar content ($\alpha$) determination trial and experimental mix families ($w/c$, cement content $C$, 7/28-day specimen strengths).
-4. **Tab 4 — Mix Ratios & IPT Diagram:** Dual synchronized charting via `QuadChartWidget` (4-quadrant analytical curves) and `IptUnifiedDiagramWidget` (zoomable unified IPT chart with Light/Dark PNG export).
+4. **Tab 4 — Mix Ratios & IPT Diagram:** Interactive selector with **6 chart visualization tabs** — **Complete 4-Quadrant Diagram (IPT)**, **4 enlarged individual quadrant tabs** (*1st Quad: Abrams*, *2nd Quad: Lyse*, *3rd Quad: Molinari*, and *4th Quad: Consumption and Cost*), and the unified **5th Abrams/Lyse/Molinari (IPT)** diagram (`QuadChartWidget` / `IptUnifiedDiagramWidget`). All charts are rendered 100% natively via pure `QPainter` vector graphics (with no external `QtCharts` dependency), adapt automatically to Light/Dark themes and live language/currency switches (`$` / `R$`), and export via **`📷 Export Chart Image...`** to high-DPI **PNG (2×)** or **A4 Landscape PDF (300 DPI)**.
 5. **Tab 5 — Final Mix & Jobsite Batches:** Unit dry proportions ($1:a:p$), moisture correction for sand/gravel, $1\text{ m}^3$ batch weights, jobsite measuring boxes ($35 \times 45\text{ cm}$ base for $50\text{ kg}$ cement bags), and custom batch scaling.
 6. **Tab 6 — Cost Analysis:** Side-by-side analytical vs. experimental cost breakdown per component, per $\text{m}^3$, and for total project volume.
 7. **Tab 7 — Technical Report:** Live formatted report preview with one-click export to **HTML5**, **Markdown (`.md`)**, and **PDF** (via `QPdfWriter`).
@@ -235,9 +255,10 @@ At startup, [`NormativeDatabase`](source/core/NormativeDatabase.cpp) initializes
 ### 4.1. **About** Window (`Help > About the Concrete Mix Design Module` — 9 Tabs)
 The modeless **About** dialog organizes institutional disclosures, legal compliance, and complete open-source license texts across **9 tabs** with unified text search (`Search:`) and live reload when switching languages under **Settings > Language**:
 - **Details, Changelog, License (`EULA`), Notices, Privacy & Release Notes:** Scope and free auxiliary notice, version history, official Microsoft Store EULA, third-party attributions, and 100% local-first Privacy Policy.
-- **CLC / Licensing:** Displays the complete Commercial Licensing Clarification (`CLC_en_US.txt` / `CLC_pt_BR.txt`), exclusive author support policy, and Microsoft Corporation non-coverage notice.
-- **Copyright:** Displays authorship notices, copyright ownership, referential ABNT/IPT citations, and trademark conditions (`COPYRIGHT AND TRADEMARK NOTICE_en_US.txt` / `AVISO DE COPYRIGHT E MARCA REGISTRADA_pt_BR.txt`).
-- **Full Licenses (Dropdown Selector):** Provides the **`Select license:`** dropdown containing all **11 full open-source and third-party license texts** bundled offline; select any entry to inspect the full text or search across terms (selection persists across live language switches).
+- **CLC / Licensing:** Displays the Liability Limitation Clauses and Licensing Clarification (`CLC_en_US.txt` / `CLC_pt_BR.txt`), exclusive author support policy, and Microsoft Corporation non-coverage notice.
+- **Copyright:** Displays authorship notices, copyright ownership, referential ABNT/IPT citations, and reserved brand/asset boundaries (`COPYRIGHT AND TRADEMARK NOTICE_en_US.txt` / `AVISO DE COPYRIGHT E MARCAS_pt_BR.txt`).
+- **Full Licenses (Dropdown Selector):** Provides the **`Select license:`** dropdown containing all **10 full open-source and third-party license texts** bundled offline; select any entry to inspect the full text or search across terms (selection persists across live language switches).
+- **Neutral Builds (Open Source):** In builds compiled directly from the open-source GNU AGPLv3 codebase without the author's reserved institutional assets, every tab automatically displays clean, dynamically translated fallback notices.
 
 ---
 
@@ -258,6 +279,7 @@ Available under **Settings > Spreadsheet Scenario**:
 - **`.cmdproj` Project Files:** Portable UTF-8 JSON schema interoperable between the GUI and CLI.
 - **Metadata Header Modes (`Ctrl+I`):** Switch dynamically between scenario titles and custom Project / Engineer / Institution / ID metadata.
 - **XSS-Safe HTML5 Export:** All user-editable strings are sanitized through `escapeHtml()` before rendering.
+- **Automatic Auxiliary-Use & Testing Warning:** Every exported **HTML5**, **PDF**, and **Markdown (`.md`)** report automatically appends a dedicated warning block in the active language reinforcing the auxiliary scope and mandatory laboratory testing (ABNT NBR 5738 / NBR 5739), styled adaptively for Light and Dark themes in HTML5/PDF.
 
 ---
 
@@ -271,7 +293,7 @@ Available under **Settings > Spreadsheet Scenario**:
 .\concrete-mix-designer-cli.exe report study.cmdproj --format html --out report.html --lang en_US
 .\concrete-mix-designer-cli.exe standards all --format json
 ```
-See [`docs/cli-reference.md`](docs/cli-reference.md#enus) for complete flag specifications.
+See [`docs/cli-reference.md`](docs/cli-reference.md#enus) for complete flag specifications. `concrete-mix-designer-cli.exe` outputs automatically include the auxiliary-use & laboratory-validation notice in the startup banner, `--version`, plain-text summaries (localized via `--lang pt|en`), and the `"disclaimer"` field of JSON responses (pass `--no-banner` to suppress the banner in scripts).
 
 Development helpers in `mocks/`:
 - **`find_VersionEditor.exe`:** Read-only (`--check .`) and synchronized (`--apply .`) version/date auditing across C++ sources, assets, docs, `library/`, and root `.md` files.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #pragma once
 
 #include <QDialog>
@@ -17,10 +20,11 @@ namespace ConcreteMix::Gui {
 
 /**
  * @brief Diálogo interativo modeless do Manual do Usuário (PT-BR / EN-US).
- * Documenta a navegação pelos módulos de cálculo, o submenu Configurações > Idioma,
- * a seleção de Cenários da Planilha, a consulta às 9 abas da janela Sobre
- * (incluindo CLC / Licenciamento, Copyright e seletor de Licenças Completas) e as
- * diretrizes de finalidade acadêmica, conferência manual e isenção legal.
+ * Documenta a navegação pelos módulos de cálculo, o diálogo inicial de ciência técnica,
+ * o lembrete permanente na barra de status, os gráficos vetoriais nativos (QPainter),
+ * o submenu Configurações > Idioma, a seleção de Cenários da Planilha, a consulta às 9 abas
+ * da janela Sobre (CLC / Licenciamento, Copyright e seletor de Licenças Completas),
+ * os avisos integrados em relatórios e CLI e as diretrizes de finalidade acadêmica e isenção legal.
  */
 class ManualDialog : public QDialog {
     Q_OBJECT

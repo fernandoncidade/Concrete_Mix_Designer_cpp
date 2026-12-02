@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "SobreDialog.hpp"
 #include "source/language/GerenciadorTraducao.hpp"
 
@@ -200,7 +203,7 @@ void SobreDialog::retranslateUi()
 
     headerTextLabel_->setText(
         "<b><span style='font-size:12pt;'>" + tr("Módulo de Dosagem de Concreto") + "</span></b><br>"
-        "<b>" + tr("Versão") + ":</b> 2026.11.22.0 | C++23 | Qt 6.12.0<br>"
+        "<b>" + tr("Versão") + ":</b> 2026.12.1.0| C++23 | Qt 6.12.0<br>"
         "<b>" + tr("Autor") + ":</b> Fernando Nillsson Cidade<br>"
         "<b>" + tr("Descrição") + ":</b> " + tr("Módulo de Dosagem de Concreto pelo Método IPT / EPUSP (Helene & Terzian)")
     );
@@ -298,27 +301,48 @@ void SobreDialog::loadContents()
     browserDetails_->setPlainText(details);
 
     QString history = loadAssetFile("source/assets/ABOUT/History_APP" + suffix);
+    if (history.isEmpty()) {
+        history = tr("Código-fonte aberto sob GNU Affero General Public License v3 (AGPL-3.0-only). Documentação e ativos institucionais originais não estão presentes neste build.");
+    }
     browserHistory_->setPlainText(history);
 
     QString license = loadAssetFile("source/assets/EULA/EULA" + suffix);
+    if (license.isEmpty()) {
+        license = tr("Este build é regido integralmente pela licença GNU Affero General Public License v3 (AGPL-3.0-only). Consulte o arquivo LICENSE na raiz do repositório. Fornecido NO ESTADO EM QUE SE ENCONTRA (\"AS IS\"), sem garantias.");
+    }
     browserLicense_->setPlainText(license);
 
     QString clc = loadAssetFile("source/assets/CLC/CLC" + suffix);
+    if (clc.isEmpty()) {
+        clc = tr("Ferramenta auxiliar gratuita de estudo/comparação. Não substitui engenheiro habilitado nem ensaios físicos de laboratório (ABNT NBR 5738/5739). O usuário deve conferir todos os cálculos independentemente.");
+    }
     browserClc_->setPlainText(clc);
 
     QString copyright = loadAssetFile(
         (lang == "en_US")
             ? QStringLiteral("source/assets/COPYRIGHT/COPYRIGHT AND TRADEMARK NOTICE_en_US.txt")
-            : QStringLiteral("source/assets/COPYRIGHT/AVISO DE COPYRIGHT E MARCA REGISTRADA_pt_BR.txt"));
+            : QStringLiteral("source/assets/COPYRIGHT/AVISO DE COPYRIGHT E MARCAS_pt_BR.txt"));
+    if (copyright.isEmpty()) {
+        copyright = tr("Copyright (C) 2025-2026 Fernando Nillsson Cidade. Código-fonte sob GNU AGPLv3 (AGPL-3.0-only).");
+    }
     browserCopyright_->setPlainText(copyright);
 
     QString notices = loadAssetFile("source/assets/NOTICES/NOTICE" + suffix);
+    if (notices.isEmpty()) {
+        notices = tr("Bibliotecas de terceiros: Qt 6.12.0 (GNU LGPLv3), SQLite (Domínio Público).");
+    }
     browserNotices_->setPlainText(notices);
 
     QString privacy = loadAssetFile("source/assets/PRIVACY_POLICY/Privacy_Policy" + suffix);
+    if (privacy.isEmpty()) {
+        privacy = tr("Execução 100% local e offline, sem telemetria nem transmissão de dados em rede.");
+    }
     browserPrivacy_->setPlainText(privacy);
 
     QString release = loadAssetFile("source/assets/RELEASE/RELEASE NOTES" + suffix);
+    if (release.isEmpty()) {
+        release = tr("Versão 2026.11.22.0 — Build neutro a partir do código-fonte sob GNU AGPLv3.");
+    }
     browserReleaseNotes_->setPlainText(release);
 
     populateLicensesCombo();

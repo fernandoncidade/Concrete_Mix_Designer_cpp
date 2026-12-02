@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2025-2026 Fernando Nillsson Cidade
+
 #include "find_VersionEditor.hpp"
 
 #include <QApplication>
@@ -566,12 +569,12 @@ QList<FileSpec> file_specs(const QString &base_dir)
     append(group_about(), QStringLiteral("source/assets/ABOUT/History_APP_pt_BR.txt"), QStringLiteral("history_pt"));
     append(group_about(), QStringLiteral("source/assets/ABOUT/History_APP_en_US.txt"), QStringLiteral("history_en"));
 
-    // 2. Contratos Comerciais (CLC)
+    // 2. Cláusulas de Limitação de Responsabilidade (CLC)
     append(group_clc(), QStringLiteral("source/assets/CLC/CLC_pt_BR.txt"), QStringLiteral("clc_pt"));
     append(group_clc(), QStringLiteral("source/assets/CLC/CLC_en_US.txt"), QStringLiteral("clc_en"));
 
-    // 3. Copyright & Marca
-    append(group_copyright(), QStringLiteral("source/assets/COPYRIGHT/AVISO DE COPYRIGHT E MARCA REGISTRADA_pt_BR.txt"), QStringLiteral("copyright_pt"));
+    // 3. Copyright & Marcas
+    append(group_copyright(), QStringLiteral("source/assets/COPYRIGHT/AVISO DE COPYRIGHT E MARCAS_pt_BR.txt"), QStringLiteral("copyright_pt"));
     append(group_copyright(), QStringLiteral("source/assets/COPYRIGHT/COPYRIGHT AND TRADEMARK NOTICE_en_US.txt"), QStringLiteral("copyright_en"));
 
     // 4. Licenças EULA
@@ -604,6 +607,7 @@ QList<FileSpec> file_specs(const QString &base_dir)
     const QString release_doc_rel = find_release_doc_relative_path(base_dir);
     const QStringList tracked_docs = {
         QStringLiteral("docs/architecture.md"),
+        QStringLiteral("docs/CLA.md"),
         QStringLiteral("docs/cli-reference.md"),
         QStringLiteral("docs/compliance.md"),
         QStringLiteral("docs/licensing.md"),

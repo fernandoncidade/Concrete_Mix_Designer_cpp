@@ -65,7 +65,7 @@
     <message>
         <location filename="../../gui/ManualDialog.cpp" line="169"/>
         <source>6. Aba 4: Traços e Diagramas IPT</source>
-        <translation>6. Tab 4: Trial Mixes &amp; IPT Diagram</translation>
+        <translation>6. Tab 4: Trial Mixes &amp; IPT Diagrams</translation>
     </message>
     <message>
         <location filename="../../gui/ManualDialog.cpp" line="170"/>
@@ -110,6 +110,34 @@
 </context>
 <context>
     <name>ConcreteMix::Gui::SobreDialog</name>
+    <message>
+        <source>Código-fonte aberto sob GNU Affero General Public License v3 (AGPL-3.0-only). Documentação e ativos institucionais originais não estão presentes neste build.</source>
+        <translation>Open-source codebase under GNU Affero General Public License v3 (AGPL-3.0-only). Original institutional assets are omitted in this build.</translation>
+    </message>
+    <message>
+        <source>Este build é regido integralmente pela licença GNU Affero General Public License v3 (AGPL-3.0-only). Consulte o arquivo LICENSE na raiz do repositório. Fornecido NO ESTADO EM QUE SE ENCONTRA ("AS IS"), sem garantias.</source>
+        <translation>This build is governed solely by the GNU Affero General Public License v3 (AGPL-3.0-only). See root LICENSE. Provided "AS IS" without warranties.</translation>
+    </message>
+    <message>
+        <source>Ferramenta auxiliar gratuita de estudo/comparação. Não substitui engenheiro habilitado nem ensaios físicos de laboratório (ABNT NBR 5738/5739). O usuário deve conferir todos os cálculos independentemente.</source>
+        <translation>Free auxiliary study/comparison tool. Does not replace licensed engineers or mandatory physical laboratory testing (ABNT NBR 5738/5739). Independently verify all calculations.</translation>
+    </message>
+    <message>
+        <source>Copyright (C) 2025-2026 Fernando Nillsson Cidade. Código-fonte sob GNU AGPLv3 (AGPL-3.0-only).</source>
+        <translation>Copyright (C) 2025-2026 Fernando Nillsson Cidade. Source code under GNU AGPLv3 (AGPL-3.0-only).</translation>
+    </message>
+    <message>
+        <source>Bibliotecas de terceiros: Qt 6.12.0 (GNU LGPLv3), SQLite (Domínio Público).</source>
+        <translation>Third-party libraries: Qt 6.12.0 (GNU LGPLv3), SQLite (Public Domain).</translation>
+    </message>
+    <message>
+        <source>Execução 100% local e offline, sem telemetria nem transmissão de dados em rede.</source>
+        <translation>100% local offline execution with zero telemetry and zero network data transmission.</translation>
+    </message>
+    <message>
+        <source>Versão 2026.11.22.0 — Build neutro a partir do código-fonte sob GNU AGPLv3.</source>
+        <translation>Version 2026.11.22.0 — Neutral build from GNU AGPLv3 source code.</translation>
+    </message>
     <message>
         <source>Sobre o Concrete Mix Design C++</source>
         <translation type="vanished">About Concrete Mix Design C++</translation>
@@ -353,6 +381,14 @@
 </context>
 <context>
     <name>ConcreteMix::MainWindow</name>
+    <message>
+        <source>⚠ Uso auxiliar (não definitivo) — conferir resultados e ensaios físicos (NBR 5738/5739)</source>
+        <translation>⚠ Auxiliary use only (not definitive) — verify results &amp; lab tests (NBR 5738/5739)</translation>
+    </message>
+    <message>
+        <source>Ferramenta educacional/auxiliar gratuita ("NO ESTADO EM QUE SE ENCONTRA" / "AS IS"). Não substitui engenheiro habilitado nem ensaios laboratoriais.</source>
+        <translation>Free educational/auxiliary tool ("AS IS"). Does not replace legally licensed engineers or mandatory laboratory concrete testing.</translation>
+    </message>
     <message>
         <location filename="../../gui/MainWindow.cpp" line="116"/>
         <location filename="../../gui/MainWindow.cpp" line="158"/>
@@ -2480,6 +2516,65 @@
     <message>
         <source>🌐 Exportar HTML</source>
         <translation type="vanished">🌐 Export HTML</translation>
+    </message>
+</context>
+<context>
+    <name>ConcreteMix::Gui::EngineeringDisclaimerDialog</name>
+    <message>
+        <source>Aviso Técnico e Limitação de Responsabilidade — Concrete Mix Designer</source>
+        <translation>Technical Disclaimer &amp; Liability Limitation — Concrete Mix Designer</translation>
+    </message>
+    <message>
+        <source>AVISO IMPORTANTE: FERRAMENTA AUXILIAR DE DOSAGEM E ESTUDO</source>
+        <translation>IMPORTANT NOTICE: AUXILIARY CONCRETE MIX &amp; STUDY TOOL</translation>
+    </message>
+    <message>
+        <source>Leia atentamente as limitações técnicas e jurídicas antes de utilizar o aplicativo:</source>
+        <translation>Carefully read the technical and legal limitations before using this application:</translation>
+    </message>
+    <message>
+        <source>Condições essenciais de utilização gratuita do Concrete Mix Designer (fornecido "NO ESTADO EM QUE SE ENCONTRA" / "AS IS"):</source>
+        <translation>Essential free-use conditions for Concrete Mix Designer (supplied "AS IS" without warranties):</translation>
+    </message>
+    <message>
+        <source>Não substitui engenheiros civis, tecnologistas ou outros profissionais legalmente habilitados e credenciados (CREA/CAU/PE/CEng).</source>
+        <translation>Does NOT replace legally licensed civil engineers, concrete technologists, or credentialed specialists (CREA/CAU/PE/CEng).</translation>
+    </message>
+    <message>
+        <source>Não deve ser considerado ferramenta profissional plenamente validada, infalível ou adequada por si só para fundamentar dosagens ou decisões técnicas em obra.</source>
+        <translation>Must NOT be treated as a fully validated, infallible, or standalone professional tool for mix-design decisions.</translation>
+    </message>
+    <message>
+        <source>Destina-se prioritariamente a estudos acadêmicos, experimentações, testes, verificações preliminares e comparações pelo Método IPT/EPUSP.</source>
+        <translation>Intended primarily for academic study, experimentation, testing, preliminary checks, and IPT/EPUSP result comparison.</translation>
+    </message>
+    <message>
+        <source>Nunca deve ser utilizado como única ferramenta de cálculo ou validação em traços destinados a centrais dosadoras, estruturas ou obras reais sem ensaios físicos de laboratório.</source>
+        <translation>Must NEVER be used as the sole calculation or validation tool for ready-mix batching plants or construction without laboratory physical testing.</translation>
+    </message>
+    <message>
+        <source>Pode conter erros de codificação, inconsistências matemáticas/químicas, limitações de modelagem, instabilidades e resultados incorretos.</source>
+        <translation>May contain coding bugs, mathematical/chemical inconsistencies, modeling simplifications, instabilities, and inaccurate outputs.</translation>
+    </message>
+    <message>
+        <source>Exige obrigatoriamente conferência independente (manual, ferramentas consolidadas e ensaios de resistência em laboratório conforme ABNT NBR 5738 e NBR 5739).</source>
+        <translation>Strictly requires independent verification (manual checks, established software, and physical laboratory strength tests under ABNT NBR 5738 &amp; NBR 5739).</translation>
+    </message>
+    <message>
+        <source>Ao prosseguir, você reconhece essas limitações, assume integralmente a responsabilidade pela conferência independente e pelos ensaios laboratoriais, e declara ciência de que o software é gratuito e sem garantias (consulte Licença, CLC e Avisos em Ajuda &gt; Sobre).</source>
+        <translation>By continuing, you acknowledge these limitations, assume sole responsibility for independent verification and laboratory testing, and understand this free software carries no warranties (see License, CLC &amp; Notices in Help &gt; About).</translation>
+    </message>
+    <message>
+        <source>Li, compreendi e aceito que esta é uma ferramenta auxiliar que exige conferência independente e ensaios de laboratório.</source>
+        <translation>I have read, understood, and accept that this is an auxiliary tool requiring independent verification and laboratory testing.</translation>
+    </message>
+    <message>
+        <source>Sair</source>
+        <translation>Exit</translation>
+    </message>
+    <message>
+        <source>Aceitar e Continuar</source>
+        <translation>Accept and Continue</translation>
     </message>
 </context>
 </TS>

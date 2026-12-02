@@ -111,6 +111,34 @@
 <context>
     <name>ConcreteMix::Gui::SobreDialog</name>
     <message>
+        <source>Código-fonte aberto sob GNU Affero General Public License v3 (AGPL-3.0-only). Documentação e ativos institucionais originais não estão presentes neste build.</source>
+        <translation>Código-fonte aberto sob GNU Affero General Public License v3 (AGPL-3.0-only). Documentação e ativos institucionais originais não estão presentes neste build.</translation>
+    </message>
+    <message>
+        <source>Este build é regido integralmente pela licença GNU Affero General Public License v3 (AGPL-3.0-only). Consulte o arquivo LICENSE na raiz do repositório. Fornecido NO ESTADO EM QUE SE ENCONTRA ("AS IS"), sem garantias.</source>
+        <translation>Este build é regido integralmente pela licença GNU Affero General Public License v3 (AGPL-3.0-only). Consulte o arquivo LICENSE na raiz do repositório. Fornecido NO ESTADO EM QUE SE ENCONTRA ("AS IS"), sem garantias.</translation>
+    </message>
+    <message>
+        <source>Ferramenta auxiliar gratuita de estudo/comparação. Não substitui engenheiro habilitado nem ensaios físicos de laboratório (ABNT NBR 5738/5739). O usuário deve conferir todos os cálculos independentemente.</source>
+        <translation>Ferramenta auxiliar gratuita de estudo/comparação. Não substitui engenheiro habilitado nem ensaios físicos de laboratório (ABNT NBR 5738/5739). O usuário deve conferir todos os cálculos independentemente.</translation>
+    </message>
+    <message>
+        <source>Copyright (C) 2025-2026 Fernando Nillsson Cidade. Código-fonte sob GNU AGPLv3 (AGPL-3.0-only).</source>
+        <translation>Copyright (C) 2025-2026 Fernando Nillsson Cidade. Código-fonte sob GNU AGPLv3 (AGPL-3.0-only).</translation>
+    </message>
+    <message>
+        <source>Bibliotecas de terceiros: Qt 6.12.0 (GNU LGPLv3), SQLite (Domínio Público).</source>
+        <translation>Bibliotecas de terceiros: Qt 6.12.0 (GNU LGPLv3), SQLite (Domínio Público).</translation>
+    </message>
+    <message>
+        <source>Execução 100% local e offline, sem telemetria nem transmissão de dados em rede.</source>
+        <translation>Execução 100% local e offline, sem telemetria nem transmissão de dados em rede.</translation>
+    </message>
+    <message>
+        <source>Versão 2026.11.22.0 — Build neutro a partir do código-fonte sob GNU AGPLv3.</source>
+        <translation>Versão 2026.11.22.0 — Build neutro a partir do código-fonte sob GNU AGPLv3.</translation>
+    </message>
+    <message>
         <source>Sobre o Concrete Mix Design C++</source>
         <translation type="vanished">Sobre o Concrete Mix Design C++</translation>
     </message>
@@ -353,6 +381,14 @@
 </context>
 <context>
     <name>ConcreteMix::MainWindow</name>
+    <message>
+        <source>⚠ Uso auxiliar (não definitivo) — conferir resultados e ensaios físicos (NBR 5738/5739)</source>
+        <translation>⚠ Uso auxiliar (não definitivo) — conferir resultados e ensaios físicos (NBR 5738/5739)</translation>
+    </message>
+    <message>
+        <source>Ferramenta educacional/auxiliar gratuita ("NO ESTADO EM QUE SE ENCONTRA" / "AS IS"). Não substitui engenheiro habilitado nem ensaios laboratoriais.</source>
+        <translation>Ferramenta educacional/auxiliar gratuita ("NO ESTADO EM QUE SE ENCONTRA" / "AS IS"). Não substitui engenheiro habilitado nem ensaios laboratoriais.</translation>
+    </message>
     <message>
         <location filename="../../gui/MainWindow.cpp" line="116"/>
         <location filename="../../gui/MainWindow.cpp" line="158"/>
@@ -2480,6 +2516,65 @@
     <message>
         <source>🌐 Exportar HTML</source>
         <translation type="vanished">🌐 Exportar HTML</translation>
+    </message>
+</context>
+<context>
+    <name>ConcreteMix::Gui::EngineeringDisclaimerDialog</name>
+    <message>
+        <source>Aviso Técnico e Limitação de Responsabilidade — Concrete Mix Designer</source>
+        <translation>Aviso Técnico e Limitação de Responsabilidade — Concrete Mix Designer</translation>
+    </message>
+    <message>
+        <source>AVISO IMPORTANTE: FERRAMENTA AUXILIAR DE DOSAGEM E ESTUDO</source>
+        <translation>AVISO IMPORTANTE: FERRAMENTA AUXILIAR DE DOSAGEM E ESTUDO</translation>
+    </message>
+    <message>
+        <source>Leia atentamente as limitações técnicas e jurídicas antes de utilizar o aplicativo:</source>
+        <translation>Leia atentamente as limitações técnicas e jurídicas antes de utilizar o aplicativo:</translation>
+    </message>
+    <message>
+        <source>Condições essenciais de utilização gratuita do Concrete Mix Designer (fornecido "NO ESTADO EM QUE SE ENCONTRA" / "AS IS"):</source>
+        <translation>Condições essenciais de utilização gratuita do Concrete Mix Designer (fornecido "NO ESTADO EM QUE SE ENCONTRA" / "AS IS"):</translation>
+    </message>
+    <message>
+        <source>Não substitui engenheiros civis, tecnologistas ou outros profissionais legalmente habilitados e credenciados (CREA/CAU/PE/CEng).</source>
+        <translation>Não substitui engenheiros civis, tecnologistas ou outros profissionais legalmente habilitados e credenciados (CREA/CAU/PE/CEng).</translation>
+    </message>
+    <message>
+        <source>Não deve ser considerado ferramenta profissional plenamente validada, infalível ou adequada por si só para fundamentar dosagens ou decisões técnicas em obra.</source>
+        <translation>Não deve ser considerado ferramenta profissional plenamente validada, infalível ou adequada por si só para fundamentar dosagens ou decisões técnicas em obra.</translation>
+    </message>
+    <message>
+        <source>Destina-se prioritariamente a estudos acadêmicos, experimentações, testes, verificações preliminares e comparações pelo Método IPT/EPUSP.</source>
+        <translation>Destina-se prioritariamente a estudos acadêmicos, experimentações, testes, verificações preliminares e comparações pelo Método IPT/EPUSP.</translation>
+    </message>
+    <message>
+        <source>Nunca deve ser utilizado como única ferramenta de cálculo ou validação em traços destinados a centrais dosadoras, estruturas ou obras reais sem ensaios físicos de laboratório.</source>
+        <translation>Nunca deve ser utilizado como única ferramenta de cálculo ou validação em traços destinados a centrais dosadoras, estruturas ou obras reais sem ensaios físicos de laboratório.</translation>
+    </message>
+    <message>
+        <source>Pode conter erros de codificação, inconsistências matemáticas/químicas, limitações de modelagem, instabilidades e resultados incorretos.</source>
+        <translation>Pode conter erros de codificação, inconsistências matemáticas/químicas, limitações de modelagem, instabilidades e resultados incorretos.</translation>
+    </message>
+    <message>
+        <source>Exige obrigatoriamente conferência independente (manual, ferramentas consolidadas e ensaios de resistência em laboratório conforme ABNT NBR 5738 e NBR 5739).</source>
+        <translation>Exige obrigatoriamente conferência independente (manual, ferramentas consolidadas e ensaios de resistência em laboratório conforme ABNT NBR 5738 e NBR 5739).</translation>
+    </message>
+    <message>
+        <source>Ao prosseguir, você reconhece essas limitações, assume integralmente a responsabilidade pela conferência independente e pelos ensaios laboratoriais, e declara ciência de que o software é gratuito e sem garantias (consulte Licença, CLC e Avisos em Ajuda &gt; Sobre).</source>
+        <translation>Ao prosseguir, você reconhece essas limitações, assume integralmente a responsabilidade pela conferência independente e pelos ensaios laboratoriais, e declara ciência de que o software é gratuito e sem garantias (consulte Licença, CLC e Avisos em Ajuda &gt; Sobre).</translation>
+    </message>
+    <message>
+        <source>Li, compreendi e aceito que esta é uma ferramenta auxiliar que exige conferência independente e ensaios de laboratório.</source>
+        <translation>Li, compreendi e aceito que esta é uma ferramenta auxiliar que exige conferência independente e ensaios de laboratório.</translation>
+    </message>
+    <message>
+        <source>Sair</source>
+        <translation>Sair</translation>
+    </message>
+    <message>
+        <source>Aceitar e Continuar</source>
+        <translation>Aceitar e Continuar</translation>
     </message>
 </context>
 </TS>

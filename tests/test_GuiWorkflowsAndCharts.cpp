@@ -161,7 +161,7 @@ int main(int argc, char* argv[]) {
 
         auto* combo = sobreTabs->widget(8)->findChild<QComboBox*>();
         CMD_ASSERT(combo != nullptr);
-        CMD_ASSERT(combo->count() == 11);
+        CMD_ASSERT(combo->count() == 10);
 
         auto* licBrowser = sobreTabs->widget(8)->findChild<QTextBrowser*>();
         CMD_ASSERT(licBrowser != nullptr);
